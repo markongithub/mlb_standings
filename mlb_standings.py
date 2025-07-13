@@ -275,7 +275,7 @@ def divisions_from_statsapi_teams(statsapi_teams):
             team["name"],
             team["league"]["name"],
             team["division"]["name"],
-            team["locationName"],
+            team["franchiseName"],
             team["teamName"],
             "whatevz",
         )
