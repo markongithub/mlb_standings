@@ -49,7 +49,7 @@ class SeasonParameters(object):
         else:
             self.season_lengths = pd.Series(data=[162, 162], index=["NL", "AL"])
             # [['NL', 162], ['AL', 162]], columns=['lg', 'length'])
-        self.tiebreakers_required = year >= 2022
+        self.tiebreakers_required = year == 2020 or year >= 2022
         self.special_message = get_special_message(year)
         self.abort_abort_abort = year in [1994]
 
@@ -1743,7 +1743,7 @@ def run_elo():
 
 
 def run_one_year_statsapi(year, data_path="data"):
-    teams_dict = json.load(open(f"{data_path}/teams.json"))
+    teams_dict = json.load(open(f"{data_path}/teams_{year}.json"))
     PLAYED, UNPLAYED = statsapi_schedule_to_played_unplayed(
         f"{data_path}/schedule_{year}_1.json"
     )
@@ -1765,8 +1765,6 @@ def run_one_year_statsapi(year, data_path="data"):
         statsapi_unplayed=UNPLAYED,
         statsapi_teams=teams_dict,
     )
-    for thingamabob in get_division_contenders3(PLAYED, UNPLAYED, season_params):
-        print(thingamabob)
     show_dumb_elimination_output4(PLAYED, UNPLAYED, season_params)
 
 
