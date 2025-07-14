@@ -22,6 +22,7 @@ class SeasonParameters(object):
         statsapi_played=None,
         statsapi_unplayed=None,
         statsapi_teams=None,
+        statsapi_team_ids=None,
     ):
         if not (
             (
@@ -37,7 +38,7 @@ class SeasonParameters(object):
         self.wildcard_count = wildcards_for_year(year)
         self.winners_per_division = get_winners_per_division(year)
         if statsapi_teams:
-            self.divisions = divisions_from_statsapi_teams(statsapi_teams)
+            self.divisions = divisions_from_statsapi_teams(statsapi_teams, statsapi_team_ids)
         else:
             self.divisions = divisions_for_year(nicknames, team_ids, year)
         if retrosheet_schedule is not None and year != 1981:
@@ -230,17 +231,6 @@ def load_team_ids(team_ids_file):
     return df
 
 
-def nicknames_to_team_ids(divisions):
-    output = {}
-    for index, row in divisions.iterrows():
-        if row["nickname"] == "Indians":
-            full_nickname = f'{row["location"]} Guardians'
-        else:
-            full_nickname = f'{row["location"]} {row["nickname"]}'
-        output[full_nickname] = index
-    return output
-
-
 def divisions_for_year(nicknames_from_retrosheet, team_ids_from_retrosheet, year):
     if year <= 1915:
         return divisions_from_team_ids(team_ids_from_retrosheet, year)
@@ -253,9 +243,9 @@ def divisions_for_year(nicknames_from_retrosheet, team_ids_from_retrosheet, year
         & ((df["end_year"].isna()) | (df["end_year"] >= year))
     ]  # & (df['end_year'] => year)]
     df["div"] = df[["league", "division"]].fillna("").sum(axis=1)
-
+    df["display_name"] = df["location"] + " " + df["nickname"]
     return df.set_index("contemporary_id")[
-        ["league", "div", "current_id", "location", "nickname"]
+        ["league", "div", "current_id", "display_name"]
     ].rename(columns={"league": "lg", "current_id": "franchise_id"})
 
 
@@ -264,23 +254,23 @@ def divisions_from_team_ids(team_ids_from_retrosheet, year):
     df = df.loc[(df["start_year"] <= year) & (df["end_year"] >= year)]
     df["div"] = df["league"]  # the league is the division is the league
     df["franchise_id"] = df["team_id"]
+    df["display_name"] = df["location"] + " " + df["nickname"]
     return df.set_index("team_id")[
-        ["league", "div", "franchise_id", "location", "nickname"]
+        ["league", "div", "franchise_id", "display_name"]
     ].rename(columns={"league": "lg"})
 
 
-def divisions_from_statsapi_teams(statsapi_teams):
+def divisions_from_statsapi_teams(statsapi_teams, statsapi_team_ids):
     tuples = [
         (
             team["name"],
             team["league"]["name"],
             team["division"]["name"],
             team["franchiseName"],
-            team["teamName"],
-            "whatevz",
+            statsapi_team_ids[team["id"]],
         )
         for team in statsapi_teams["teams"]
-        if team.get("division")
+        if team.get("division") and statsapi_team_ids.get(team["id"])
     ]
     return pd.DataFrame.from_records(
         np.array(
@@ -289,9 +279,8 @@ def divisions_from_statsapi_teams(statsapi_teams):
                 ("name", "O"),
                 ("lg", "O"),
                 ("div", "O"),
-                ("location", "O"),
-                ("nickname", "O"),
                 ("franchise_id", "O"),
+                ("display_name", "O"),
             ],
         )
     ).set_index("name")
@@ -883,8 +872,8 @@ def retrosheet_to_played_unplayed(game_log, schedule, year):
 
 def display_name(divisions, team_id):
     team_entry = divisions.loc[team_id]
-    return f'{team_entry["location"]} {team_entry["nickname"]}'
-
+    return team_entry["display_name"]
+            
 
 def wildcards_for_year(year):
     if year >= 2022:
@@ -912,6 +901,8 @@ def get_special_message(year):
         return "1994 ended early and nobody was eliminated. What a happy ending!"
     elif year == 2020:
         return "There were ties for the division slots but all of those tied teams ended up wild cards so it didn't really matter. I haven't figured out how to handle those situations yet. Sorry!"
+    elif year >= 2022:
+        return "The results below use pre-2022 rules where being able to tie meant qualifying for the spot. That is wrong for this year. Maybe I'll fix it someday. Sorry!"
     return None
 
 
@@ -1171,6 +1162,7 @@ def statsapi_schedule_to_played_unplayed(schedule_json_path):
     full_schedule = json.load(open(schedule_json_path))
     DEBUG_TEAM = "Carolina Mudcats"
     DEBUG_GAMES = 0
+    team_ids_to_names = {}
     for date in full_schedule["dates"]:
         for game in date["games"]:
             if game["gameType"] != "R":
@@ -1178,7 +1170,9 @@ def statsapi_schedule_to_played_unplayed(schedule_json_path):
             date_str = game["officialDate"]
             date_pd = pd.to_datetime(date_str)
             home = game["teams"]["home"]["team"]["name"]
+            team_ids_to_names[game["teams"]["home"]["team"]["id"]] = game["teams"]["home"]["team"]["name"]
             visitor = game["teams"]["away"]["team"]["name"]
+            team_ids_to_names[game["teams"]["away"]["team"]["id"]] = game["teams"]["away"]["team"]["name"]
             # print(f'Trying to figure out what to do with {date_str} {visitor}@{home} {game["status"]}')
             if game.get("resumeDate"):
                 # print(
@@ -1233,7 +1227,7 @@ def statsapi_schedule_to_played_unplayed(schedule_json_path):
         )
     )
 
-    return played, unplayed
+    return played, unplayed, team_ids_to_names
 
 
 def bottom_tied(current_standings, contenders_set, num_slots):
@@ -1742,10 +1736,13 @@ def run_elo():
     show_dumb_elimination_output4(PLAYED, UNPLAYED, SP2022)
 
 
-def run_one_year_statsapi(year, data_path="data"):
-    teams_dict = json.load(open(f"{data_path}/teams_{year}.json"))
-    PLAYED, UNPLAYED = statsapi_schedule_to_played_unplayed(
-        f"{data_path}/schedule_{year}_1.json"
+def run_one_year_statsapi(year, data_path="data", league_id=1):
+    # This sucks. teams.json only ever has the current names of teams, and it isn't available
+    # for previous seasons. You can get the contemporaneous names from the schedule.
+    # Retrosheet does this right, with the nicknames file.
+    teams_dict = json.load(open(f"{data_path}/teams.json"))
+    PLAYED, UNPLAYED, team_ids_to_names = statsapi_schedule_to_played_unplayed(
+        f"{data_path}/schedule_{year}_{league_id}.json"
     )
     #    print(
     #        PLAYED.loc[
@@ -1764,6 +1761,7 @@ def run_one_year_statsapi(year, data_path="data"):
         statsapi_played=PLAYED,
         statsapi_unplayed=UNPLAYED,
         statsapi_teams=teams_dict,
+        statsapi_team_ids=team_ids_to_names,
     )
     show_dumb_elimination_output4(PLAYED, UNPLAYED, season_params)
 
