@@ -1,0 +1,102 @@
+The results below use pre-2022 rules where being able to tie meant qualifying for the spot. That is wrong for this year. Maybe I'll fix it someday. Sorry!
+This season has 30 teams.
+The top 1 teams from each division go to the postseason, plus 3 wild cards.
+The American League has 162 games per team.
+The National League has 162 games per team.
+The regular season ended with a tie in the American League West between the Houston Astros and the Texas Rangers.
+The Chicago Cubs were eliminated from National League wildcard contention on 20231001 with 0 games left to play.
+Seattle Mariners can only allow ['Texas Rangers', 'Houston Astros'] to win -1 total games but they have 0 games left against each other.
+It looked like the Seattle Mariners were in contention after 20230929 but the remaining intra-division games ruled them out.
+The Cincinnati Reds were eliminated from National League wildcard contention on 20230930 with 1 games left to play.
+The Minnesota Twins were eliminated from American League wildcard contention on 20230930 with 1 games left to play.
+The Seattle Mariners were eliminated from American League wildcard contention on 20230930 with 1 games left to play.
+The Seattle Mariners were eliminated from the American League West title on 20230929 with 2 games left to play.
+The Tampa Bay Rays were eliminated from the American League East title on 20230929 with 2 games left to play.
+The San Diego Padres were eliminated from National League wildcard contention on 20230929 with 2 games left to play.
+The San Francisco Giants were eliminated from National League wildcard contention on 20230927 with 3 games left to play.
+The Chicago Cubs were eliminated from the National League Central title on 20230926 with 5 games left to play.
+New York Yankees can only allow ['Houston Astros', 'Seattle Mariners'] to win 1 total games but they have 3 games left against each other.
+It looked like the New York Yankees were in wildcard contention after 20230924 but the remaining intra-contender games ruled them out.
+The New York Yankees were eliminated from American League wildcard contention on 20230924 with 7 games left to play.
+The Pittsburgh Pirates were eliminated from National League wildcard contention on 20230924 with 6 games left to play.
+The Cincinnati Reds were eliminated from the National League Central title on 20230922 with 7 games left to play.
+The Cleveland Guardians were eliminated from the American League Central title on 20230922 with 7 games left to play.
+The Detroit Tigers were eliminated from the American League Central title on 20230922 with 8 games left to play.
+Boston Red Sox can only allow ['Seattle Mariners', 'Texas Rangers'] to win 0 total games but they have 7 games left against each other.
+It looked like the Boston Red Sox were in wildcard contention after 20230921 but the remaining intra-contender games ruled them out.
+The New York Mets were eliminated from National League wildcard contention on 20230922 with 8 games left to play.
+The Toronto Blue Jays were eliminated from the American League East title on 20230921 with 9 games left to play.
+Boston Red Sox can only allow ['Texas Rangers', 'Seattle Mariners'] to win 0 total games but they have 7 games left against each other.
+It looked like the Boston Red Sox were in wildcard contention after 20230920 but the remaining intra-contender games ruled them out.
+Boston Red Sox can only allow ['Texas Rangers', 'Seattle Mariners'] to win 4 total games but they have 7 games left against each other.
+It looked like the Boston Red Sox were in wildcard contention after 20230919 but the remaining intra-contender games ruled them out.
+Cleveland Guardians can only allow ['Seattle Mariners', 'Texas Rangers'] to win 2 total games but they have 7 games left against each other.
+It looked like the Cleveland Guardians were in wildcard contention after 20230918 but the remaining intra-contender games ruled them out.
+Detroit Tigers can only allow ['Seattle Mariners', 'Texas Rangers'] to win 0 total games but they have 7 games left against each other.
+It looked like the Detroit Tigers were in wildcard contention after 20230918 but the remaining intra-contender games ruled them out.
+The Boston Red Sox were eliminated from American League wildcard contention on 20230919 with 10 games left to play.
+The St. Louis Cardinals were eliminated from National League wildcard contention on 20230919 with 11 games left to play.
+Cleveland Guardians can only allow ['Texas Rangers', 'Seattle Mariners'] to win 5 total games but they have 7 games left against each other.
+It looked like the Cleveland Guardians were in wildcard contention after 20230917 but the remaining intra-contender games ruled them out.
+Detroit Tigers can only allow ['Texas Rangers', 'Seattle Mariners'] to win 3 total games but they have 7 games left against each other.
+It looked like the Detroit Tigers were in wildcard contention after 20230917 but the remaining intra-contender games ruled them out.
+Washington Nationals can only allow ['Chicago Cubs', 'Miami Marlins', 'Cincinnati Reds', 'Pittsburgh Pirates'] to win 8 total games but they have 9 games left against each other.
+It looked like the Washington Nationals were in wildcard contention after 20230917 but the remaining intra-contender games ruled them out.
+The Arizona Diamondbacks were eliminated from the National League West title on 20230917 with 11 games left to play.
+The Cleveland Guardians were eliminated from American League wildcard contention on 20230917 with 12 games left to play.
+The Detroit Tigers were eliminated from American League wildcard contention on 20230917 with 13 games left to play.
+The Washington Nationals were eliminated from National League wildcard contention on 20230917 with 12 games left to play.
+The Pittsburgh Pirates were eliminated from the National League Central title on 20230916 with 13 games left to play.
+The San Francisco Giants were eliminated from the National League West title on 20230916 with 13 games left to play.
+The Los Angeles Angels were eliminated from American League wildcard contention on 20230916 with 13 games left to play.
+Los Angeles Angels can only allow ['Houston Astros', 'Texas Rangers'] to win -1 total games but they have 0 games left against each other.
+It looked like the Los Angeles Angels were in contention after 20230914 but the remaining intra-division games ruled them out.
+Los Angeles Angels can only allow ['Houston Astros', 'Seattle Mariners'] to win 0 total games but they have 3 games left against each other.
+It looked like the Los Angeles Angels were in contention after 20230913 but the remaining intra-division games ruled them out.
+St. Louis Cardinals can only allow ['Milwaukee Brewers', 'Chicago Cubs'] to win 1 total games but they have 3 games left against each other.
+It looked like the St. Louis Cardinals were in contention after 20230913 but the remaining intra-division games ruled them out.
+Los Angeles Angels can only allow ['Texas Rangers', 'Seattle Mariners'] to win 6 total games but they have 7 games left against each other.
+It looked like the Los Angeles Angels were in contention after 20230912 but the remaining intra-division games ruled them out.
+St. Louis Cardinals can only allow ['Milwaukee Brewers', 'Chicago Cubs'] to win 1 total games but they have 3 games left against each other.
+It looked like the St. Louis Cardinals were in contention after 20230912 but the remaining intra-division games ruled them out.
+The Philadelphia Phillies were eliminated from the National League East title on 20230913 with 16 games left to play.
+Boston Red Sox can only allow ['Baltimore Orioles', 'Tampa Bay Rays'] to win 2 total games but they have 4 games left against each other.
+It looked like the Boston Red Sox were in contention after 20230911 but the remaining intra-division games ruled them out.
+St. Louis Cardinals can only allow ['Milwaukee Brewers', 'Chicago Cubs'] to win 2 total games but they have 3 games left against each other.
+It looked like the St. Louis Cardinals were in contention after 20230911 but the remaining intra-division games ruled them out.
+The Los Angeles Angels were eliminated from the American League West title on 20230912 with 16 games left to play.
+New York Yankees can only allow ['Baltimore Orioles', 'Tampa Bay Rays'] to win 0 total games but they have 4 games left against each other.
+It looked like the New York Yankees were in contention after 20230910 but the remaining intra-division games ruled them out.
+The Boston Red Sox were eliminated from the American League East title on 20230911 with 19 games left to play.
+The Miami Marlins were eliminated from the National League East title on 20230911 with 18 games left to play.
+The St. Louis Cardinals were eliminated from the National League Central title on 20230911 with 18 games left to play.
+New York Yankees can only allow ['Baltimore Orioles', 'Tampa Bay Rays'] to win 1 total games but they have 4 games left against each other.
+It looked like the New York Yankees were in contention after 20230909 but the remaining intra-division games ruled them out.
+The Chicago White Sox were eliminated from the American League Central title on 20230910 with 19 games left to play.
+The San Diego Padres were eliminated from the National League West title on 20230910 with 18 games left to play.
+The New York Yankees were eliminated from the American League East title on 20230909 with 20 games left to play.
+The Colorado Rockies were eliminated from National League wildcard contention on 20230908 with 22 games left to play.
+Chicago White Sox can only allow ['Texas Rangers', 'Toronto Blue Jays'] to win 2 total games but they have 4 games left against each other.
+It looked like the Chicago White Sox were in wildcard contention after 20230904 but the remaining intra-contender games ruled them out.
+The Chicago White Sox were eliminated from American League wildcard contention on 20230904 with 24 games left to play.
+The New York Mets were eliminated from the National League East title on 20230902 with 26 games left to play.
+The Washington Nationals were eliminated from the National League East title on 20230901 with 26 games left to play.
+The Kansas City Royals were eliminated from the American League Central title on 20230830 with 27 games left to play.
+The Colorado Rockies were eliminated from the National League West title on 20230828 with 31 games left to play.
+The Kansas City Royals were eliminated from American League wildcard contention on 20230826 with 31 games left to play.
+The Oakland Athletics were eliminated from American League wildcard contention on 20230825 with 33 games left to play.
+Oakland Athletics can only allow ['Texas Rangers', 'Houston Astros'] to win -2 total games but they have 3 games left against each other.
+It looked like the Oakland Athletics were in contention after 20230822 but the remaining intra-division games ruled them out.
+Oakland Athletics can only allow ['Texas Rangers', 'Houston Astros'] to win -1 total games but they have 3 games left against each other.
+It looked like the Oakland Athletics were in contention after 20230821 but the remaining intra-division games ruled them out.
+Oakland Athletics can only allow ['Texas Rangers', 'Houston Astros'] to win 0 total games but they have 3 games left against each other.
+It looked like the Oakland Athletics were in contention after 20230820 but the remaining intra-division games ruled them out.
+Oakland Athletics can only allow ['Texas Rangers', 'Houston Astros'] to win 2 total games but they have 3 games left against each other.
+It looked like the Oakland Athletics were in contention after 20230819 but the remaining intra-division games ruled them out.
+Oakland Athletics can only allow ['Texas Rangers', 'Houston Astros', 'Seattle Mariners'] to win 10 total games but they have 15 games left against each other.
+It looked like the Oakland Athletics were in contention after 20230818 but the remaining intra-division games ruled them out.
+Oakland Athletics can only allow ['Texas Rangers', 'Houston Astros', 'Seattle Mariners'] to win 14 total games but they have 16 games left against each other.
+It looked like the Oakland Athletics were in contention after 20230817 but the remaining intra-division games ruled them out.
+Oakland Athletics can only allow ['Texas Rangers', 'Houston Astros', 'Seattle Mariners'] to win 15 total games but they have 16 games left against each other.
+It looked like the Oakland Athletics were in contention after 20230816 but the remaining intra-division games ruled them out.
+The Oakland Athletics were eliminated from the American League West title on 20230816 with 41 games left to play.

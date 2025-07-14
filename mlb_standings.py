@@ -1263,7 +1263,7 @@ def format_list(string_list):
         return " and ".join(string_list)
     else:
         last_item = "and " + string_list[-1]
-        new_list = string_list[:-1] + last_item
+        new_list = string_list[:-1] + [last_item]
         return ", ".join(new_list)
 
 
