@@ -38,7 +38,9 @@ class SeasonParameters(object):
         self.wildcard_count = wildcards_for_year(year)
         self.winners_per_division = get_winners_per_division(year)
         if statsapi_teams:
-            self.divisions = divisions_from_statsapi_teams(statsapi_teams, statsapi_team_ids)
+            self.divisions = divisions_from_statsapi_teams(
+                statsapi_teams, statsapi_team_ids
+            )
         else:
             self.divisions = divisions_for_year(nicknames, team_ids, year)
         if retrosheet_schedule is not None and year != 1981:
@@ -873,7 +875,7 @@ def retrosheet_to_played_unplayed(game_log, schedule, year):
 def display_name(divisions, team_id):
     team_entry = divisions.loc[team_id]
     return team_entry["display_name"]
-            
+
 
 def wildcards_for_year(year):
     if year >= 2022:
@@ -1170,9 +1172,13 @@ def statsapi_schedule_to_played_unplayed(schedule_json_path):
             date_str = game["officialDate"]
             date_pd = pd.to_datetime(date_str)
             home = game["teams"]["home"]["team"]["name"]
-            team_ids_to_names[game["teams"]["home"]["team"]["id"]] = game["teams"]["home"]["team"]["name"]
+            team_ids_to_names[game["teams"]["home"]["team"]["id"]] = game["teams"][
+                "home"
+            ]["team"]["name"]
             visitor = game["teams"]["away"]["team"]["name"]
-            team_ids_to_names[game["teams"]["away"]["team"]["id"]] = game["teams"]["away"]["team"]["name"]
+            team_ids_to_names[game["teams"]["away"]["team"]["id"]] = game["teams"][
+                "away"
+            ]["team"]["name"]
             # print(f'Trying to figure out what to do with {date_str} {visitor}@{home} {game["status"]}')
             if game.get("resumeDate"):
                 # print(
