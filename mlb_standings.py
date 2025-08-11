@@ -444,11 +444,19 @@ def get_season_lengths(schedule):
     if grouped.nunique().eq(1).all():
         return grouped.min()
     else:
+        # pd.set_option('display.max_rows', None)
+        # pd.set_option('display.max_columns', None)
+        # print(schedule)
         print(pd.concat([home, visitors]).value_counts())
         assert grouped.min() == grouped.max()
 
 
 def get_season_lengths_statsapi(played, unplayed, divisions):
+    pd.set_option('display.max_rows', None)
+    pd.set_option('display.max_columns', None)
+    debug("divisions:")
+    debug(divisions)
+    debug("end of divisions")
     schedule = pd.concat([played, unplayed], ignore_index=True)
     schedule = schedule.merge(divisions, left_on="home", right_index=True).rename(
         columns={"lg": "home_league"}
@@ -1647,10 +1655,12 @@ def all_elimination_numbers(
     for subset in powerset(set(rivals)):
         if len(subset) < 1:
             continue
+        debug(f"Considering {team} with rivals {subset}...")
         subset_matchup_count = remaining.loc[
             (remaining["alpha1"].isin(subset)) & (remaining["alpha2"].isin(subset))
         ]["size"].sum()
         if len(subset) > 1 and (not subset_matchup_count):
+            debug("Skipping because there are no matchups within the subset.")
             continue
         total_elimination = sum([eliminations[rival][0] for rival in subset])
         confident = all([eliminations[rival][1] for rival in subset])
@@ -1664,14 +1674,19 @@ def all_elimination_numbers(
             confident,
         )
         if True:  # final_number < 30:
+            debug(f"Appending new tuple {new_tuple} to set_eliminations")
             set_eliminations.append(new_tuple)
     output = []
     for tuple in sorted(set_eliminations):
+        debug(f"Considering tuple {tuple}")
         if tuple[0] < 0:
+            debug("This means the team is already eliminated so we're done.")
             return [tuple]
         if len(output) == 0 or tuple[0] == output[-1][0]:
+            debug("Appending this tuple to output.")
             output.append(tuple)
         else:
+            debug("We're done, returning output without appending this tuple.")
             return output
     return output
 
@@ -1773,17 +1788,18 @@ def run_one_year_statsapi(year, data_path="data", league_id=1):
 
 
 def run_statsapi_just_elimination_numbers():
-    teams_dict = json.load(open("./data/teams.json"))
-    PLAYED, UNPLAYED = statsapi_schedule_to_played_unplayed(
-        "./data/schedule_2022_1.json"
+    teams_dict = json.load(open("./non_git_data/teams.json"))
+    PLAYED, UNPLAYED, team_ids_to_names = statsapi_schedule_to_played_unplayed(
+        "./non_git_data/schedule_2025_1.json"
     )
-    SP2022 = SeasonParameters(
-        2022,
+    season_params = SeasonParameters(
+        2025,
         statsapi_played=PLAYED,
         statsapi_unplayed=UNPLAYED,
         statsapi_teams=teams_dict,
+        statsapi_team_ids=team_ids_to_names,
     )
-    for thingamabob in get_division_contenders3(PLAYED, UNPLAYED, SP2022):
+    for thingamabob in get_division_contenders3(PLAYED, UNPLAYED, season_params):
         print(thingamabob)
 
 
