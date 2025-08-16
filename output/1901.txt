@@ -11,7 +11,7 @@ The Detroit Tigers were eliminated from the AL title on 19010917 with 8 games le
 The Boston Braves were eliminated from the NL title on 19010916 with 13 games left to play.
 The Philadelphia Athletics were eliminated from the AL title on 19010913 with 13 games left to play.
 The Baltimore Orioles were eliminated from the AL title on 19010912 with 14 games left to play.
-CIN can only allow ['PIT', 'PHI', 'BRO'] to win 9 total games but they have 11 games left against each other.
+CIN can only allow ['BRO', 'PHI', 'PIT'] to win 9 total games but they have 11 games left against each other.
 It looked like the Cincinnati Reds were in contention after 19010909 but the remaining intra-division games ruled them out.
 The Cincinnati Reds were eliminated from the NL title on 19010909 with 28 games left to play.
 The Washington Senators were eliminated from the AL title on 19010908 with 17 games left to play.

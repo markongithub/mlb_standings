@@ -4,81 +4,81 @@ The AL has 154 games per team.
 The NL has 154 games per team.
 The Boston Red Sox were eliminated from the AL title on 19491002 with 0 games left to play.
 The St. Louis Cardinals were eliminated from the NL title on 19491002 with 0 games left to play.
-CLE can only allow ['NYA', 'BOS'] to win 2 total games but they have 5 games left against each other.
+CLE can only allow ['BOS', 'NYA'] to win 2 total games but they have 5 games left against each other.
 It looked like the Cleveland Indians were in contention after 19490920 but the remaining intra-division games ruled them out.
-DET can only allow ['NYA', 'BOS'] to win 4 total games but they have 5 games left against each other.
+DET can only allow ['BOS', 'NYA'] to win 4 total games but they have 5 games left against each other.
 It looked like the Detroit Tigers were in contention after 19490919 but the remaining intra-division games ruled them out.
 The Cleveland Indians were eliminated from the AL title on 19490920 with 10 games left to play.
 The Detroit Tigers were eliminated from the AL title on 19490919 with 8 games left to play.
-PHA can only allow ['NYA', 'BOS'] to win 3 total games but they have 5 games left against each other.
+PHA can only allow ['BOS', 'NYA'] to win 3 total games but they have 5 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19490915 but the remaining intra-division games ruled them out.
-PHA can only allow ['NYA', 'BOS'] to win 3 total games but they have 5 games left against each other.
+PHA can only allow ['BOS', 'NYA'] to win 3 total games but they have 5 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19490914 but the remaining intra-division games ruled them out.
-PHI can only allow ['SLN', 'BRO'] to win 1 total games but they have 3 games left against each other.
+PHI can only allow ['BRO', 'SLN'] to win 1 total games but they have 3 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19490913 but the remaining intra-division games ruled them out.
 The Philadelphia Athletics were eliminated from the AL title on 19490914 with 15 games left to play.
 The Philadelphia Phillies were eliminated from the NL title on 19490913 with 14 games left to play.
-BSN can only allow ['SLN', 'BRO'] to win 0 total games but they have 3 games left against each other.
+BSN can only allow ['BRO', 'SLN'] to win 0 total games but they have 3 games left against each other.
 It looked like the Boston Braves were in contention after 19490910 but the remaining intra-division games ruled them out.
-NY1 can only allow ['SLN', 'BRO'] to win 0 total games but they have 3 games left against each other.
+NY1 can only allow ['BRO', 'SLN'] to win 0 total games but they have 3 games left against each other.
 It looked like the New York Giants were in contention after 19490910 but the remaining intra-division games ruled them out.
-BSN can only allow ['SLN', 'BRO'] to win 2 total games but they have 3 games left against each other.
+BSN can only allow ['BRO', 'SLN'] to win 2 total games but they have 3 games left against each other.
 It looked like the Boston Braves were in contention after 19490909 but the remaining intra-division games ruled them out.
 The New York Giants were eliminated from the NL title on 19490910 with 18 games left to play.
-BSN can only allow ['SLN', 'BRO'] to win 2 total games but they have 3 games left against each other.
+BSN can only allow ['BRO', 'SLN'] to win 2 total games but they have 3 games left against each other.
 It looked like the Boston Braves were in contention after 19490908 but the remaining intra-division games ruled them out.
 The Boston Braves were eliminated from the NL title on 19490908 with 18 games left to play.
-PIT can only allow ['SLN', 'BRO'] to win 1 total games but they have 3 games left against each other.
+PIT can only allow ['BRO', 'SLN'] to win 1 total games but they have 3 games left against each other.
 It looked like the Pittsburgh Pirates were in contention after 19490905 but the remaining intra-division games ruled them out.
 The Pittsburgh Pirates were eliminated from the NL title on 19490905 with 24 games left to play.
-CIN can only allow ['SLN', 'BRO'] to win 1 total games but they have 3 games left against each other.
+CIN can only allow ['BRO', 'SLN'] to win 1 total games but they have 3 games left against each other.
 It looked like the Cincinnati Reds were in contention after 19490903 but the remaining intra-division games ruled them out.
-CHA can only allow ['NYA', 'BOS'] to win 0 total games but they have 7 games left against each other.
+CHA can only allow ['CLE', 'DET'] to win 7 total games but they have 8 games left against each other.
 It looked like the Chicago White Sox were in contention after 19490902 but the remaining intra-division games ruled them out.
-CIN can only allow ['SLN', 'BRO'] to win 1 total games but they have 3 games left against each other.
+CIN can only allow ['BRO', 'SLN'] to win 1 total games but they have 3 games left against each other.
 It looked like the Cincinnati Reds were in contention after 19490902 but the remaining intra-division games ruled them out.
-CHA can only allow ['NYA', 'BOS'] to win 3 total games but they have 7 games left against each other.
+CHA can only allow ['BOS', 'NYA'] to win 3 total games but they have 7 games left against each other.
 It looked like the Chicago White Sox were in contention after 19490901 but the remaining intra-division games ruled them out.
-CIN can only allow ['SLN', 'BRO'] to win 2 total games but they have 3 games left against each other.
+CIN can only allow ['BRO', 'SLN'] to win 2 total games but they have 3 games left against each other.
 It looked like the Cincinnati Reds were in contention after 19490901 but the remaining intra-division games ruled them out.
-CHA can only allow ['NYA', 'BOS'] to win 4 total games but they have 7 games left against each other.
+CHA can only allow ['BOS', 'NYA'] to win 4 total games but they have 7 games left against each other.
 It looked like the Chicago White Sox were in contention after 19490831 but the remaining intra-division games ruled them out.
 The Cincinnati Reds were eliminated from the NL title on 19490901 with 28 games left to play.
-CHA can only allow ['NYA', 'BOS'] to win 5 total games but they have 7 games left against each other.
+CHA can only allow ['BOS', 'NYA'] to win 5 total games but they have 7 games left against each other.
 It looked like the Chicago White Sox were in contention after 19490830 but the remaining intra-division games ruled them out.
-CHA can only allow ['NYA', 'BOS', 'CLE', 'DET'] to win 23 total games but they have 27 games left against each other.
+CHA can only allow ['BOS', 'CLE', 'DET', 'NYA'] to win 23 total games but they have 27 games left against each other.
 It looked like the Chicago White Sox were in contention after 19490829 but the remaining intra-division games ruled them out.
-CHA can only allow ['NYA', 'BOS', 'CLE', 'DET'] to win 26 total games but they have 29 games left against each other.
+CHA can only allow ['BOS', 'CLE', 'DET', 'NYA'] to win 26 total games but they have 29 games left against each other.
 It looked like the Chicago White Sox were in contention after 19490828 but the remaining intra-division games ruled them out.
 The Chicago White Sox were eliminated from the AL title on 19490828 with 29 games left to play.
 The Chicago Cubs were eliminated from the NL title on 19490828 with 27 games left to play.
-WS1 can only allow ['NYA', 'BOS'] to win 2 total games but they have 7 games left against each other.
+WS1 can only allow ['BOS', 'CLE', 'DET'] to win 12 total games but they have 18 games left against each other.
 It looked like the Washington Senators were in contention after 19490826 but the remaining intra-division games ruled them out.
-WS1 can only allow ['NYA', 'BOS'] to win 6 total games but they have 7 games left against each other.
+WS1 can only allow ['BOS', 'CLE', 'DET', 'PHA'] to win 29 total games but they have 32 games left against each other.
 It looked like the Washington Senators were in contention after 19490825 but the remaining intra-division games ruled them out.
-SLA can only allow ['NYA', 'BOS'] to win 3 total games but they have 7 games left against each other.
+SLA can only allow ['BOS', 'CLE', 'DET'] to win 14 total games but they have 18 games left against each other.
 It looked like the St. Louis Browns were in contention after 19490824 but the remaining intra-division games ruled them out.
-WS1 can only allow ['NYA', 'BOS', 'CLE'] to win 17 total games but they have 18 games left against each other.
+WS1 can only allow ['BOS', 'CLE', 'NYA'] to win 17 total games but they have 18 games left against each other.
 It looked like the Washington Senators were in contention after 19490824 but the remaining intra-division games ruled them out.
-SLA can only allow ['NYA', 'BOS'] to win 3 total games but they have 7 games left against each other.
+SLA can only allow ['BOS', 'CLE', 'DET'] to win 15 total games but they have 18 games left against each other.
 It looked like the St. Louis Browns were in contention after 19490823 but the remaining intra-division games ruled them out.
-WS1 can only allow ['NYA', 'BOS', 'CLE'] to win 17 total games but they have 18 games left against each other.
+WS1 can only allow ['BOS', 'CLE', 'NYA'] to win 17 total games but they have 18 games left against each other.
 It looked like the Washington Senators were in contention after 19490823 but the remaining intra-division games ruled them out.
-SLA can only allow ['NYA', 'BOS'] to win 3 total games but they have 7 games left against each other.
+SLA can only allow ['BOS', 'CLE', 'DET'] to win 16 total games but they have 18 games left against each other.
 It looked like the St. Louis Browns were in contention after 19490822 but the remaining intra-division games ruled them out.
-WS1 can only allow ['NYA', 'BOS', 'CLE'] to win 17 total games but they have 18 games left against each other.
+WS1 can only allow ['BOS', 'CLE', 'NYA'] to win 17 total games but they have 18 games left against each other.
 It looked like the Washington Senators were in contention after 19490822 but the remaining intra-division games ruled them out.
-SLA can only allow ['NYA', 'BOS'] to win 3 total games but they have 7 games left against each other.
+SLA can only allow ['BOS', 'CLE', 'DET'] to win 16 total games but they have 18 games left against each other.
 It looked like the St. Louis Browns were in contention after 19490821 but the remaining intra-division games ruled them out.
-WS1 can only allow ['NYA', 'BOS', 'CLE'] to win 17 total games but they have 18 games left against each other.
+WS1 can only allow ['BOS', 'CLE', 'NYA'] to win 17 total games but they have 18 games left against each other.
 It looked like the Washington Senators were in contention after 19490821 but the remaining intra-division games ruled them out.
-SLA can only allow ['NYA', 'BOS'] to win 6 total games but they have 7 games left against each other.
+SLA can only allow ['BOS', 'NYA'] to win 6 total games but they have 7 games left against each other.
 It looked like the St. Louis Browns were in contention after 19490820 but the remaining intra-division games ruled them out.
-WS1 can only allow ['NYA', 'BOS', 'CLE', 'PHA', 'DET'] to win 52 total games but they have 55 games left against each other.
+WS1 can only allow ['BOS', 'CLE', 'DET', 'NYA', 'PHA'] to win 52 total games but they have 55 games left against each other.
 It looked like the Washington Senators were in contention after 19490820 but the remaining intra-division games ruled them out.
-SLA can only allow ['NYA', 'BOS', 'CLE'] to win 16 total games but they have 18 games left against each other.
+SLA can only allow ['BOS', 'CLE', 'NYA'] to win 16 total games but they have 18 games left against each other.
 It looked like the St. Louis Browns were in contention after 19490819 but the remaining intra-division games ruled them out.
 The Washington Senators were eliminated from the AL title on 19490820 with 40 games left to play.
-SLA can only allow ['NYA', 'BOS', 'CLE', 'PHA', 'DET'] to win 49 total games but they have 57 games left against each other.
+SLA can only allow ['BOS', 'CLE', 'DET', 'NYA', 'PHA'] to win 49 total games but they have 57 games left against each other.
 It looked like the St. Louis Browns were in contention after 19490818 but the remaining intra-division games ruled them out.
 The St. Louis Browns were eliminated from the AL title on 19490818 with 39 games left to play.

@@ -14,23 +14,23 @@ The St.Louis Browns were eliminated from the AL title on 19090906 with 29 games 
 The Philadelphia Phillies were eliminated from the NL title on 19090904 with 30 games left to play.
 The St. Louis Cardinals were eliminated from the NL title on 19090828 with 39 games left to play.
 The Brooklyn Dodgers were eliminated from the NL title on 19090827 with 41 games left to play.
-WS1 can only allow ['DET', 'PHA'] to win 1 total games but they have 5 games left against each other.
+WS1 can only allow ['BOS', 'PHA'] to win 2 total games but they have 3 games left against each other.
 It looked like the Washington Senators were in contention after 19090825 but the remaining intra-division games ruled them out.
-WS1 can only allow ['PHA', 'DET'] to win 2 total games but they have 6 games left against each other.
+WS1 can only allow ['BOS', 'PHA'] to win 2 total games but they have 3 games left against each other.
 It looked like the Washington Senators were in contention after 19090824 but the remaining intra-division games ruled them out.
-WS1 can only allow ['PHA', 'DET'] to win 5 total games but they have 7 games left against each other.
+WS1 can only allow ['DET', 'PHA'] to win 5 total games but they have 7 games left against each other.
 It looked like the Washington Senators were in contention after 19090823 but the remaining intra-division games ruled them out.
-WS1 can only allow ['PHA', 'DET', 'BOS'] to win 14 total games but they have 17 games left against each other.
+WS1 can only allow ['BOS', 'DET', 'PHA'] to win 14 total games but they have 17 games left against each other.
 It looked like the Washington Senators were in contention after 19090822 but the remaining intra-division games ruled them out.
-WS1 can only allow ['PHA', 'DET', 'BOS', 'CLE', 'NYA'] to win 61 total games but they have 62 games left against each other.
+WS1 can only allow ['BOS', 'CLE', 'DET', 'NYA', 'PHA'] to win 61 total games but they have 62 games left against each other.
 It looked like the Washington Senators were in contention after 19090821 but the remaining intra-division games ruled them out.
-WS1 can only allow ['PHA', 'DET', 'BOS', 'CLE', 'CHA', 'NYA', 'SLA'] to win 123 total games but they have 127 games left against each other.
+WS1 can only allow ['BOS', 'CHA', 'CLE', 'DET', 'NYA', 'PHA', 'SLA'] to win 123 total games but they have 127 games left against each other.
 It looked like the Washington Senators were in contention after 19090820 but the remaining intra-division games ruled them out.
 The Washington Senators were eliminated from the AL title on 19090820 with 44 games left to play.
-BSN can only allow ['PIT', 'CHN'] to win 6 total games but they have 8 games left against each other.
+BSN can only allow ['CHN', 'PIT'] to win 6 total games but they have 8 games left against each other.
 It looked like the Boston Braves were in contention after 19090817 but the remaining intra-division games ruled them out.
-BSN can only allow ['PIT', 'CHN', 'NY1'] to win 22 total games but they have 27 games left against each other.
+BSN can only allow ['CHN', 'NY1', 'PIT'] to win 22 total games but they have 27 games left against each other.
 It looked like the Boston Braves were in contention after 19090816 but the remaining intra-division games ruled them out.
-BSN can only allow ['PIT', 'CHN', 'NY1'] to win 22 total games but they have 27 games left against each other.
+BSN can only allow ['CHN', 'NY1', 'PIT'] to win 22 total games but they have 27 games left against each other.
 It looked like the Boston Braves were in contention after 19090815 but the remaining intra-division games ruled them out.
 The Boston Braves were eliminated from the NL title on 19090815 with 49 games left to play.

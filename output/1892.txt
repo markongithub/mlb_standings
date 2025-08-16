@@ -5,20 +5,20 @@ The Cleveland Spiders were eliminated from the NL title on 18921012 with 7 games
 The Brooklyn Dodgers were eliminated from the NL title on 18921008 with 6 games left to play.
 The Philadelphia Phillies were eliminated from the NL title on 18921004 with 11 games left to play.
 The Cincinnati Reds were eliminated from the NL title on 18920930 with 15 games left to play.
-PIT can only allow ['BSN', 'BRO'] to win 3 total games but they have 5 games left against each other.
+PIT can only allow ['BRO', 'BSN'] to win 3 total games but they have 5 games left against each other.
 It looked like the Pittsburgh Pirates were in contention after 18920925 but the remaining intra-division games ruled them out.
-PIT can only allow ['BSN', 'BRO'] to win 3 total games but they have 5 games left against each other.
+PIT can only allow ['BRO', 'BSN'] to win 3 total games but they have 5 games left against each other.
 It looked like the Pittsburgh Pirates were in contention after 18920924 but the remaining intra-division games ruled them out.
 The Pittsburgh Pirates were eliminated from the NL title on 18920924 with 17 games left to play.
 The Chicago Cubs were eliminated from the NL title on 18920920 with 28 games left to play.
 The New York Giants were eliminated from the NL title on 18920917 with 26 games left to play.
-LS3 can only allow ['BSN', 'BRO'] to win 3 total games but they have 5 games left against each other.
+LS3 can only allow ['BRO', 'BSN'] to win 3 total games but they have 5 games left against each other.
 It looked like the Louisville Colonels were in contention after 18920912 but the remaining intra-division games ruled them out.
 The Louisville Colonels were eliminated from the NL title on 18920912 with 28 games left to play.
 The St. Louis Cardinals were eliminated from the NL title on 18920912 with 31 games left to play.
-WSN can only allow ['BSN', 'BRO'] to win 2 total games but they have 5 games left against each other.
+WSN can only allow ['BRO', 'BSN'] to win 2 total games but they have 5 games left against each other.
 It looked like the Washington Senators were in contention after 18920909 but the remaining intra-division games ruled them out.
 The Washington Senators were eliminated from the NL title on 18920909 with 30 games left to play.
-BLN can only allow ['BSN', 'BRO'] to win 4 total games but they have 5 games left against each other.
+BLN can only allow ['BRO', 'BSN'] to win 4 total games but they have 5 games left against each other.
 It looked like the Baltimore Orioles were in contention after 18920901 but the remaining intra-division games ruled them out.
 The Baltimore Orioles were eliminated from the NL title on 18920901 with 40 games left to play.

@@ -70,7 +70,7 @@ class SeasonParameters(object):
 
 
 def debug(message):
-    if os.environ.get('DEBUG'):
+    if os.environ.get("DEBUG"):
         print(message)
 
 
@@ -307,6 +307,7 @@ def division_contenders(standings_immutable, division_winners=1, use_percentage=
             division_win_threshold[division] = (
                 df.loc[(df["div"] == division)]["W"].nlargest(division_winners).min()
             )
+
         # print(f'Win thresholds by division: {division_win_threshold}')
         def i_fail_at_pandas(division):
             return division_win_threshold[division]
@@ -320,6 +321,7 @@ def division_contenders(standings_immutable, division_winners=1, use_percentage=
                 .nlargest(division_winners)
                 .min()
             )
+
         # print(f'Win thresholds by division: {division_win_threshold}')
         def i_fail_at_pandas(division):
             return division_win_threshold[division]
@@ -359,6 +361,7 @@ def load_schedule(filename):
         header=None,
         names=schedule_columns,
         usecols=range(len(schedule_columns)),
+        dtype=object,
     )
 
 
@@ -516,7 +519,7 @@ def powerset(s):
 
 def all_subset_sums(matchups, threats, team_str="This team"):
     all_rivals = threats.index
-    for subset in powerset(all_rivals):
+    for subset in powerset(set(all_rivals)):
         if len(subset) < 2:
             continue
         if "betterT" in matchups.columns:
@@ -535,7 +538,7 @@ def all_subset_sums(matchups, threats, team_str="This team"):
             pass
         else:
             print(
-                f"{team_str} can only allow {subset} to win {allowable_win_count} total games but they have {subset_matchup_count} games left against each other."
+                f"{team_str} can only allow {sorted(subset)} to win {allowable_win_count} total games but they have {subset_matchup_count} games left against each other."
             )
             return False
     return True
@@ -566,6 +569,7 @@ def wildcard_standings(standings_immutable, season_params):
     # I hate myself for this
     df["div"] = season_params.divisions["div"]
     df["lg"] = season_params.divisions["lg"]
+
     # I have no idea what I am doing.
     def why_is_this_necessary(league):
         return season_params.season_lengths[league]
@@ -1005,6 +1009,8 @@ def dumb_matrix_sum(matchups, threats):
 # NICKNAMES = load_nicknames('data/CurrentNames.csv')
 # run_one_year(1899)
 correct_1899_standings = '{"W":{"BRO":101,"BSN":95,"PHI":94,"BLN":86,"SLN":84,"CIN":83,"PIT":76,"CHN":75,"LS3":75,"NY1":60,"WSN":54,"CL4":20},"L":{"BRO":47,"BSN":57,"PHI":58,"BLN":62,"SLN":67,"CIN":67,"PIT":73,"CHN":73,"LS3":77,"NY1":90,"WSN":98,"CL4":134}}'
+
+
 # thanks https://stackoverflow.com/a/57915246
 class NpEncoder(json.JSONEncoder):
     def default(self, obj):
@@ -1193,7 +1199,7 @@ def show_dumb_elimination_output4(played, unplayed, season_params, schedule=None
     print(
         f"The top {season_params.winners_per_division} teams from each division go to the postseason, plus {season_params.wildcard_count} wild cards."
     )
-    for index, value in season_params.season_lengths.iteritems():
+    for index, value in season_params.season_lengths.items():
         print(f"The {index} has {value} games per team.")
     use_percentage = schedule is not None
     if use_percentage:
@@ -1256,6 +1262,7 @@ def show_dumb_elimination_output4(played, unplayed, season_params, schedule=None
                 .groupby(["alpha1", "alpha2"], as_index=False)
                 .size()
             )
+
             # I have no idea what I am doing.
             def why_is_this_necessary(league):
                 return season_params.season_lengths[league]
@@ -1287,7 +1294,7 @@ def show_dumb_elimination_output4(played, unplayed, season_params, schedule=None
             # print(f"div_contenders_df: {div_contenders_df}")
             winners_by_division = div_contenders_df.groupby(div_contenders_df).size()
             # print(f"winners_by_division: {winners_by_division}")
-            for (index, value) in winners_by_division.items():
+            for index, value in winners_by_division.items():
                 if value > season_params.winners_per_division:
                     contenders_set = set(
                         div_contenders_df.loc[lambda x: x == index].index
@@ -1313,7 +1320,7 @@ def show_dumb_elimination_output4(played, unplayed, season_params, schedule=None
                     .groupby("lg")
                     .size()
                 )
-                for (index, value) in wildcards_by_league.items():
+                for index, value in wildcards_by_league.items():
                     if value > season_params.wildcard_count:
                         contenders_set = set(
                             wildcard_contenders_df.loc[
@@ -1533,7 +1540,7 @@ def all_elimination_numbers(
         for rival in rivals
     }
     set_eliminations = []
-    for subset in powerset(rivals):
+    for subset in powerset(set(rivals)):
         if len(subset) < 1:
             continue
         their_remaining = remaining.loc[

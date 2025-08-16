@@ -6,29 +6,29 @@ The St.Louis Browns were eliminated from the AL title on 19020928 with 4 games l
 The Chicago White Sox were eliminated from the AL title on 19020926 with 9 games left to play.
 The Boston Red Sox were eliminated from the AL title on 19020924 with 6 games left to play.
 The Cleveland Indians were eliminated from the AL title on 19020920 with 10 games left to play.
-WS1 can only allow ['PHA', 'BOS'] to win 3 total games but they have 6 games left against each other.
+WS1 can only allow ['BOS', 'PHA'] to win 3 total games but they have 6 games left against each other.
 It looked like the Washington Senators were in contention after 19020914 but the remaining intra-division games ruled them out.
-WS1 can only allow ['PHA', 'BOS'] to win 3 total games but they have 6 games left against each other.
+WS1 can only allow ['BOS', 'PHA'] to win 3 total games but they have 6 games left against each other.
 It looked like the Washington Senators were in contention after 19020913 but the remaining intra-division games ruled them out.
-WS1 can only allow ['PHA', 'BOS'] to win 3 total games but they have 6 games left against each other.
+WS1 can only allow ['BOS', 'PHA'] to win 3 total games but they have 6 games left against each other.
 It looked like the Washington Senators were in contention after 19020912 but the remaining intra-division games ruled them out.
-WS1 can only allow ['PHA', 'BOS'] to win 4 total games but they have 7 games left against each other.
+WS1 can only allow ['BOS', 'PHA'] to win 4 total games but they have 7 games left against each other.
 It looked like the Washington Senators were in contention after 19020911 but the remaining intra-division games ruled them out.
-WS1 can only allow ['PHA', 'BOS'] to win 6 total games but they have 7 games left against each other.
+WS1 can only allow ['BOS', 'PHA'] to win 6 total games but they have 7 games left against each other.
 It looked like the Washington Senators were in contention after 19020910 but the remaining intra-division games ruled them out.
-BLA can only allow ['PHA', 'BOS'] to win 2 total games but they have 7 games left against each other.
+BLA can only allow ['BOS', 'PHA'] to win 2 total games but they have 7 games left against each other.
 It looked like the Baltimore Orioles were in contention after 19020909 but the remaining intra-division games ruled them out.
-DET can only allow ['PHA', 'BOS'] to win 6 total games but they have 7 games left against each other.
+DET can only allow ['BOS', 'PHA'] to win 6 total games but they have 7 games left against each other.
 It looked like the Detroit Tigers were in contention after 19020909 but the remaining intra-division games ruled them out.
 The Washington Senators were eliminated from the AL title on 19020910 with 18 games left to play.
-BLA can only allow ['PHA', 'BOS'] to win 2 total games but they have 7 games left against each other.
+BLA can only allow ['BOS', 'PHA'] to win 2 total games but they have 7 games left against each other.
 It looked like the Baltimore Orioles were in contention after 19020908 but the remaining intra-division games ruled them out.
-DET can only allow ['PHA', 'BOS'] to win 6 total games but they have 7 games left against each other.
+DET can only allow ['BOS', 'PHA'] to win 6 total games but they have 7 games left against each other.
 It looked like the Detroit Tigers were in contention after 19020908 but the remaining intra-division games ruled them out.
-BLA can only allow ['PHA', 'BOS'] to win 3 total games but they have 7 games left against each other.
+BLA can only allow ['BOS', 'PHA'] to win 3 total games but they have 7 games left against each other.
 It looked like the Baltimore Orioles were in contention after 19020907 but the remaining intra-division games ruled them out.
 The Detroit Tigers were eliminated from the AL title on 19020908 with 24 games left to play.
-BLA can only allow ['PHA', 'BOS'] to win 6 total games but they have 7 games left against each other.
+BLA can only allow ['BOS', 'PHA'] to win 6 total games but they have 7 games left against each other.
 It looked like the Baltimore Orioles were in contention after 19020906 but the remaining intra-division games ruled them out.
 The Baltimore Orioles were eliminated from the AL title on 19020906 with 23 games left to play.
 The Boston Braves were eliminated from the NL title on 19020903 with 28 games left to play.

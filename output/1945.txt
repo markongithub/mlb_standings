@@ -31,24 +31,24 @@ The Chicago White Sox were eliminated from the AL title on 19450911 with 15 game
 BSN can only allow ['CHN', 'SLN'] to win 4 total games but they have 5 games left against each other.
 It looked like the Boston Braves were in contention after 19450905 but the remaining intra-division games ruled them out.
 The Boston Braves were eliminated from the NL title on 19450905 with 24 games left to play.
-CIN can only allow ['CHN', 'SLN', 'BRO', 'NY1', 'PIT'] to win 35 total games but they have 39 games left against each other.
+CIN can only allow ['BRO', 'CHN', 'NY1', 'PIT', 'SLN'] to win 35 total games but they have 39 games left against each other.
 It looked like the Cincinnati Reds were in contention after 19450902 but the remaining intra-division games ruled them out.
-PHA can only allow ['DET', 'WS1'] to win 1 total games but they have 5 games left against each other.
+PHA can only allow ['DET', 'NYA', 'SLA'] to win 11 total games but they have 17 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19450902 but the remaining intra-division games ruled them out.
-PHA can only allow ['DET', 'WS1'] to win 2 total games but they have 5 games left against each other.
+PHA can only allow ['DET', 'NYA', 'SLA'] to win 13 total games but they have 17 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19450901 but the remaining intra-division games ruled them out.
 The Cincinnati Reds were eliminated from the NL title on 19450902 with 30 games left to play.
-PHA can only allow ['DET', 'WS1', 'SLA'] to win 13 total games but they have 15 games left against each other.
+PHA can only allow ['BOS', 'CHA', 'DET', 'NYA', 'SLA'] to win 43 total games but they have 45 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19450831 but the remaining intra-division games ruled them out.
-PHA can only allow ['DET', 'WS1', 'SLA', 'NYA'] to win 27 total games but they have 35 games left against each other.
+PHA can only allow ['CHA', 'CLE', 'DET', 'NYA', 'SLA'] to win 47 total games but they have 48 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19450830 but the remaining intra-division games ruled them out.
-PHA can only allow ['DET', 'WS1', 'SLA', 'NYA'] to win 28 total games but they have 35 games left against each other.
+PHA can only allow ['BOS', 'CHA', 'CLE', 'DET', 'NYA', 'SLA'] to win 63 total games but they have 70 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19450829 but the remaining intra-division games ruled them out.
-PHA can only allow ['DET', 'WS1', 'NYA', 'SLA'] to win 34 total games but they have 36 games left against each other.
+PHA can only allow ['BOS', 'CHA', 'CLE', 'DET', 'NYA', 'SLA'] to win 71 total games but they have 72 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19450828 but the remaining intra-division games ruled them out.
-PHA can only allow ['DET', 'WS1', 'SLA', 'NYA', 'CLE', 'CHA'] to win 70 total games but they have 77 games left against each other.
+PHA can only allow ['BOS', 'CHA', 'DET', 'NYA', 'SLA', 'WS1'] to win 74 total games but they have 75 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19450827 but the remaining intra-division games ruled them out.
-PHA can only allow ['DET', 'WS1', 'SLA', 'NYA', 'CLE', 'CHA'] to win 71 total games but they have 78 games left against each other.
+PHA can only allow ['BOS', 'CHA', 'DET', 'NYA', 'SLA', 'WS1'] to win 75 total games but they have 76 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19450826 but the remaining intra-division games ruled them out.
 The Philadelphia Athletics were eliminated from the AL title on 19450826 with 39 games left to play.
 PHI can only allow ['CHN', 'SLN'] to win 7 total games but they have 12 games left against each other.
@@ -57,12 +57,12 @@ PHI can only allow ['CHN', 'SLN'] to win 8 total games but they have 12 games le
 It looked like the Philadelphia Phillies were in contention after 19450817 but the remaining intra-division games ruled them out.
 PHI can only allow ['CHN', 'SLN'] to win 9 total games but they have 12 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19450816 but the remaining intra-division games ruled them out.
-PHI can only allow ['CHN', 'SLN', 'BRO', 'NY1'] to win 40 total games but they have 46 games left against each other.
+PHI can only allow ['BRO', 'CHN', 'PIT', 'SLN'] to win 40 total games but they have 41 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19450815 but the remaining intra-division games ruled them out.
-PHI can only allow ['CHN', 'SLN', 'BRO', 'NY1'] to win 46 total games but they have 47 games left against each other.
+PHI can only allow ['BRO', 'CHN', 'NY1', 'SLN'] to win 46 total games but they have 47 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19450814 but the remaining intra-division games ruled them out.
-PHI can only allow ['CHN', 'SLN', 'BRO', 'NY1', 'PIT'] to win 68 total games but they have 74 games left against each other.
+PHI can only allow ['BRO', 'CHN', 'NY1', 'PIT', 'SLN'] to win 68 total games but they have 74 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19450813 but the remaining intra-division games ruled them out.
-PHI can only allow ['CHN', 'SLN', 'BRO', 'NY1', 'PIT', 'BSN', 'CIN'] to win 136 total games but they have 143 games left against each other.
+PHI can only allow ['BRO', 'BSN', 'CHN', 'CIN', 'NY1', 'PIT', 'SLN'] to win 136 total games but they have 143 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19450812 but the remaining intra-division games ruled them out.
 The Philadelphia Phillies were eliminated from the NL title on 19450812 with 48 games left to play.

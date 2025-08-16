@@ -16,11 +16,11 @@ It looked like the Detroit Tigers were in contention after 19480913 but the rema
 DET can only allow ['BOS', 'NYA'] to win 2 total games but they have 5 games left against each other.
 It looked like the Detroit Tigers were in contention after 19480912 but the remaining intra-division games ruled them out.
 The Detroit Tigers were eliminated from the AL title on 19480912 with 22 games left to play.
-CHN can only allow ['BSN', 'PIT', 'BRO', 'SLN', 'NY1'] to win 31 total games but they have 32 games left against each other.
+CHN can only allow ['BRO', 'BSN', 'NY1', 'PIT', 'SLN'] to win 31 total games but they have 32 games left against each other.
 It looked like the Chicago Cubs were in contention after 19480910 but the remaining intra-division games ruled them out.
-CIN can only allow ['BSN', 'PIT', 'BRO', 'NY1'] to win 21 total games but they have 22 games left against each other.
+CIN can only allow ['BRO', 'BSN', 'NY1', 'PIT'] to win 21 total games but they have 22 games left against each other.
 It looked like the Cincinnati Reds were in contention after 19480910 but the remaining intra-division games ruled them out.
-PHI can only allow ['BSN', 'PIT', 'BRO', 'SLN', 'NY1'] to win 31 total games but they have 32 games left against each other.
+PHI can only allow ['BRO', 'BSN', 'NY1', 'PIT', 'SLN'] to win 31 total games but they have 32 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19480910 but the remaining intra-division games ruled them out.
 The Chicago Cubs were eliminated from the NL title on 19480910 with 21 games left to play.
 The Cincinnati Reds were eliminated from the NL title on 19480910 with 22 games left to play.
@@ -46,13 +46,13 @@ WS1 can only allow ['BOS', 'NYA', 'PHA'] to win 13 total games but they have 19 
 It looked like the Washington Senators were in contention after 19480829 but the remaining intra-division games ruled them out.
 CHA can only allow ['BOS', 'NYA'] to win 2 total games but they have 8 games left against each other.
 It looked like the Chicago White Sox were in contention after 19480828 but the remaining intra-division games ruled them out.
-WS1 can only allow ['BOS', 'NYA', 'CLE', 'PHA', 'DET'] to win 47 total games but they have 50 games left against each other.
+WS1 can only allow ['BOS', 'CLE', 'DET', 'NYA', 'PHA'] to win 47 total games but they have 50 games left against each other.
 It looked like the Washington Senators were in contention after 19480828 but the remaining intra-division games ruled them out.
 CHA can only allow ['BOS', 'NYA'] to win 6 total games but they have 8 games left against each other.
 It looked like the Chicago White Sox were in contention after 19480827 but the remaining intra-division games ruled them out.
 The Washington Senators were eliminated from the AL title on 19480828 with 33 games left to play.
 CHA can only allow ['BOS', 'NYA', 'PHA'] to win 17 total games but they have 19 games left against each other.
 It looked like the Chicago White Sox were in contention after 19480826 but the remaining intra-division games ruled them out.
-CHA can only allow ['CLE', 'BOS', 'NYA', 'PHA'] to win 29 total games but they have 30 games left against each other.
+CHA can only allow ['BOS', 'CLE', 'NYA', 'PHA'] to win 29 total games but they have 30 games left against each other.
 It looked like the Chicago White Sox were in contention after 19480825 but the remaining intra-division games ruled them out.
 The Chicago White Sox were eliminated from the AL title on 19480825 with 37 games left to play.
