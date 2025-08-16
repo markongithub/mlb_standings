@@ -30,7 +30,7 @@ The Boston Red Sox were eliminated from AL wildcard contention on 19970916 with 
 The Chicago White Sox were eliminated from AL wildcard contention on 19970916 with 12 games left to play.
 The Detroit Tigers were eliminated from AL wildcard contention on 19970916 with 12 games left to play.
 The Montreal Expos were eliminated from NL wildcard contention on 19970916 with 12 games left to play.
-SDN can only allow ['LAN', 'SFN', 'COL'] to win 8 total games but they have 11 games left against each other.
+SDN can only allow ['COL', 'LAN', 'SFN'] to win 8 total games but they have 11 games left against each other.
 It looked like the San Diego Padres were in contention after 19970914 but the remaining intra-division games ruled them out.
 The Chicago Cubs were eliminated from the NLC title on 19970915 with 12 games left to play.
 The Texas Rangers were eliminated from the ALW title on 19970915 with 12 games left to play.

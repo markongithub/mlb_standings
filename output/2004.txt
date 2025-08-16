@@ -26,89 +26,89 @@ The Chicago White Sox were eliminated from the ALC title on 20040920 with 13 gam
 The Chicago Cubs were eliminated from the NLC title on 20040920 with 13 games left to play.
 The Cleveland Indians were eliminated from the ALC title on 20040918 with 14 games left to play.
 The Houston Astros were eliminated from the NLC title on 20040917 with 14 games left to play.
-CIN can only allow ['SFN', 'SDN'] to win 5 total games but they have 6 games left against each other.
+CIN can only allow ['SDN', 'SFN'] to win 5 total games but they have 6 games left against each other.
 It looked like the Cincinnati Reds were in wildcard contention after 20040916 but the remaining intra-contender games ruled them out.
-PIT can only allow ['SFN', 'HOU'] to win 2 total games but they have 3 games left against each other.
+PIT can only allow ['HOU', 'SFN'] to win 2 total games but they have 3 games left against each other.
 It looked like the Pittsburgh Pirates were in wildcard contention after 20040916 but the remaining intra-contender games ruled them out.
 The Chicago White Sox were eliminated from AL wildcard contention on 20040917 with 16 games left to play.
-MIL can only allow ['SFN', 'HOU'] to win 2 total games but they have 3 games left against each other.
+MIL can only allow ['HOU', 'SFN'] to win 2 total games but they have 3 games left against each other.
 It looked like the Milwaukee Brewers were in wildcard contention after 20040915 but the remaining intra-contender games ruled them out.
-PIT can only allow ['SFN', 'SDN'] to win 5 total games but they have 6 games left against each other.
+PIT can only allow ['SDN', 'SFN'] to win 5 total games but they have 6 games left against each other.
 It looked like the Pittsburgh Pirates were in wildcard contention after 20040915 but the remaining intra-contender games ruled them out.
 The Cincinnati Reds were eliminated from NL wildcard contention on 20040916 with 16 games left to play.
 The Cleveland Indians were eliminated from AL wildcard contention on 20040916 with 16 games left to play.
 The Detroit Tigers were eliminated from the ALC title on 20040915 with 18 games left to play.
-COL can only allow ['SFN', 'SDN'] to win 5 total games but they have 6 games left against each other.
+COL can only allow ['SDN', 'SFN'] to win 5 total games but they have 6 games left against each other.
 It looked like the Colorado Rockies were in wildcard contention after 20040914 but the remaining intra-contender games ruled them out.
-NYN can only allow ['SFN', 'HOU'] to win 1 total games but they have 3 games left against each other.
+NYN can only allow ['HOU', 'SFN'] to win 1 total games but they have 3 games left against each other.
 It looked like the New York Mets were in wildcard contention after 20040914 but the remaining intra-contender games ruled them out.
 The Baltimore Orioles were eliminated from AL wildcard contention on 20040915 with 19 games left to play.
 The Milwaukee Brewers were eliminated from NL wildcard contention on 20040915 with 19 games left to play.
 The Pittsburgh Pirates were eliminated from NL wildcard contention on 20040915 with 16 games left to play.
-NYN can only allow ['SFN', 'SDN'] to win 4 total games but they have 6 games left against each other.
+NYN can only allow ['SDN', 'SFN'] to win 4 total games but they have 6 games left against each other.
 It looked like the New York Mets were in wildcard contention after 20040913 but the remaining intra-contender games ruled them out.
 The Colorado Rockies were eliminated from NL wildcard contention on 20040914 with 18 games left to play.
-MON can only allow ['SFN', 'HOU'] to win 1 total games but they have 3 games left against each other.
+MON can only allow ['HOU', 'SFN'] to win 1 total games but they have 3 games left against each other.
 It looked like the Montreal Expos were in wildcard contention after 20040912 but the remaining intra-contender games ruled them out.
 The New York Mets were eliminated from NL wildcard contention on 20040913 with 18 games left to play.
 COL can only allow ['LAN', 'SFN'] to win 5 total games but they have 6 games left against each other.
 It looked like the Colorado Rockies were in contention after 20040911 but the remaining intra-division games ruled them out.
 The Detroit Tigers were eliminated from AL wildcard contention on 20040912 with 21 games left to play.
 The Montreal Expos were eliminated from NL wildcard contention on 20040912 with 20 games left to play.
-BAL can only allow ['NYA', 'BOS'] to win 3 total games but they have 6 games left against each other.
+BAL can only allow ['BOS', 'NYA'] to win 3 total games but they have 6 games left against each other.
 It looked like the Baltimore Orioles were in contention after 20040910 but the remaining intra-division games ruled them out.
-COL can only allow ['LAN', 'SFN', 'SDN'] to win 15 total games but they have 19 games left against each other.
+COL can only allow ['LAN', 'SDN', 'SFN'] to win 15 total games but they have 19 games left against each other.
 It looked like the Colorado Rockies were in contention after 20040910 but the remaining intra-division games ruled them out.
 The New York Mets were eliminated from the NLE title on 20040911 with 21 games left to play.
-BAL can only allow ['NYA', 'BOS'] to win 4 total games but they have 6 games left against each other.
+BAL can only allow ['BOS', 'NYA'] to win 4 total games but they have 6 games left against each other.
 It looked like the Baltimore Orioles were in contention after 20040909 but the remaining intra-division games ruled them out.
 The Colorado Rockies were eliminated from the NLW title on 20040910 with 22 games left to play.
 The Montreal Expos were eliminated from the NLE title on 20040910 with 22 games left to play.
 The Baltimore Orioles were eliminated from the ALE title on 20040909 with 24 games left to play.
 The Tampa Bay Devil Rays were eliminated from AL wildcard contention on 20040909 with 24 games left to play.
-TBA can only allow ['NYA', 'BOS'] to win 5 total games but they have 6 games left against each other.
+TBA can only allow ['BOS', 'NYA'] to win 5 total games but they have 6 games left against each other.
 It looked like the Tampa Bay Devil Rays were in contention after 20040906 but the remaining intra-division games ruled them out.
 The Toronto Blue Jays were eliminated from AL wildcard contention on 20040907 with 24 games left to play.
 The Tampa Bay Devil Rays were eliminated from the ALE title on 20040906 with 27 games left to play.
-TOR can only allow ['NYA', 'BOS'] to win 3 total games but they have 6 games left against each other.
+TOR can only allow ['BOS', 'NYA'] to win 3 total games but they have 6 games left against each other.
 It looked like the Toronto Blue Jays were in contention after 20040903 but the remaining intra-division games ruled them out.
 The Cincinnati Reds were eliminated from the NLC title on 20040904 with 28 games left to play.
 The Kansas City Royals were eliminated from the ALC title on 20040904 with 28 games left to play.
 The Pittsburgh Pirates were eliminated from the NLC title on 20040904 with 27 games left to play.
-SEA can only allow ['OAK', 'ANA', 'TEX'] to win 13 total games but they have 20 games left against each other.
+SEA can only allow ['ANA', 'OAK', 'TEX'] to win 13 total games but they have 20 games left against each other.
 It looked like the Seattle Mariners were in contention after 20040902 but the remaining intra-division games ruled them out.
 The Toronto Blue Jays were eliminated from the ALE title on 20040903 with 27 games left to play.
 The Seattle Mariners were eliminated from AL wildcard contention on 20040903 with 28 games left to play.
-SEA can only allow ['OAK', 'ANA', 'TEX'] to win 17 total games but they have 20 games left against each other.
+SEA can only allow ['ANA', 'OAK', 'TEX'] to win 17 total games but they have 20 games left against each other.
 It looked like the Seattle Mariners were in contention after 20040901 but the remaining intra-division games ruled them out.
 The Milwaukee Brewers were eliminated from the NLC title on 20040901 with 31 games left to play.
 The Seattle Mariners were eliminated from the ALW title on 20040901 with 30 games left to play.
 KCA can only allow ['ANA', 'TEX'] to win 6 total games but they have 7 games left against each other.
 It looked like the Kansas City Royals were in wildcard contention after 20040831 but the remaining intra-contender games ruled them out.
-ARI can only allow ['SDN', 'SFN'] to win 1 total games but they have 6 games left against each other.
+ARI can only allow ['CHN', 'CIN', 'HOU', 'PIT'] to win 25 total games but they have 33 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20040830 but the remaining intra-contender games ruled them out.
 KCA can only allow ['ANA', 'TEX'] to win 6 total games but they have 7 games left against each other.
 It looked like the Kansas City Royals were in wildcard contention after 20040830 but the remaining intra-contender games ruled them out.
-ARI can only allow ['SDN', 'SFN'] to win 1 total games but they have 6 games left against each other.
+ARI can only allow ['CHN', 'CIN', 'HOU', 'PIT'] to win 28 total games but they have 34 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20040829 but the remaining intra-contender games ruled them out.
-KCA can only allow ['BOS', 'ANA', 'TEX'] to win 10 total games but they have 13 games left against each other.
+KCA can only allow ['ANA', 'BOS', 'TEX'] to win 10 total games but they have 13 games left against each other.
 It looked like the Kansas City Royals were in wildcard contention after 20040829 but the remaining intra-contender games ruled them out.
-ARI can only allow ['SDN', 'SFN'] to win 5 total games but they have 6 games left against each other.
+ARI can only allow ['CHN', 'CIN', 'HOU', 'PIT'] to win 34 total games but they have 35 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20040828 but the remaining intra-contender games ruled them out.
 The Kansas City Royals were eliminated from AL wildcard contention on 20040829 with 33 games left to play.
-ARI can only allow ['CHN', 'HOU', 'CIN', 'PIT'] to win 35 total games but they have 36 games left against each other.
+ARI can only allow ['CHN', 'CIN', 'HOU', 'PIT'] to win 35 total games but they have 36 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20040827 but the remaining intra-contender games ruled them out.
-ARI can only allow ['CHN', 'HOU', 'CIN', 'PIT'] to win 36 total games but they have 37 games left against each other.
+ARI can only allow ['CHN', 'CIN', 'HOU', 'PIT'] to win 36 total games but they have 37 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20040826 but the remaining intra-contender games ruled them out.
-ARI can only allow ['LAN', 'SFN'] to win 3 total games but they have 6 games left against each other.
+ARI can only allow ['LAN', 'SDN'] to win 5 total games but they have 7 games left against each other.
 It looked like the Arizona Diamondbacks were in contention after 20040825 but the remaining intra-division games ruled them out.
-ARI can only allow ['CHN', 'SDN', 'SFN', 'HOU', 'CIN', 'PIT'] to win 46 total games but they have 47 games left against each other.
+ARI can only allow ['CHN', 'CIN', 'HOU', 'MIL', 'PIT'] to win 56 total games but they have 58 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20040825 but the remaining intra-contender games ruled them out.
-ARI can only allow ['LAN', 'SFN', 'SDN'] to win 13 total games but they have 19 games left against each other.
+ARI can only allow ['LAN', 'SDN', 'SFN'] to win 13 total games but they have 19 games left against each other.
 It looked like the Arizona Diamondbacks were in contention after 20040824 but the remaining intra-division games ruled them out.
-ARI can only allow ['CHN', 'SFN', 'FLO', 'HOU', 'CIN', 'PHI', 'NYN', 'PIT', 'MIL'] to win 107 total games but they have 109 games left against each other.
+ARI can only allow ['CHN', 'CIN', 'FLO', 'HOU', 'MIL', 'MON', 'NYN', 'PHI', 'PIT'] to win 123 total games but they have 127 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20040824 but the remaining intra-contender games ruled them out.
-ARI can only allow ['LAN', 'SFN', 'SDN'] to win 18 total games but they have 19 games left against each other.
+ARI can only allow ['LAN', 'SDN', 'SFN'] to win 18 total games but they have 19 games left against each other.
 It looked like the Arizona Diamondbacks were in contention after 20040823 but the remaining intra-division games ruled them out.
 The Arizona Diamondbacks were eliminated from NL wildcard contention on 20040824 with 35 games left to play.
 The Arizona Diamondbacks were eliminated from the NLW title on 20040823 with 36 games left to play.

@@ -16,10 +16,10 @@ The Atlanta Braves were eliminated from NL wildcard contention on 20140921 with 
 The Miami Marlins were eliminated from NL wildcard contention on 20140920 with 8 games left to play.
 The New York Mets were eliminated from NL wildcard contention on 20140919 with 8 games left to play.
 The Tampa Bay Rays were eliminated from AL wildcard contention on 20140919 with 8 games left to play.
-SDN can only allow ['PIT', 'MIL'] to win 2 total games but they have 3 games left against each other.
+SDN can only allow ['MIL', 'PIT'] to win 2 total games but they have 3 games left against each other.
 It looked like the San Diego Padres were in wildcard contention after 20140917 but the remaining intra-contender games ruled them out.
 The Oakland Athletics were eliminated from the ALW title on 20140917 with 11 games left to play.
-PHI can only allow ['PIT', 'MIL'] to win 1 total games but they have 3 games left against each other.
+PHI can only allow ['MIL', 'PIT'] to win 1 total games but they have 3 games left against each other.
 It looked like the Philadelphia Phillies were in wildcard contention after 20140916 but the remaining intra-contender games ruled them out.
 The Cincinnati Reds were eliminated from NL wildcard contention on 20140917 with 9 games left to play.
 The San Diego Padres were eliminated from NL wildcard contention on 20140917 with 11 games left to play.
@@ -40,30 +40,30 @@ It looked like the San Diego Padres were in contention after 20140912 but the re
 The Chicago White Sox were eliminated from the ALC title on 20140913 with 14 games left to play.
 The Philadelphia Phillies were eliminated from the NLE title on 20140913 with 14 games left to play.
 The Houston Astros were eliminated from AL wildcard contention on 20140913 with 14 games left to play.
-CHN can only allow ['SLN', 'PIT', 'MIL', 'CIN'] to win 17 total games but they have 18 games left against each other.
+CHN can only allow ['CIN', 'MIL', 'PIT', 'SLN'] to win 17 total games but they have 18 games left against each other.
 It looked like the Chicago Cubs were in contention after 20140911 but the remaining intra-division games ruled them out.
 SDN can only allow ['LAN', 'SFN'] to win 4 total games but they have 6 games left against each other.
 It looked like the San Diego Padres were in contention after 20140911 but the remaining intra-division games ruled them out.
-MIN can only allow ['KCA', 'DET'] to win 0 total games but they have 3 games left against each other.
+MIN can only allow ['DET', 'KCA'] to win 0 total games but they have 3 games left against each other.
 It looked like the Minnesota Twins were in contention after 20140910 but the remaining intra-division games ruled them out.
 SDN can only allow ['LAN', 'SFN'] to win 5 total games but they have 6 games left against each other.
 It looked like the San Diego Padres were in contention after 20140910 but the remaining intra-division games ruled them out.
 The Chicago Cubs were eliminated from the NLC title on 20140911 with 16 games left to play.
 The Tampa Bay Rays were eliminated from the ALE title on 20140911 with 15 games left to play.
-ARI can only allow ['PIT', 'MIL'] to win 1 total games but they have 3 games left against each other.
+ARI can only allow ['ATL', 'PIT'] to win 1 total games but they have 4 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20140910 but the remaining intra-contender games ruled them out.
 The Minnesota Twins were eliminated from AL wildcard contention on 20140911 with 16 games left to play.
-MIN can only allow ['KCA', 'DET'] to win 1 total games but they have 4 games left against each other.
+MIN can only allow ['DET', 'KCA'] to win 1 total games but they have 4 games left against each other.
 It looked like the Minnesota Twins were in contention after 20140909 but the remaining intra-division games ruled them out.
 The San Diego Padres were eliminated from the NLW title on 20140910 with 17 games left to play.
-COL can only allow ['PIT', 'ATL'] to win 3 total games but they have 4 games left against each other.
+COL can only allow ['ATL', 'PIT'] to win 3 total games but they have 4 games left against each other.
 It looked like the Colorado Rockies were in wildcard contention after 20140909 but the remaining intra-contender games ruled them out.
 The Arizona Diamondbacks were eliminated from NL wildcard contention on 20140910 with 17 games left to play.
 The Boston Red Sox were eliminated from AL wildcard contention on 20140910 with 16 games left to play.
-MIN can only allow ['KCA', 'DET'] to win 2 total games but they have 5 games left against each other.
+MIN can only allow ['DET', 'KCA'] to win 2 total games but they have 5 games left against each other.
 It looked like the Minnesota Twins were in contention after 20140908 but the remaining intra-division games ruled them out.
 The Colorado Rockies were eliminated from NL wildcard contention on 20140909 with 17 games left to play.
-MIN can only allow ['KCA', 'DET'] to win 3 total games but they have 6 games left against each other.
+MIN can only allow ['DET', 'KCA'] to win 3 total games but they have 6 games left against each other.
 It looked like the Minnesota Twins were in contention after 20140907 but the remaining intra-division games ruled them out.
 The Boston Red Sox were eliminated from the ALE title on 20140907 with 19 games left to play.
 The Minnesota Twins were eliminated from the ALC title on 20140907 with 19 games left to play.

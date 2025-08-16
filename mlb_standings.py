@@ -162,7 +162,7 @@ def fix_1981(game_log, schedule):
     gl_out = game_log.loc[game_log["date"] <= 19810611]
     sched_out = schedule.loc[
         (schedule["date"] <= "19810611")
-        & ((schedule["makeup_date"].isna()) | (schedule["makeup_date"] <= 19810611))
+        & ((schedule["makeup_date"].isna()) | (schedule["makeup_date"] <= "19810611"))
     ]
     return gl_out, sched_out
 
@@ -584,16 +584,17 @@ def wildcard_standings(standings_immutable, season_params):
         df.groupby("div").head(season_params.winners_per_division).index,
         "division_leader",
     ] = True
-    # print(f"df after loc.groupby business: {df}")
+    debug(f"df after loc.groupby business: {df}")
     wildcard_wins_by_league = (
         df.loc[df["division_leader"] == False]
         .sort_values(by=["W"], ascending=False)
         .groupby("lg")
-        .nth(season_params.wildcard_count - 1)["W"]
+        .nth(season_params.wildcard_count - 1)[["lg", "W"]]
+        .set_index("lg") # I thought groupby would automatically set the index but here we are
     )
     # print(f"wildcard_wins_by_league: {wildcard_wins_by_league}")
     merge1 = df.merge(wildcard_wins_by_league, left_on=["lg"], right_index=True)
-    # print(f"merge1: {merge1}")
+    debug(f"merge1: {merge1}")
     # print(f'merge1 OAK: {merge1.loc["OAK"]}')
     return merge1.loc[merge1["max_wins"] >= merge1["W_y"]][
         ["W_x", "L", "div", "lg", "max_wins", "division_leader"]
@@ -612,6 +613,12 @@ def wildcard_threats(standings_immutable, season_params, team):
     my_league = season_params.divisions.loc[team]["lg"]
     my_max_wins = df.loc[team]["max_wins"]
     df = df.loc[(df["lg"] == my_league) & (df["division_leader"] == False)]
+    # This is the part that breaks things. If there is a tie for the last
+    # wildcard, at least under pre-2020 rules, we have to consider them separately.
+    # Consider the AL standings on 2016-09-13.
+    # https://www.baseball-reference.com/boxes/index.fcgi?date=2016-09-13
+    # Toronto and Baltimore are tied. Oakland can catch Baltimore but they can't catch Toronto.
+    # So we have to consider them separately, and I think that means Oakland IS in contention.
     df = df.drop(df.nlargest(season_params.wildcard_count - 1, columns=["W"]).index)
     return my_max_wins - df["W"]
 
@@ -640,7 +647,7 @@ def is_wild_card_contender_with_rivalries(played, unplayed, season_params, date,
     matchups = games_between_wildcard_rivals_after_date(
         played, unplayed, season_params, date, team
     )
-    # print(f'matchups: {matchups}')
+    debug(f"matchups: {matchups}")
     standings = wildcard_standings(
         compute_standings(played.loc[(played["completion_date"] <= date)]),
         season_params,
@@ -648,6 +655,7 @@ def is_wild_card_contender_with_rivalries(played, unplayed, season_params, date,
     # print(f'About to call wildcard_threats where standings has these columns: {standings.columns}')
     threats = wildcard_threats(standings, season_params, team)
     sorted_rivals = sort_rivals(matchups, threats)
+    debug(f"sorted_rivals: {sorted_rivals}")
     return all_subset_sums(sorted_rivals, threats, team)
 
 
@@ -1282,13 +1290,13 @@ def show_dumb_elimination_output4(played, unplayed, season_params, schedule=None
         )
         div_contenders = set(div_contenders_df.index)
         debug(f"naive division contenders: {sorted(div_contenders)}")
-        # print(f'My busted view of the wildcard standings: {wildcard_standings(current_standings, divisions, wildcard_count, division_winners=winners_per_division, games_per_season=games_per_season)}')
         wildcard_contenders_df = wildcard_standings(current_standings, season_params)
+        debug(f'My busted view of the wildcard standings: {wildcard_contenders_df}')
         wildcard_contenders = set(wildcard_contenders_df.index)
 
-        # print(
-        #   f"naive wildcard contenders after {date_str} games: {sorted(wildcard_contenders)}"
-        # )
+        debug(
+          f"naive wildcard contenders after {date_str} games: {sorted(wildcard_contenders)}"
+        )
         if current_date == max_date:
             # check for end-of-season ties
             # print(f"div_contenders_df: {div_contenders_df}")
@@ -1397,7 +1405,7 @@ def show_dumb_elimination_output4(played, unplayed, season_params, schedule=None
                 tomorrows_wildcard_contenders
                 and supposed_contender not in tomorrows_wildcard_contenders
             ):
-                # print(f'let\'s see if {supposed_contender} is really still in wildcard contention')
+                debug(f"let\'s see if {supposed_contender} is really still in wildcard contention")
                 if not is_wild_card_contender_with_rivalries(
                     played, unplayed, season_params, current_date, supposed_contender
                 ):

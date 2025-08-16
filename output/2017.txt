@@ -38,22 +38,22 @@ The New York Mets were eliminated from NL wildcard contention on 20170914 with 1
 CIN can only allow ['CHN', 'SLN'] to win 4 total games but they have 7 games left against each other.
 It looked like the Cincinnati Reds were in contention after 20170912 but the remaining intra-division games ruled them out.
 The Kansas City Royals were eliminated from the ALC title on 20170913 with 17 games left to play.
-CHA can only allow ['ANA', 'TEX', 'SEA'] to win 8 total games but they have 11 games left against each other.
+CHA can only allow ['ANA', 'SEA', 'TEX'] to win 8 total games but they have 11 games left against each other.
 It looked like the Chicago White Sox were in wildcard contention after 20170912 but the remaining intra-contender games ruled them out.
-CIN can only allow ['CHN', 'SLN', 'MIL'] to win 13 total games but they have 14 games left against each other.
+CIN can only allow ['CHN', 'MIL', 'SLN'] to win 13 total games but they have 14 games left against each other.
 It looked like the Cincinnati Reds were in contention after 20170911 but the remaining intra-division games ruled them out.
 The Chicago White Sox were eliminated from AL wildcard contention on 20170912 with 18 games left to play.
 The Cincinnati Reds were eliminated from NL wildcard contention on 20170912 with 17 games left to play.
-CIN can only allow ['CHN', 'SLN', 'MIL'] to win 13 total games but they have 14 games left against each other.
+CIN can only allow ['CHN', 'MIL', 'SLN'] to win 13 total games but they have 14 games left against each other.
 It looked like the Cincinnati Reds were in contention after 20170910 but the remaining intra-division games ruled them out.
 The Cincinnati Reds were eliminated from the NLC title on 20170910 with 18 games left to play.
 The Miami Marlins were eliminated from the NLE title on 20170910 with 19 games left to play.
-PHI can only allow ['SLN', 'MIL', 'PIT'] to win 14 total games but they have 15 games left against each other.
+PHI can only allow ['MIL', 'PIT', 'SLN'] to win 14 total games but they have 15 games left against each other.
 It looked like the Philadelphia Phillies were in wildcard contention after 20170907 but the remaining intra-contender games ruled them out.
-SFN can only allow ['SLN', 'MIL', 'PIT'] to win 14 total games but they have 15 games left against each other.
+SFN can only allow ['MIL', 'PIT', 'SLN'] to win 14 total games but they have 15 games left against each other.
 It looked like the San Francisco Giants were in wildcard contention after 20170907 but the remaining intra-contender games ruled them out.
 The Atlanta Braves were eliminated from the NLE title on 20170907 with 23 games left to play.
-SFN can only allow ['SLN', 'MIL', 'PIT'] to win 14 total games but they have 15 games left against each other.
+SFN can only allow ['MIL', 'PIT', 'SLN'] to win 14 total games but they have 15 games left against each other.
 It looked like the San Francisco Giants were in wildcard contention after 20170906 but the remaining intra-contender games ruled them out.
 The Philadelphia Phillies were eliminated from NL wildcard contention on 20170907 with 22 games left to play.
 The Detroit Tigers were eliminated from the ALC title on 20170906 with 23 games left to play.

@@ -19,6 +19,6 @@ The California Angels were eliminated from the AL title on 19680901 with 23 game
 The New York Mets were eliminated from the NL title on 19680901 with 22 games left to play.
 The Los Angeles Dodgers were eliminated from the NL title on 19680831 with 27 games left to play.
 The Chicago White Sox were eliminated from the AL title on 19680830 with 27 games left to play.
-WS2 can only allow ['DET', 'BAL'] to win 4 total games but they have 6 games left against each other.
+WS2 can only allow ['BAL', 'DET'] to win 4 total games but they have 6 games left against each other.
 It looked like the Washington Senators were in contention after 19680827 but the remaining intra-division games ruled them out.
 The Washington Senators were eliminated from the AL title on 19680827 with 32 games left to play.

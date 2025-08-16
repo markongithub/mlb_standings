@@ -25,43 +25,43 @@ The Toronto Blue Jays were eliminated from AL wildcard contention on 20070919 wi
 The St. Louis Cardinals were eliminated from NL wildcard contention on 20070918 with 12 games left to play.
 The Houston Astros were eliminated from the NLC title on 20070917 with 12 games left to play.
 The Pittsburgh Pirates were eliminated from the NLC title on 20070917 with 12 games left to play.
-CIN can only allow ['LAN', 'COL'] to win 6 total games but they have 7 games left against each other.
+CIN can only allow ['COL', 'LAN'] to win 6 total games but they have 7 games left against each other.
 It looked like the Cincinnati Reds were in wildcard contention after 20070916 but the remaining intra-contender games ruled them out.
 The Minnesota Twins were eliminated from AL wildcard contention on 20070917 with 12 games left to play.
 The Oakland Athletics were eliminated from AL wildcard contention on 20070917 with 10 games left to play.
-PIT can only allow ['LAN', 'COL'] to win 5 total games but they have 7 games left against each other.
+PIT can only allow ['COL', 'LAN'] to win 5 total games but they have 7 games left against each other.
 It looked like the Pittsburgh Pirates were in wildcard contention after 20070915 but the remaining intra-contender games ruled them out.
-SFN can only allow ['LAN', 'COL'] to win 5 total games but they have 7 games left against each other.
+SFN can only allow ['COL', 'LAN'] to win 5 total games but they have 7 games left against each other.
 It looked like the San Francisco Giants were in wildcard contention after 20070915 but the remaining intra-contender games ruled them out.
-WAS can only allow ['LAN', 'COL'] to win 5 total games but they have 7 games left against each other.
+WAS can only allow ['COL', 'LAN'] to win 5 total games but they have 7 games left against each other.
 It looked like the Washington Nationals were in wildcard contention after 20070915 but the remaining intra-contender games ruled them out.
 The Cincinnati Reds were eliminated from NL wildcard contention on 20070916 with 13 games left to play.
 The Minnesota Twins were eliminated from the ALC title on 20070915 with 14 games left to play.
 The Oakland Athletics were eliminated from the ALW title on 20070915 with 12 games left to play.
-FLO can only allow ['LAN', 'COL'] to win 4 total games but they have 7 games left against each other.
+FLO can only allow ['ATL', 'MIL', 'PHI', 'SDN'] to win 10 total games but they have 11 games left against each other.
 It looked like the Florida Marlins were in wildcard contention after 20070914 but the remaining intra-contender games ruled them out.
-WAS can only allow ['LAN', 'COL'] to win 6 total games but they have 7 games left against each other.
+WAS can only allow ['COL', 'LAN'] to win 6 total games but they have 7 games left against each other.
 It looked like the Washington Nationals were in wildcard contention after 20070914 but the remaining intra-contender games ruled them out.
 The Pittsburgh Pirates were eliminated from NL wildcard contention on 20070915 with 14 games left to play.
 The San Francisco Giants were eliminated from NL wildcard contention on 20070915 with 14 games left to play.
 The Texas Rangers were eliminated from AL wildcard contention on 20070915 with 14 games left to play.
 The Toronto Blue Jays were eliminated from the ALE title on 20070914 with 15 games left to play.
-FLO can only allow ['LAN', 'COL'] to win 5 total games but they have 7 games left against each other.
+FLO can only allow ['COL', 'LAN'] to win 5 total games but they have 7 games left against each other.
 It looked like the Florida Marlins were in wildcard contention after 20070913 but the remaining intra-contender games ruled them out.
-HOU can only allow ['LAN', 'COL'] to win 5 total games but they have 7 games left against each other.
+HOU can only allow ['COL', 'LAN'] to win 5 total games but they have 7 games left against each other.
 It looked like the Houston Astros were in wildcard contention after 20070913 but the remaining intra-contender games ruled them out.
 The Washington Nationals were eliminated from NL wildcard contention on 20070914 with 15 games left to play.
 The Texas Rangers were eliminated from the ALW title on 20070913 with 16 games left to play.
-FLO can only allow ['LAN', 'COL'] to win 6 total games but they have 7 games left against each other.
+FLO can only allow ['COL', 'LAN'] to win 6 total games but they have 7 games left against each other.
 It looked like the Florida Marlins were in wildcard contention after 20070912 but the remaining intra-contender games ruled them out.
-HOU can only allow ['SDN', 'LAN', 'COL'] to win 10 total games but they have 11 games left against each other.
+HOU can only allow ['COL', 'LAN', 'SDN'] to win 10 total games but they have 11 games left against each other.
 It looked like the Houston Astros were in wildcard contention after 20070912 but the remaining intra-contender games ruled them out.
 The San Francisco Giants were eliminated from the NLW title on 20070912 with 16 games left to play.
 The Washington Nationals were eliminated from the NLE title on 20070912 with 16 games left to play.
-FLO can only allow ['SDN', 'COL', 'LAN'] to win 9 total games but they have 12 games left against each other.
+FLO can only allow ['COL', 'LAN', 'SDN'] to win 9 total games but they have 12 games left against each other.
 It looked like the Florida Marlins were in wildcard contention after 20070911 but the remaining intra-contender games ruled them out.
 The Houston Astros were eliminated from NL wildcard contention on 20070912 with 17 games left to play.
-FLO can only allow ['SDN', 'LAN', 'COL'] to win 11 total games but they have 13 games left against each other.
+FLO can only allow ['COL', 'LAN', 'SDN'] to win 11 total games but they have 13 games left against each other.
 It looked like the Florida Marlins were in wildcard contention after 20070910 but the remaining intra-contender games ruled them out.
 The Baltimore Orioles were eliminated from AL wildcard contention on 20070911 with 19 games left to play.
 The Kansas City Royals were eliminated from AL wildcard contention on 20070911 with 18 games left to play.

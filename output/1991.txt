@@ -14,9 +14,9 @@ The Kansas City Royals were eliminated from the ALW title on 19910922 with 13 ga
 The Seattle Mariners were eliminated from the ALW title on 19910922 with 13 games left to play.
 The St. Louis Cardinals were eliminated from the NLE title on 19910922 with 13 games left to play.
 The California Angels were eliminated from the ALW title on 19910921 with 14 games left to play.
-CIN can only allow ['LAN', 'ATL'] to win 1 total games but they have 3 games left against each other.
+CIN can only allow ['ATL', 'LAN'] to win 1 total games but they have 3 games left against each other.
 It looked like the Cincinnati Reds were in contention after 19910919 but the remaining intra-division games ruled them out.
-SFN can only allow ['LAN', 'ATL'] to win 1 total games but they have 3 games left against each other.
+SFN can only allow ['ATL', 'LAN'] to win 1 total games but they have 3 games left against each other.
 It looked like the San Francisco Giants were in contention after 19910918 but the remaining intra-division games ruled them out.
 The Cincinnati Reds were eliminated from the NLW title on 19910919 with 15 games left to play.
 The Chicago Cubs were eliminated from the NLE title on 19910918 with 16 games left to play.

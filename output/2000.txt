@@ -21,36 +21,36 @@ The Colorado Rockies were eliminated from NL wildcard contention on 20000922 wit
 The Arizona Diamondbacks were eliminated from the NLW title on 20000921 with 11 games left to play.
 The Cincinnati Reds were eliminated from the NLC title on 20000920 with 9 games left to play.
 The Los Angeles Dodgers were eliminated from the NLW title on 20000920 with 9 games left to play.
-KCA can only allow ['CLE', 'BOS'] to win 3 total games but they have 4 games left against each other.
+KCA can only allow ['BOS', 'CLE'] to win 3 total games but they have 4 games left against each other.
 It looked like the Kansas City Royals were in wildcard contention after 20000919 but the remaining intra-contender games ruled them out.
 The Colorado Rockies were eliminated from the NLW title on 20000919 with 12 games left to play.
-KCA can only allow ['CLE', 'BOS'] to win 4 total games but they have 5 games left against each other.
+KCA can only allow ['BOS', 'CLE'] to win 4 total games but they have 5 games left against each other.
 It looked like the Kansas City Royals were in wildcard contention after 20000918 but the remaining intra-contender games ruled them out.
-TEX can only allow ['CLE', 'BOS'] to win 2 total games but they have 5 games left against each other.
+TEX can only allow ['CLE', 'TOR'] to win 2 total games but they have 3 games left against each other.
 It looked like the Texas Rangers were in wildcard contention after 20000918 but the remaining intra-contender games ruled them out.
-BAL can only allow ['CLE', 'BOS'] to win 1 total games but they have 5 games left against each other.
+BAL can only allow ['CLE', 'TOR'] to win 1 total games but they have 3 games left against each other.
 It looked like the Baltimore Orioles were in wildcard contention after 20000917 but the remaining intra-contender games ruled them out.
 The Kansas City Royals were eliminated from AL wildcard contention on 20000918 with 12 games left to play.
 The Texas Rangers were eliminated from AL wildcard contention on 20000918 with 11 games left to play.
-BAL can only allow ['CLE', 'BOS'] to win 4 total games but they have 5 games left against each other.
+BAL can only allow ['BOS', 'CLE'] to win 4 total games but they have 5 games left against each other.
 It looked like the Baltimore Orioles were in wildcard contention after 20000916 but the remaining intra-contender games ruled them out.
 The Florida Marlins were eliminated from NL wildcard contention on 20000917 with 14 games left to play.
 The San Diego Padres were eliminated from NL wildcard contention on 20000917 with 12 games left to play.
 The Detroit Tigers were eliminated from the ALC title on 20000916 with 14 games left to play.
 The Texas Rangers were eliminated from the ALW title on 20000916 with 13 games left to play.
-MIN can only allow ['CLE', 'BOS'] to win 3 total games but they have 5 games left against each other.
+MIN can only allow ['BOS', 'CLE'] to win 3 total games but they have 5 games left against each other.
 It looked like the Minnesota Twins were in wildcard contention after 20000915 but the remaining intra-contender games ruled them out.
 The Baltimore Orioles were eliminated from AL wildcard contention on 20000916 with 14 games left to play.
 FLO can only allow ['ATL', 'NYN'] to win 2 total games but they have 6 games left against each other.
 It looked like the Florida Marlins were in contention after 20000914 but the remaining intra-division games ruled them out.
-TBA can only allow ['CLE', 'BOS'] to win 1 total games but they have 5 games left against each other.
+TBA can only allow ['CLE', 'TOR'] to win 1 total games but they have 3 games left against each other.
 It looked like the Tampa Bay Devil Rays were in wildcard contention after 20000914 but the remaining intra-contender games ruled them out.
 The Minnesota Twins were eliminated from AL wildcard contention on 20000915 with 16 games left to play.
 The Florida Marlins were eliminated from the NLE title on 20000914 with 17 games left to play.
-TBA can only allow ['CLE', 'BOS'] to win 2 total games but they have 6 games left against each other.
+TBA can only allow ['CLE', 'TOR'] to win 2 total games but they have 3 games left against each other.
 It looked like the Tampa Bay Devil Rays were in wildcard contention after 20000913 but the remaining intra-contender games ruled them out.
 The San Diego Padres were eliminated from the NLW title on 20000913 with 15 games left to play.
-TBA can only allow ['CLE', 'BOS'] to win 5 total games but they have 7 games left against each other.
+TBA can only allow ['BOS', 'CLE'] to win 5 total games but they have 7 games left against each other.
 It looked like the Tampa Bay Devil Rays were in wildcard contention after 20000912 but the remaining intra-contender games ruled them out.
 The Baltimore Orioles were eliminated from the ALE title on 20000912 with 17 games left to play.
 The Kansas City Royals were eliminated from the ALC title on 20000912 with 17 games left to play.

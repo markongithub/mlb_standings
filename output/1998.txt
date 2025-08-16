@@ -10,10 +10,10 @@ The Texas Rangers were eliminated from AL wildcard contention on 19980925 with 2
 The Toronto Blue Jays were eliminated from AL wildcard contention on 19980924 with 3 games left to play.
 The Anaheim Angels were eliminated from AL wildcard contention on 19980923 with 4 games left to play.
 The Baltimore Orioles were eliminated from AL wildcard contention on 19980920 with 7 games left to play.
-SEA can only allow ['TEX', 'ANA'] to win 1 total games but they have 3 games left against each other.
+SEA can only allow ['ANA', 'TEX'] to win 1 total games but they have 3 games left against each other.
 It looked like the Seattle Mariners were in contention after 19980917 but the remaining intra-division games ruled them out.
 The Los Angeles Dodgers were eliminated from NL wildcard contention on 19980918 with 8 games left to play.
-SEA can only allow ['TEX', 'ANA'] to win 2 total games but they have 4 games left against each other.
+SEA can only allow ['ANA', 'TEX'] to win 2 total games but they have 4 games left against each other.
 It looked like the Seattle Mariners were in contention after 19980916 but the remaining intra-division games ruled them out.
 OAK can only allow ['ANA', 'TEX'] to win 1 total games but they have 5 games left against each other.
 It looked like the Oakland Athletics were in contention after 19980915 but the remaining intra-division games ruled them out.
@@ -56,10 +56,10 @@ The Tampa Bay Devil Rays were eliminated from AL wildcard contention on 19980831
 The Colorado Rockies were eliminated from the NLW title on 19980830 with 24 games left to play.
 The Detroit Tigers were eliminated from AL wildcard contention on 19980830 with 26 games left to play.
 The Baltimore Orioles were eliminated from the ALE title on 19980829 with 27 games left to play.
-FLO can only allow ['CHN', 'NYN', 'SFN', 'LAN', 'PIT', 'PHI'] to win 28 total games but they have 29 games left against each other.
+FLO can only allow ['CHN', 'COL', 'LAN', 'MIL', 'NYN', 'SFN'] to win 31 total games but they have 32 games left against each other.
 It looked like the Florida Marlins were in wildcard contention after 19980828 but the remaining intra-contender games ruled them out.
 The Toronto Blue Jays were eliminated from the ALE title on 19980828 with 27 games left to play.
-FLO can only allow ['CHN', 'NYN', 'SFN', 'LAN', 'PIT', 'MIL', 'PHI', 'CIN', 'COL'] to win 74 total games but they have 75 games left against each other.
+FLO can only allow ['CHN', 'CIN', 'COL', 'LAN', 'MIL', 'NYN', 'PHI', 'PIT', 'SFN'] to win 74 total games but they have 75 games left against each other.
 It looked like the Florida Marlins were in wildcard contention after 19980827 but the remaining intra-contender games ruled them out.
 The Florida Marlins were eliminated from NL wildcard contention on 19980827 with 28 games left to play.
 The Montreal Expos were eliminated from the NLE title on 19980822 with 32 games left to play.

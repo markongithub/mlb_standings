@@ -11,7 +11,7 @@ The Chicago Cubs were eliminated from NL wildcard contention on 19950930 with 1 
 The Texas Rangers were eliminated from the ALW title on 19950928 with 3 games left to play.
 The Texas Rangers were eliminated from AL wildcard contention on 19950928 with 3 games left to play.
 The Kansas City Royals were eliminated from AL wildcard contention on 19950926 with 5 games left to play.
-OAK can only allow ['SEA', 'CAL', 'TEX'] to win 6 total games but they have 7 games left against each other.
+OAK can only allow ['CAL', 'SEA', 'TEX'] to win 6 total games but they have 7 games left against each other.
 It looked like the Oakland Athletics were in contention after 19950923 but the remaining intra-division games ruled them out.
 SDN can only allow ['COL', 'LAN'] to win 0 total games but they have 3 games left against each other.
 It looked like the San Diego Padres were in contention after 19950923 but the remaining intra-division games ruled them out.
