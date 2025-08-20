@@ -517,7 +517,7 @@ def powerset(s):
         yield [ss for mask, ss in zip(masks, s) if i & mask]
 
 
-def all_subset_sums(matchups, threats, team_str="This team"):
+def all_subset_sums(matchups, threats, team_str="This team") -> bool:
     all_rivals = threats.index
     for subset in powerset(set(all_rivals)):
         if len(subset) < 2:
@@ -605,6 +605,8 @@ def wildcard_standings(standings_immutable, season_params):
 
 
 def wildcard_threats(standings_immutable, season_params, team):
+    # returns a dataframe (I guess it's a series) indexed by team with
+    # how many games we can afford for them to win.
     # We only care about teams with more max_wins than us
     df = standings_immutable.copy()
     # this is so bad
@@ -619,7 +621,16 @@ def wildcard_threats(standings_immutable, season_params, team):
     # https://www.baseball-reference.com/boxes/index.fcgi?date=2016-09-13
     # Toronto and Baltimore are tied. Oakland can catch Baltimore but they can't catch Toronto.
     # So we have to consider them separately, and I think that means Oakland IS in contention.
-    df = df.drop(df.nlargest(season_params.wildcard_count - 1, columns=["W"]).index)
+    # I think we might have to return two different serieses, one in which
+    # we ignore the top spot and one in which we ignore the second.
+    threshold = df.nlargest(season_params.wildcard_count, columns=["W"]).iloc[-1]["W"]
+    debug(f"Is threshold a scalar or what: {threshold}")
+    all_threats = df.loc[df["max_wins"] > my_max_wins]
+    potential_leaders = df.loc[(df["W"] >= threshold)]
+    debug(f"{team} are concerned teams with wins >= {threshold}: {set(potential_leaders.index)}")
+    ignorable_at_a_time = season_params.wildcard_count - 1
+    len(potential_leaders) - season_params.wildcard_count
+    debug(f"There are {len(potential_leaders)}")
     return my_max_wins - df["W"]
 
 
@@ -636,7 +647,7 @@ def games_between_wildcard_rivals_after_date(
         season_params,
     )
     threats = wildcard_threats(standings, season_params, team)
-    # print(f'wildcard threats: {threats}')
+    debug(f"wildcard threats: {threats}")
     return remaining.loc[
         (remaining["alpha1"].isin(threats.index))
         & (remaining["alpha2"].isin(threats.index))
@@ -644,6 +655,14 @@ def games_between_wildcard_rivals_after_date(
 
 
 def is_wild_card_contender_with_rivalries(played, unplayed, season_params, date, team):
+    # This returns all_subset_sums which is a bool.
+    # We need to detect ties at the top of the last wild card slot and then
+    # iterate over everyone who might win that tie.
+    # So in pseudocode I am thinking
+    # Assume NOT in contention, i.e. false
+    # for threat_set in wildcard_threats:
+    # do the analysis. If we can pass them, return True.
+    # At the end return False.
     matchups = games_between_wildcard_rivals_after_date(
         played, unplayed, season_params, date, team
     )
