@@ -21,8 +21,8 @@ The Baltimore Orioles were eliminated from the ALE title on 20130919 with 10 gam
 TOR can only allow ['KCA', 'TEX'] to win 2 total games but they have 3 games left against each other.
 It looked like the Toronto Blue Jays were in wildcard contention after 20130916 but the remaining intra-contender games ruled them out.
 TOR can only allow ['BAL', 'TBA'] to win 2 total games but they have 4 games left against each other.
-TOR can only allow ['TBA', 'TEX'] to win 0 total games but they have 4 games left against each other.
 TOR can only allow ['CLE', 'KCA', 'TEX'] to win 3 total games but they have 6 games left against each other.
+TOR can only allow ['TBA', 'TEX'] to win 0 total games but they have 4 games left against each other.
 It looked like the Toronto Blue Jays were in wildcard contention after 20130915 but the remaining intra-contender games ruled them out.
 The New York Yankees were eliminated from the ALE title on 20130915 with 12 games left to play.
 The Toronto Blue Jays were eliminated from AL wildcard contention on 20130915 with 13 games left to play.

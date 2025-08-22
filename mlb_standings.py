@@ -626,7 +626,9 @@ def wildcard_threats(standings_immutable, season_params, team):
 
     my_league = season_params.divisions.loc[team]["lg"]
     my_max_wins = df.loc[team]["max_wins"]
-    df = df.loc[(df["lg"] == my_league) & (df["division_leader"] == False)].drop(team, errors="ignore")
+    df = df.loc[(df["lg"] == my_league) & (df["division_leader"] == False)].drop(
+        team, errors="ignore"
+    )
     # This is the part that breaks things. If there is a tie for the last
     # wildcard, at least under pre-2020 rules, we have to consider them separately.
     # Consider the AL standings on 2016-09-13.
@@ -725,7 +727,7 @@ def is_wild_card_contender_with_rivalries(played, unplayed, season_params, date,
     debug(
         f"I looked at it a bunch of ways but I can't see a way for {team} to win a wild card."
     )
-    for reason in failure_reasons:
+    for reason in sorted(failure_reasons):  # I thought sets were sorted by default.
         print(reason)
     return False
 
