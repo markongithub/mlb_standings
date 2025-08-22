@@ -38,9 +38,9 @@ BOS can only allow ['NYA', 'TOR'] to win 2 total games but they have 5 games lef
 It looked like the Boston Red Sox were in contention after 20200916 but the remaining intra-division games ruled them out.
 BOS can only allow ['NYA', 'TOR'] to win 5 total games but they have 6 games left against each other.
 It looked like the Boston Red Sox were in contention after 20200915 but the remaining intra-division games ruled them out.
-BOS can only allow ['TOR', 'NYA'] to win 6 total games but they have 7 games left against each other.
+BOS can only allow ['NYA', 'TOR'] to win 6 total games but they have 7 games left against each other.
 It looked like the Boston Red Sox were in contention after 20200914 but the remaining intra-division games ruled them out.
-BOS can only allow ['TOR', 'NYA'] to win 6 total games but they have 7 games left against each other.
+BOS can only allow ['NYA', 'TOR'] to win 6 total games but they have 7 games left against each other.
 It looked like the Boston Red Sox were in contention after 20200913 but the remaining intra-division games ruled them out.
 The Arizona Diamondbacks were eliminated from the NLW title on 20200913 with 12 games left to play.
 The Boston Red Sox were eliminated from the ALE title on 20200913 with 12 games left to play.
