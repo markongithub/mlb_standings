@@ -41,12 +41,12 @@ The Seattle Mariners were eliminated from AL wildcard contention on 20190904 wit
 CHA can only allow ['CLE', 'MIN'] to win 5 total games but they have 6 games left against each other.
 It looked like the Chicago White Sox were in contention after 20190902 but the remaining intra-division games ruled them out.
 The San Francisco Giants were eliminated from the NLW title on 20190903 with 24 games left to play.
-MIA can only allow ['ARI', 'CHN', 'CIN', 'NYN', 'SDN'] to win 27 total games but they have 28 games left against each other.
+MIA can only allow ['ARI', 'CHN', 'CIN', 'NYN', 'PHI'] to win 20 total games but they have 22 games left against each other.
 It looked like the Miami Marlins were in wildcard contention after 20190902 but the remaining intra-contender games ruled them out.
 The Los Angeles Angels were eliminated from the ALW title on 20190902 with 24 games left to play.
 The Chicago White Sox were eliminated from the ALC title on 20190902 with 25 games left to play.
 The San Diego Padres were eliminated from the NLW title on 20190902 with 25 games left to play.
-MIA can only allow ['ARI', 'CHN', 'CIN', 'NYN', 'PHI', 'SDN'] to win 34 total games but they have 36 games left against each other.
+MIA can only allow ['ARI', 'CHN', 'CIN', 'MIL', 'NYN', 'PHI'] to win 28 total games but they have 30 games left against each other.
 It looked like the Miami Marlins were in wildcard contention after 20190901 but the remaining intra-contender games ruled them out.
 The Toronto Blue Jays were eliminated from AL wildcard contention on 20190902 with 23 games left to play.
 The Miami Marlins were eliminated from NL wildcard contention on 20190901 with 26 games left to play.

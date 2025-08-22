@@ -53,7 +53,7 @@ The San Diego Padres were eliminated from the NLW title on 19800912 with 21 game
 CHN can only allow ['MON', 'PHI'] to win 5 total games but they have 6 games left against each other.
 It looked like the Chicago Cubs were in contention after 19800910 but the remaining intra-division games ruled them out.
 The Chicago Cubs were eliminated from the NLE title on 19800910 with 24 games left to play.
-TOR can only allow ['BAL', 'CLE', 'DET', 'NYA'] to win 31 total games but they have 33 games left against each other.
+TOR can only allow ['BAL', 'BOS', 'CLE', 'NYA'] to win 29 total games but they have 32 games left against each other.
 It looked like the Toronto Blue Jays were in contention after 19800906 but the remaining intra-division games ruled them out.
 The Chicago White Sox were eliminated from the ALW title on 19800907 with 27 games left to play.
 TOR can only allow ['BAL', 'BOS', 'CLE', 'DET', 'NYA'] to win 45 total games but they have 53 games left against each other.

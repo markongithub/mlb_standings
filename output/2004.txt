@@ -85,28 +85,28 @@ The Milwaukee Brewers were eliminated from the NLC title on 20040901 with 31 gam
 The Seattle Mariners were eliminated from the ALW title on 20040901 with 30 games left to play.
 KCA can only allow ['ANA', 'TEX'] to win 6 total games but they have 7 games left against each other.
 It looked like the Kansas City Royals were in wildcard contention after 20040831 but the remaining intra-contender games ruled them out.
-ARI can only allow ['CHN', 'CIN', 'HOU', 'PIT'] to win 25 total games but they have 33 games left against each other.
+ARI can only allow ['SDN', 'SFN'] to win 1 total games but they have 6 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20040830 but the remaining intra-contender games ruled them out.
 KCA can only allow ['ANA', 'TEX'] to win 6 total games but they have 7 games left against each other.
 It looked like the Kansas City Royals were in wildcard contention after 20040830 but the remaining intra-contender games ruled them out.
-ARI can only allow ['CHN', 'CIN', 'HOU', 'PIT'] to win 28 total games but they have 34 games left against each other.
+ARI can only allow ['SDN', 'SFN'] to win 1 total games but they have 6 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20040829 but the remaining intra-contender games ruled them out.
 KCA can only allow ['ANA', 'BOS', 'TEX'] to win 10 total games but they have 13 games left against each other.
 It looked like the Kansas City Royals were in wildcard contention after 20040829 but the remaining intra-contender games ruled them out.
-ARI can only allow ['CHN', 'CIN', 'HOU', 'PIT'] to win 34 total games but they have 35 games left against each other.
+ARI can only allow ['SDN', 'SFN'] to win 5 total games but they have 6 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20040828 but the remaining intra-contender games ruled them out.
 The Kansas City Royals were eliminated from AL wildcard contention on 20040829 with 33 games left to play.
 ARI can only allow ['CHN', 'CIN', 'HOU', 'PIT'] to win 35 total games but they have 36 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20040827 but the remaining intra-contender games ruled them out.
 ARI can only allow ['CHN', 'CIN', 'HOU', 'PIT'] to win 36 total games but they have 37 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20040826 but the remaining intra-contender games ruled them out.
-ARI can only allow ['LAN', 'SDN'] to win 5 total games but they have 7 games left against each other.
+ARI can only allow ['LAN', 'SFN'] to win 3 total games but they have 6 games left against each other.
 It looked like the Arizona Diamondbacks were in contention after 20040825 but the remaining intra-division games ruled them out.
-ARI can only allow ['CHN', 'CIN', 'HOU', 'MIL', 'PIT'] to win 56 total games but they have 58 games left against each other.
+ARI can only allow ['CHN', 'CIN', 'HOU', 'PIT', 'SDN', 'SFN'] to win 46 total games but they have 47 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20040825 but the remaining intra-contender games ruled them out.
 ARI can only allow ['LAN', 'SDN', 'SFN'] to win 13 total games but they have 19 games left against each other.
 It looked like the Arizona Diamondbacks were in contention after 20040824 but the remaining intra-division games ruled them out.
-ARI can only allow ['CHN', 'CIN', 'FLO', 'HOU', 'MIL', 'MON', 'NYN', 'PHI', 'PIT'] to win 123 total games but they have 127 games left against each other.
+ARI can only allow ['CHN', 'CIN', 'FLO', 'HOU', 'MIL', 'NYN', 'PHI', 'PIT', 'SFN'] to win 107 total games but they have 109 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20040824 but the remaining intra-contender games ruled them out.
 ARI can only allow ['LAN', 'SDN', 'SFN'] to win 18 total games but they have 19 games left against each other.
 It looked like the Arizona Diamondbacks were in contention after 20040823 but the remaining intra-division games ruled them out.

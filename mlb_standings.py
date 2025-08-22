@@ -518,11 +518,13 @@ def powerset(s):
         yield [ss for mask, ss in zip(masks, s) if i & mask]
 
 
-def all_subset_sums(matchups, threats, team_str="This team") -> bool:
-    all_rivals = threats.index
-    for subset in powerset(set(all_rivals)):
+def all_subset_sums_str(matchups, threats, team_str="This team") -> str:
+    all_rivals = threats.sort_index().sort_values(kind="mergesort").index
+    debug(f"all_rivals: {all_rivals}")
+    for subset in powerset(all_rivals):
         if len(subset) < 2:
             continue
+        debug(f"considering subset {subset}")
         if "betterT" in matchups.columns:
             team1, team2 = "betterT", "worseT"
         else:
@@ -538,11 +540,12 @@ def all_subset_sums(matchups, threats, team_str="This team") -> bool:
                 pass
             pass
         else:
-            print(
-                f"{team_str} can only allow {sorted(subset)} to win {allowable_win_count} total games but they have {subset_matchup_count} games left against each other."
-            )
-            return False
-    return True
+            return f"{team_str} can only allow {sorted(subset)} to win {allowable_win_count} total games but they have {subset_matchup_count} games left against each other."
+    return None
+
+
+def all_subset_sums_bool(matchups, threats, team_str="This team") -> bool:
+    return all_subset_sums_str(matchups, threats, team_str) is None
 
 
 def is_division_contender_with_rivalries(
@@ -559,7 +562,13 @@ def is_division_contender_with_rivalries(
     )
     # print(f'threats: {threats}')
     sorted_rivals = sort_rivals(matchups, threats)
-    return all_subset_sums(sorted_rivals, threats, team)
+    debug(f"sorted_rivals when considering {team} on {date}: {sorted_rivals}")
+    reason = all_subset_sums_str(sorted_rivals, threats, team)
+    if reason:
+        print(reason)
+        return False
+    else:
+        return True
 
 
 def wildcard_standings(standings_immutable, season_params):
@@ -591,7 +600,9 @@ def wildcard_standings(standings_immutable, season_params):
         .sort_values(by=["W"], ascending=False)
         .groupby("lg")
         .nth(season_params.wildcard_count - 1)[["lg", "W"]]
-        .set_index("lg") # I thought groupby would automatically set the index but here we are
+        .set_index(
+            "lg"
+        )  # I thought groupby would automatically set the index but here we are
     )
     # print(f"wildcard_wins_by_league: {wildcard_wins_by_league}")
     merge1 = df.merge(wildcard_wins_by_league, left_on=["lg"], right_index=True)
@@ -615,7 +626,7 @@ def wildcard_threats(standings_immutable, season_params, team):
 
     my_league = season_params.divisions.loc[team]["lg"]
     my_max_wins = df.loc[team]["max_wins"]
-    df = df.loc[(df["lg"] == my_league) & (df["division_leader"] == False)]
+    df = df.loc[(df["lg"] == my_league) & (df["division_leader"] == False)].drop(team, errors="ignore")
     # This is the part that breaks things. If there is a tie for the last
     # wildcard, at least under pre-2020 rules, we have to consider them separately.
     # Consider the AL standings on 2016-09-13.
@@ -624,27 +635,45 @@ def wildcard_threats(standings_immutable, season_params, team):
     # So we have to consider them separately, and I think that means Oakland IS in contention.
     # I think we might have to return two different serieses, one in which
     # we ignore the top spot and one in which we ignore the second.
+    # Check Oakland on Sep 13.
+    # Check Houston on Sep 28.
+    # Check Minnesota on 0905 vs 06 - I say they are done on 0905
+    # Check Arizona on 0916
+    # Check Tampa Bay on 0914
+    # Check Tampa Bay for division on 0911 - I want a BOS conflict to appear first.
+
     threshold = df.nlargest(season_params.wildcard_count, columns=["W"]).iloc[-1]["W"]
     debug(f"Is threshold a scalar or what: {threshold}")
     all_threats = df.loc[df["max_wins"] > my_max_wins]
-    potential_leaders = df.loc[(df["W"] >= threshold) & (df["W"]<= my_max_wins)]
-    debug(f"{team} are concerned about teams with wins >= {threshold} and <= {my_max_wins}: {set(potential_leaders.index)}")
-    ignorable_at_a_time = season_params.wildcard_count - 1
-    sets_to_ignore = combinations(set(potential_leaders.index), ignorable_at_a_time)
+    threats_i_might_catch = all_threats.loc[(all_threats["W"] <= my_max_wins)]
+    potential_leaders = df.loc[(df["W"] >= threshold) & (df["W"] <= my_max_wins)]
+    debug(
+        f"{team} are concerned about teams with wins >= {threshold} and <= {my_max_wins}: {set(potential_leaders.index)}"
+    )
+    unwinnable_slots = len(all_threats.loc[(all_threats["W"] > my_max_wins)])
+    winnable_slots = season_params.wildcard_count - unwinnable_slots
+    ignorable_at_a_time = winnable_slots - 1
+    if ignorable_at_a_time < 1:
+        debug("We won't ignore any teams here.")
+        sets_to_ignore = set()
+    else:
+        debug(f"We are going to ignore {ignorable_at_a_time} team(s) at a time.")
+        sets_to_ignore = combinations(set(potential_leaders.index), ignorable_at_a_time)
     # I'm afraid the order of this list is going to be nondeterministic.
-    output = []
+    output = [my_max_wins - threats_i_might_catch["W"]]
+
     for set_to_ignore in sets_to_ignore:
-        debug(f"Before we try to drop {set_to_ignore} this is potential_leaders: {potential_leaders}")
-        this_df = all_threats.drop(list(set_to_ignore))
+        debug(
+            f"Before we try to drop {set_to_ignore} this is threats_i_might_catch: {threats_i_might_catch}"
+        )
+        this_df = threats_i_might_catch.drop(list(set_to_ignore))
         output_series = my_max_wins - this_df["W"]
         debug(f"If we drop {set_to_ignore} we get this series: {output_series}")
         output.append(output_series.copy())
     return output
 
 
-def games_between_set_after_date(
-    played, unplayed, date, teams
-):
+def games_between_set_after_date(played, unplayed, date, teams):
     # debug("entered games_between_set_after_date")
     remaining = (
         all_matchups_after_date(played, unplayed, date)
@@ -653,13 +682,11 @@ def games_between_set_after_date(
     )
     debug(f"remaining: {remaining}")
     return remaining.loc[
-        (remaining["alpha1"].isin(teams))
-        & (remaining["alpha2"].isin(teams))
+        (remaining["alpha1"].isin(teams)) & (remaining["alpha2"].isin(teams))
     ]
 
 
 def is_wild_card_contender_with_rivalries(played, unplayed, season_params, date, team):
-    # This returns all_subset_sums which is a bool.
     # We need to detect ties at the top of the last wild card slot and then
     # iterate over everyone who might win that tie.
     # So in pseudocode I am thinking
@@ -673,21 +700,33 @@ def is_wild_card_contender_with_rivalries(played, unplayed, season_params, date,
     )
     # print(f'About to call wildcard_threats where standings has these columns: {standings.columns}')
     threats = wildcard_threats(standings, season_params, team)
+    failure_reasons = set()
     for threat_series in threats:
         if len(threat_series) < 2:
-            debug(f"There aren't enough teams ahead of {team} to make matchups a problem. We're good.")
+            debug(
+                f"There aren't enough teams ahead of {team} to make matchups a problem. We're good."
+            )
             return True
-        matchups = games_between_set_after_date(played, unplayed, date, set(threat_series.index))
+        matchups = games_between_set_after_date(
+            played, unplayed, date, set(threat_series.index)
+        )
         debug(f"matchups between {set(threat_series.index)}: {matchups}")
         if matchups.empty:
             debug("I think none of them play each other. We're good.")
             return True
         sorted_rivals = sort_rivals(matchups, threat_series)
         debug(f"sorted_rivals: {sorted_rivals}")
-        if all_subset_sums(sorted_rivals, threat_series, team):
+        reason = all_subset_sums_str(sorted_rivals, threat_series, team)
+        if reason is None:
             debug("We're good on this set of rivals.")
             return True
-    print(f"I looked at it a bunch of ways but I can't see a way for {team} to win a wild card.")
+        else:
+            failure_reasons.add(reason)
+    debug(
+        f"I looked at it a bunch of ways but I can't see a way for {team} to win a wild card."
+    )
+    for reason in failure_reasons:
+        print(reason)
     return False
 
 
@@ -1323,11 +1362,11 @@ def show_dumb_elimination_output4(played, unplayed, season_params, schedule=None
         div_contenders = set(div_contenders_df.index)
         debug(f"naive division contenders: {sorted(div_contenders)}")
         wildcard_contenders_df = wildcard_standings(current_standings, season_params)
-        debug(f'My busted view of the wildcard standings: {wildcard_contenders_df}')
+        debug(f"My busted view of the wildcard standings: {wildcard_contenders_df}")
         wildcard_contenders = set(wildcard_contenders_df.index)
 
         debug(
-          f"naive wildcard contenders after {date_str} games: {sorted(wildcard_contenders)}"
+            f"naive wildcard contenders after {date_str} games: {sorted(wildcard_contenders)}"
         )
         if current_date == max_date:
             # check for end-of-season ties
@@ -1437,7 +1476,9 @@ def show_dumb_elimination_output4(played, unplayed, season_params, schedule=None
                 tomorrows_wildcard_contenders
                 and supposed_contender not in tomorrows_wildcard_contenders
             ):
-                debug(f"let\'s see if {supposed_contender} is really still in wildcard contention")
+                debug(
+                    f"let's see if {supposed_contender} is really still in wildcard contention"
+                )
                 if not is_wild_card_contender_with_rivalries(
                     played, unplayed, season_params, current_date, supposed_contender
                 ):

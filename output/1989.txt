@@ -29,9 +29,9 @@ The Cincinnati Reds were eliminated from the NLW title on 19890915 with 14 games
 The New York Yankees were eliminated from the ALE title on 19890915 with 14 games left to play.
 The Pittsburgh Pirates were eliminated from the NLE title on 19890915 with 16 games left to play.
 The Los Angeles Dodgers were eliminated from the NLW title on 19890914 with 15 games left to play.
-PHI can only allow ['CHN', 'MON'] to win 5 total games but they have 6 games left against each other.
+PHI can only allow ['CHN', 'SLN'] to win 3 total games but they have 5 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19890908 but the remaining intra-division games ruled them out.
-PHI can only allow ['CHN', 'MON'] to win 5 total games but they have 6 games left against each other.
+PHI can only allow ['CHN', 'SLN'] to win 4 total games but they have 6 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19890907 but the remaining intra-division games ruled them out.
 PHI can only allow ['CHN', 'MON', 'SLN'] to win 12 total games but they have 14 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19890906 but the remaining intra-division games ruled them out.

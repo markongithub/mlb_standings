@@ -20,11 +20,13 @@ The Arizona Diamondbacks were eliminated from the NLW title on 20130919 with 10 
 The Baltimore Orioles were eliminated from the ALE title on 20130919 with 10 games left to play.
 TOR can only allow ['KCA', 'TEX'] to win 2 total games but they have 3 games left against each other.
 It looked like the Toronto Blue Jays were in wildcard contention after 20130916 but the remaining intra-contender games ruled them out.
+TOR can only allow ['BAL', 'TBA'] to win 2 total games but they have 4 games left against each other.
+TOR can only allow ['TBA', 'TEX'] to win 0 total games but they have 4 games left against each other.
 TOR can only allow ['CLE', 'KCA', 'TEX'] to win 3 total games but they have 6 games left against each other.
 It looked like the Toronto Blue Jays were in wildcard contention after 20130915 but the remaining intra-contender games ruled them out.
 The New York Yankees were eliminated from the ALE title on 20130915 with 12 games left to play.
 The Toronto Blue Jays were eliminated from AL wildcard contention on 20130915 with 13 games left to play.
-SEA can only allow ['BAL', 'TBA'] to win 2 total games but they have 4 games left against each other.
+SEA can only allow ['NYA', 'TBA'] to win 1 total games but they have 3 games left against each other.
 It looked like the Seattle Mariners were in wildcard contention after 20130913 but the remaining intra-contender games ruled them out.
 The Philadelphia Phillies were eliminated from NL wildcard contention on 20130914 with 14 games left to play.
 The San Diego Padres were eliminated from NL wildcard contention on 20130914 with 15 games left to play.
@@ -48,7 +50,7 @@ The Seattle Mariners were eliminated from the ALW title on 20130909 with 18 game
 The San Francisco Giants were eliminated from the NLW title on 20130909 with 18 games left to play.
 MIL can only allow ['CIN', 'PIT'] to win 2 total games but they have 6 games left against each other.
 It looked like the Milwaukee Brewers were in contention after 20130907 but the remaining intra-division games ruled them out.
-CHA can only allow ['CLE', 'KCA'] to win 4 total games but they have 6 games left against each other.
+CHA can only allow ['BAL', 'TBA'] to win 1 total games but they have 4 games left against each other.
 It looked like the Chicago White Sox were in wildcard contention after 20130907 but the remaining intra-contender games ruled them out.
 The Chicago Cubs were eliminated from NL wildcard contention on 20130908 with 20 games left to play.
 CHN can only allow ['CIN', 'PIT'] to win 3 total games but they have 6 games left against each other.

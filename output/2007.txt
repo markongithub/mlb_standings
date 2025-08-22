@@ -38,7 +38,7 @@ It looked like the Washington Nationals were in wildcard contention after 200709
 The Cincinnati Reds were eliminated from NL wildcard contention on 20070916 with 13 games left to play.
 The Minnesota Twins were eliminated from the ALC title on 20070915 with 14 games left to play.
 The Oakland Athletics were eliminated from the ALW title on 20070915 with 12 games left to play.
-FLO can only allow ['ATL', 'MIL', 'PHI', 'SDN'] to win 10 total games but they have 11 games left against each other.
+FLO can only allow ['COL', 'LAN'] to win 4 total games but they have 7 games left against each other.
 It looked like the Florida Marlins were in wildcard contention after 20070914 but the remaining intra-contender games ruled them out.
 WAS can only allow ['COL', 'LAN'] to win 6 total games but they have 7 games left against each other.
 It looked like the Washington Nationals were in wildcard contention after 20070914 but the remaining intra-contender games ruled them out.

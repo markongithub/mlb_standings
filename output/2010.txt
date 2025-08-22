@@ -75,7 +75,7 @@ It looked like the Pittsburgh Pirates were in wildcard contention after 20100830
 The Pittsburgh Pirates were eliminated from the NLC title on 20100830 with 31 games left to play.
 PIT can only allow ['COL', 'LAN', 'PHI', 'SFN'] to win 20 total games but they have 22 games left against each other.
 It looked like the Pittsburgh Pirates were in wildcard contention after 20100829 but the remaining intra-contender games ruled them out.
-BAL can only allow ['BOS', 'NYA'] to win 5 total games but they have 6 games left against each other.
+BAL can only allow ['NYA', 'TBA'] to win 0 total games but they have 7 games left against each other.
 It looked like the Baltimore Orioles were in contention after 20100828 but the remaining intra-division games ruled them out.
 BAL can only allow ['BOS', 'NYA'] to win 5 total games but they have 6 games left against each other.
 It looked like the Baltimore Orioles were in wildcard contention after 20100828 but the remaining intra-contender games ruled them out.

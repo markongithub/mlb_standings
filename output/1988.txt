@@ -19,17 +19,17 @@ The Chicago Cubs were eliminated from the NLE title on 19880914 with 17 games le
 The St. Louis Cardinals were eliminated from the NLE title on 19880914 with 16 games left to play.
 The California Angels were eliminated from the ALW title on 19880913 with 17 games left to play.
 The Philadelphia Phillies were eliminated from the NLE title on 19880907 with 24 games left to play.
-BAL can only allow ['BOS', 'CLE', 'DET'] to win 9 total games but they have 13 games left against each other.
+BAL can only allow ['BOS', 'NYA'] to win 5 total games but they have 7 games left against each other.
 It looked like the Baltimore Orioles were in contention after 19880904 but the remaining intra-division games ruled them out.
 The Texas Rangers were eliminated from the ALW title on 19880905 with 26 games left to play.
-BAL can only allow ['BOS', 'CLE', 'DET'] to win 11 total games but they have 13 games left against each other.
+BAL can only allow ['DET', 'NYA'] to win 5 total games but they have 7 games left against each other.
 It looked like the Baltimore Orioles were in contention after 19880903 but the remaining intra-division games ruled them out.
 The Chicago White Sox were eliminated from the ALW title on 19880904 with 26 games left to play.
-BAL can only allow ['BOS', 'CLE', 'DET', 'TOR'] to win 23 total games but they have 32 games left against each other.
+BAL can only allow ['BOS', 'DET', 'NYA'] to win 9 total games but they have 14 games left against each other.
 It looked like the Baltimore Orioles were in contention after 19880902 but the remaining intra-division games ruled them out.
-BAL can only allow ['BOS', 'CLE', 'DET', 'TOR'] to win 25 total games but they have 32 games left against each other.
+BAL can only allow ['BOS', 'DET', 'NYA'] to win 10 total games but they have 14 games left against each other.
 It looked like the Baltimore Orioles were in contention after 19880901 but the remaining intra-division games ruled them out.
-BAL can only allow ['BOS', 'CLE', 'DET', 'TOR'] to win 27 total games but they have 32 games left against each other.
+BAL can only allow ['BOS', 'DET', 'NYA'] to win 11 total games but they have 14 games left against each other.
 It looked like the Baltimore Orioles were in contention after 19880831 but the remaining intra-division games ruled them out.
 BAL can only allow ['BOS', 'CLE', 'DET', 'NYA'] to win 29 total games but they have 33 games left against each other.
 It looked like the Baltimore Orioles were in contention after 19880830 but the remaining intra-division games ruled them out.
@@ -38,7 +38,7 @@ ATL can only allow ['HOU', 'LAN', 'SFN'] to win 13 total games but they have 16 
 It looked like the Atlanta Braves were in contention after 19880829 but the remaining intra-division games ruled them out.
 BAL can only allow ['BOS', 'CLE', 'DET', 'NYA'] to win 30 total games but they have 33 games left against each other.
 It looked like the Baltimore Orioles were in contention after 19880829 but the remaining intra-division games ruled them out.
-ATL can only allow ['HOU', 'LAN', 'SDN', 'SFN'] to win 30 total games but they have 33 games left against each other.
+ATL can only allow ['CIN', 'HOU', 'LAN', 'SFN'] to win 28 total games but they have 32 games left against each other.
 It looked like the Atlanta Braves were in contention after 19880828 but the remaining intra-division games ruled them out.
 BAL can only allow ['BOS', 'CLE', 'DET', 'NYA', 'TOR'] to win 48 total games but they have 52 games left against each other.
 It looked like the Baltimore Orioles were in contention after 19880828 but the remaining intra-division games ruled them out.

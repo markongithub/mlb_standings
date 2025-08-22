@@ -56,7 +56,7 @@ The Tampa Bay Devil Rays were eliminated from AL wildcard contention on 19980831
 The Colorado Rockies were eliminated from the NLW title on 19980830 with 24 games left to play.
 The Detroit Tigers were eliminated from AL wildcard contention on 19980830 with 26 games left to play.
 The Baltimore Orioles were eliminated from the ALE title on 19980829 with 27 games left to play.
-FLO can only allow ['CHN', 'COL', 'LAN', 'MIL', 'NYN', 'SFN'] to win 31 total games but they have 32 games left against each other.
+FLO can only allow ['CHN', 'LAN', 'MIL', 'NYN', 'PHI', 'SFN'] to win 28 total games but they have 29 games left against each other.
 It looked like the Florida Marlins were in wildcard contention after 19980828 but the remaining intra-contender games ruled them out.
 The Toronto Blue Jays were eliminated from the ALE title on 19980828 with 27 games left to play.
 FLO can only allow ['CHN', 'CIN', 'COL', 'LAN', 'MIL', 'NYN', 'PHI', 'PIT', 'SFN'] to win 74 total games but they have 75 games left against each other.
