@@ -7,7 +7,6 @@ import numpy as np
 from datetime import datetime, timedelta
 from itertools import combinations
 
-
 HOME_WON = 0
 VISITOR_WON = 1
 TIE = 2
@@ -383,9 +382,12 @@ def all_matchups_after_date(played, unplayed, date):
     logged_games = logged_games_after_date(played, date)[
         ["completion_date", "visitor", "home"]
     ]
-    # debug(f"logged_games: {logged_games}")
+    debug(f"logged_games: {logged_games}")
     unplayed_games = unplayed
-    all_games = pd.concat([logged_games, unplayed_games], ignore_index=True)
+    debug(f"unplayed_games: {unplayed_games}")
+    all_games = pd.concat(
+        [logged_games[["home", "visitor"]], unplayed_games[["home", "visitor"]]]
+    )
     alpha_pairs = pd.DataFrame(
         np.where(
             all_games["visitor"] < all_games["home"],
@@ -734,7 +736,11 @@ def is_wild_card_contender_with_rivalries(played, unplayed, season_params, date,
 
 def count_teams(played, unplayed, divisions):
     schedule_teams = sorted(
-        pd.unique(pd.concat([played, unplayed])[["home", "visitor"]].values.ravel("K"))
+        pd.unique(
+            pd.concat(
+                [played[["home", "visitor"]], unplayed[["home", "visitor"]]]
+            ).values.ravel("K")
+        )
     )
     divisions_count = len(divisions.index)
     # TODO: When we convert retro game log and schedule into played/unplayed,
