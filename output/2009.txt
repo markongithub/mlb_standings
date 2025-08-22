@@ -34,15 +34,15 @@ The Chicago White Sox were eliminated from AL wildcard contention on 20090918 wi
 The Cincinnati Reds were eliminated from NL wildcard contention on 20090918 with 14 games left to play.
 CLE can only allow ['DET', 'MIN'] to win 4 total games but they have 7 games left against each other.
 It looked like the Cleveland Indians were in contention after 20090916 but the remaining intra-division games ruled them out.
-CLE can only allow ['DET', 'MIN', 'CHA'] to win 15 total games but they have 16 games left against each other.
+CLE can only allow ['CHA', 'DET', 'MIN'] to win 15 total games but they have 16 games left against each other.
 It looked like the Cleveland Indians were in contention after 20090915 but the remaining intra-division games ruled them out.
 The Cleveland Indians were eliminated from the ALC title on 20090915 with 18 games left to play.
 The Oakland Athletics were eliminated from AL wildcard contention on 20090915 with 18 games left to play.
 The San Diego Padres were eliminated from NL wildcard contention on 20090915 with 16 games left to play.
-KCA can only allow ['DET', 'MIN'] to win 5 total games but they have 7 games left against each other.
+KCA can only allow ['CHA', 'DET'] to win 5 total games but they have 6 games left against each other.
 It looked like the Kansas City Royals were in contention after 20090913 but the remaining intra-division games ruled them out.
 The Toronto Blue Jays were eliminated from AL wildcard contention on 20090914 with 18 games left to play.
-KCA can only allow ['DET', 'CHA', 'MIN'] to win 12 total games but they have 16 games left against each other.
+KCA can only allow ['CHA', 'DET', 'MIN'] to win 12 total games but they have 16 games left against each other.
 It looked like the Kansas City Royals were in contention after 20090912 but the remaining intra-division games ruled them out.
 OAK can only allow ['ANA', 'TEX'] to win 6 total games but they have 7 games left against each other.
 It looked like the Oakland Athletics were in contention after 20090912 but the remaining intra-division games ruled them out.
@@ -55,13 +55,13 @@ OAK can only allow ['ANA', 'TEX'] to win 6 total games but they have 7 games lef
 It looked like the Oakland Athletics were in contention after 20090911 but the remaining intra-division games ruled them out.
 The Kansas City Royals were eliminated from the ALC title on 20090912 with 20 games left to play.
 The Arizona Diamondbacks were eliminated from NL wildcard contention on 20090912 with 19 games left to play.
-ARI can only allow ['LAN', 'COL'] to win 2 total games but they have 3 games left against each other.
+ARI can only allow ['COL', 'LAN'] to win 2 total games but they have 3 games left against each other.
 It looked like the Arizona Diamondbacks were in contention after 20090910 but the remaining intra-division games ruled them out.
 The Oakland Athletics were eliminated from the ALW title on 20090911 with 22 games left to play.
 The San Diego Padres were eliminated from the NLW title on 20090911 with 20 games left to play.
-ARI can only allow ['LAN', 'COL', 'SFN'] to win 10 total games but they have 12 games left against each other.
+ARI can only allow ['COL', 'LAN', 'SFN'] to win 10 total games but they have 12 games left against each other.
 It looked like the Arizona Diamondbacks were in contention after 20090909 but the remaining intra-division games ruled them out.
-ARI can only allow ['LAN', 'COL', 'SFN'] to win 11 total games but they have 12 games left against each other.
+ARI can only allow ['COL', 'LAN', 'SFN'] to win 11 total games but they have 12 games left against each other.
 It looked like the Arizona Diamondbacks were in contention after 20090908 but the remaining intra-division games ruled them out.
 The Baltimore Orioles were eliminated from AL wildcard contention on 20090909 with 23 games left to play.
 The Pittsburgh Pirates were eliminated from NL wildcard contention on 20090909 with 24 games left to play.

@@ -33,10 +33,10 @@ The Oakland Athletics were eliminated from AL wildcard contention on 20150919 wi
 The Chicago White Sox were eliminated from the ALC title on 20150918 with 16 games left to play.
 The San Diego Padres were eliminated from the NLW title on 20150918 with 14 games left to play.
 The Arizona Diamondbacks were eliminated from NL wildcard contention on 20150918 with 15 games left to play.
-OAK can only allow ['TEX', 'HOU'] to win 1 total games but they have 4 games left against each other.
+OAK can only allow ['HOU', 'TEX'] to win 1 total games but they have 4 games left against each other.
 It looked like the Oakland Athletics were in contention after 20150916 but the remaining intra-division games ruled them out.
 The San Diego Padres were eliminated from NL wildcard contention on 20150917 with 15 games left to play.
-OAK can only allow ['TEX', 'HOU'] to win 4 total games but they have 5 games left against each other.
+OAK can only allow ['HOU', 'TEX'] to win 4 total games but they have 5 games left against each other.
 It looked like the Oakland Athletics were in contention after 20150915 but the remaining intra-division games ruled them out.
 OAK can only allow ['HOU', 'TEX'] to win 5 total games but they have 6 games left against each other.
 It looked like the Oakland Athletics were in contention after 20150914 but the remaining intra-division games ruled them out.

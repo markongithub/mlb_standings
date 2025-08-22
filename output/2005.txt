@@ -37,12 +37,12 @@ The Toronto Blue Jays were eliminated from AL wildcard contention on 20050919 wi
 TOR can only allow ['BOS', 'NYA'] to win 2 total games but they have 3 games left against each other.
 It looked like the Toronto Blue Jays were in contention after 20050917 but the remaining intra-division games ruled them out.
 The Minnesota Twins were eliminated from the ALC title on 20050918 with 14 games left to play.
-ARI can only allow ['PHI', 'FLO', 'WAS'] to win 5 total games but they have 7 games left against each other.
+ARI can only allow ['FLO', 'PHI', 'WAS'] to win 5 total games but they have 7 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20050917 but the remaining intra-contender games ruled them out.
 The Los Angeles Dodgers were eliminated from NL wildcard contention on 20050918 with 13 games left to play.
 The Houston Astros were eliminated from the NLC title on 20050917 with 14 games left to play.
 The Toronto Blue Jays were eliminated from the ALE title on 20050917 with 15 games left to play.
-ARI can only allow ['PHI', 'FLO', 'WAS'] to win 6 total games but they have 8 games left against each other.
+ARI can only allow ['FLO', 'PHI', 'WAS'] to win 6 total games but they have 8 games left against each other.
 It looked like the Arizona Diamondbacks were in wildcard contention after 20050916 but the remaining intra-contender games ruled them out.
 The Baltimore Orioles were eliminated from AL wildcard contention on 20050917 with 15 games left to play.
 The Baltimore Orioles were eliminated from the ALE title on 20050916 with 16 games left to play.
@@ -56,19 +56,19 @@ SEA can only allow ['ANA', 'OAK'] to win 1 total games but they have 4 games lef
 It looked like the Seattle Mariners were in contention after 20050912 but the remaining intra-division games ruled them out.
 SEA can only allow ['ANA', 'OAK'] to win 2 total games but they have 4 games left against each other.
 It looked like the Seattle Mariners were in contention after 20050911 but the remaining intra-division games ruled them out.
-COL can only allow ['HOU', 'FLO'] to win 2 total games but they have 4 games left against each other.
+COL can only allow ['FLO', 'HOU'] to win 2 total games but they have 4 games left against each other.
 It looked like the Colorado Rockies were in wildcard contention after 20050911 but the remaining intra-contender games ruled them out.
-PIT can only allow ['HOU', 'FLO'] to win 2 total games but they have 4 games left against each other.
+PIT can only allow ['FLO', 'HOU'] to win 2 total games but they have 4 games left against each other.
 It looked like the Pittsburgh Pirates were in wildcard contention after 20050911 but the remaining intra-contender games ruled them out.
 The Seattle Mariners were eliminated from the ALW title on 20050911 with 20 games left to play.
-COL can only allow ['HOU', 'FLO'] to win 2 total games but they have 4 games left against each other.
+COL can only allow ['FLO', 'HOU'] to win 2 total games but they have 4 games left against each other.
 It looked like the Colorado Rockies were in wildcard contention after 20050910 but the remaining intra-contender games ruled them out.
-PIT can only allow ['HOU', 'FLO', 'PHI', 'WAS'] to win 13 total games but they have 14 games left against each other.
+PIT can only allow ['FLO', 'HOU', 'PHI', 'WAS'] to win 13 total games but they have 14 games left against each other.
 It looked like the Pittsburgh Pirates were in wildcard contention after 20050910 but the remaining intra-contender games ruled them out.
 The Seattle Mariners were eliminated from AL wildcard contention on 20050911 with 20 games left to play.
 The Chicago Cubs were eliminated from the NLC title on 20050910 with 20 games left to play.
 The Milwaukee Brewers were eliminated from the NLC title on 20050910 with 20 games left to play.
-COL can only allow ['FLO', 'PHI', 'WAS', 'NYN'] to win 20 total games but they have 23 games left against each other.
+COL can only allow ['FLO', 'NYN', 'PHI', 'WAS'] to win 20 total games but they have 23 games left against each other.
 It looked like the Colorado Rockies were in wildcard contention after 20050909 but the remaining intra-contender games ruled them out.
 The Pittsburgh Pirates were eliminated from NL wildcard contention on 20050910 with 21 games left to play.
 The Detroit Tigers were eliminated from the ALC title on 20050909 with 23 games left to play.
@@ -85,7 +85,7 @@ The Tampa Bay Devil Rays were eliminated from the ALE title on 20050904 with 24 
 The Pittsburgh Pirates were eliminated from the NLC title on 20050831 with 29 games left to play.
 KCA can only allow ['CLE', 'MIN'] to win 4 total games but they have 6 games left against each other.
 It looked like the Kansas City Royals were in wildcard contention after 20050830 but the remaining intra-contender games ruled them out.
-KCA can only allow ['NYA', 'ANA', 'CLE', 'MIN', 'TOR', 'DET', 'TEX', 'BAL', 'SEA', 'TBA'] to win 100 total games but they have 103 games left against each other.
+KCA can only allow ['ANA', 'BAL', 'CLE', 'DET', 'MIN', 'NYA', 'SEA', 'TBA', 'TEX', 'TOR'] to win 100 total games but they have 103 games left against each other.
 It looked like the Kansas City Royals were in wildcard contention after 20050829 but the remaining intra-contender games ruled them out.
 The Kansas City Royals were eliminated from AL wildcard contention on 20050829 with 33 games left to play.
 KCA can only allow ['CHA', 'CLE', 'MIN'] to win 17 total games but they have 19 games left against each other.

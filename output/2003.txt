@@ -72,11 +72,11 @@ The Anaheim Angels were eliminated from the ALW title on 20030910 with 16 games 
 The Cincinnati Reds were eliminated from the NLC title on 20030910 with 17 games left to play.
 The Cleveland Indians were eliminated from the ALC title on 20030910 with 16 games left to play.
 The Milwaukee Brewers were eliminated from the NLC title on 20030910 with 17 games left to play.
-CIN can only allow ['PHI', 'FLO'] to win 0 total games but they have 6 games left against each other.
+CIN can only allow ['FLO', 'PHI'] to win 0 total games but they have 6 games left against each other.
 It looked like the Cincinnati Reds were in wildcard contention after 20030909 but the remaining intra-contender games ruled them out.
-MIL can only allow ['PHI', 'FLO'] to win 0 total games but they have 6 games left against each other.
+MIL can only allow ['FLO', 'PHI'] to win 0 total games but they have 6 games left against each other.
 It looked like the Milwaukee Brewers were in wildcard contention after 20030909 but the remaining intra-contender games ruled them out.
-NYN can only allow ['PHI', 'FLO'] to win 0 total games but they have 6 games left against each other.
+NYN can only allow ['FLO', 'PHI'] to win 0 total games but they have 6 games left against each other.
 It looked like the New York Mets were in wildcard contention after 20030909 but the remaining intra-contender games ruled them out.
 The Baltimore Orioles were eliminated from AL wildcard contention on 20030910 with 17 games left to play.
 The Colorado Rockies were eliminated from NL wildcard contention on 20030910 with 16 games left to play.
@@ -89,19 +89,19 @@ It looked like the New York Mets were in wildcard contention after 20030908 but 
 The Texas Rangers were eliminated from AL wildcard contention on 20030909 with 18 games left to play.
 The Baltimore Orioles were eliminated from the ALE title on 20030908 with 19 games left to play.
 The Montreal Expos were eliminated from the NLE title on 20030908 with 18 games left to play.
-CIN can only allow ['PHI', 'FLO'] to win 5 total games but they have 6 games left against each other.
+CIN can only allow ['FLO', 'PHI'] to win 5 total games but they have 6 games left against each other.
 It looked like the Cincinnati Reds were in wildcard contention after 20030907 but the remaining intra-contender games ruled them out.
 The Milwaukee Brewers were eliminated from NL wildcard contention on 20030908 with 19 games left to play.
 The New York Mets were eliminated from NL wildcard contention on 20030908 with 19 games left to play.
 TEX can only allow ['OAK', 'SEA'] to win 2 total games but they have 6 games left against each other.
 It looked like the Texas Rangers were in contention after 20030906 but the remaining intra-division games ruled them out.
-SDN can only allow ['PHI', 'FLO'] to win 1 total games but they have 6 games left against each other.
+SDN can only allow ['FLO', 'PHI'] to win 1 total games but they have 6 games left against each other.
 It looked like the San Diego Padres were in wildcard contention after 20030906 but the remaining intra-contender games ruled them out.
 The Cincinnati Reds were eliminated from NL wildcard contention on 20030907 with 20 games left to play.
 TEX can only allow ['OAK', 'SEA'] to win 4 total games but they have 6 games left against each other.
 It looked like the Texas Rangers were in contention after 20030905 but the remaining intra-division games ruled them out.
 The Colorado Rockies were eliminated from the NLW title on 20030906 with 19 games left to play.
-SDN can only allow ['PHI', 'FLO'] to win 5 total games but they have 6 games left against each other.
+SDN can only allow ['FLO', 'PHI'] to win 5 total games but they have 6 games left against each other.
 It looked like the San Diego Padres were in wildcard contention after 20030905 but the remaining intra-contender games ruled them out.
 The Cleveland Indians were eliminated from AL wildcard contention on 20030906 with 19 games left to play.
 The Texas Rangers were eliminated from the ALW title on 20030905 with 21 games left to play.
@@ -112,15 +112,15 @@ The San Diego Padres were eliminated from the NLW title on 20030830 with 26 game
 The Tampa Bay Devil Rays were eliminated from the ALE title on 20030830 with 28 games left to play.
 DET can only allow ['CHA', 'MIN'] to win 1 total games but they have 7 games left against each other.
 It looked like the Detroit Tigers were in contention after 20030821 but the remaining intra-division games ruled them out.
-DET can only allow ['KCA', 'CHA'] to win 5 total games but they have 7 games left against each other.
+DET can only allow ['CHA', 'KCA'] to win 5 total games but they have 7 games left against each other.
 It looked like the Detroit Tigers were in contention after 20030820 but the remaining intra-division games ruled them out.
-DET can only allow ['KCA', 'CHA', 'MIN'] to win 13 total games but they have 18 games left against each other.
+DET can only allow ['CHA', 'KCA', 'MIN'] to win 13 total games but they have 18 games left against each other.
 It looked like the Detroit Tigers were in contention after 20030819 but the remaining intra-division games ruled them out.
-DET can only allow ['KCA', 'CHA', 'MIN', 'CLE'] to win 33 total games but they have 35 games left against each other.
+DET can only allow ['CHA', 'CLE', 'KCA', 'MIN'] to win 33 total games but they have 35 games left against each other.
 It looked like the Detroit Tigers were in contention after 20030818 but the remaining intra-division games ruled them out.
 The Detroit Tigers were eliminated from the ALC title on 20030818 with 39 games left to play.
 DET can only allow ['BOS', 'OAK'] to win 0 total games but they have 3 games left against each other.
 It looked like the Detroit Tigers were in wildcard contention after 20030817 but the remaining intra-contender games ruled them out.
-DET can only allow ['BOS', 'OAK', 'CHA', 'MIN', 'ANA', 'TEX'] to win 50 total games but they have 54 games left against each other.
+DET can only allow ['ANA', 'BOS', 'CHA', 'MIN', 'OAK', 'TEX'] to win 50 total games but they have 54 games left against each other.
 It looked like the Detroit Tigers were in wildcard contention after 20030816 but the remaining intra-contender games ruled them out.
 The Detroit Tigers were eliminated from AL wildcard contention on 20030816 with 41 games left to play.

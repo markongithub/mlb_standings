@@ -16,13 +16,13 @@ The Washington Senators were eliminated from the AL title on 19050915 with 27 ga
 The Cincinnati Reds were eliminated from the NL title on 19050909 with 25 games left to play.
 The St.Louis Browns were eliminated from the AL title on 19050908 with 31 games left to play.
 The St. Louis Cardinals were eliminated from the NL title on 19050828 with 35 games left to play.
-BRO can only allow ['NY1', 'PIT', 'PHI'] to win 22 total games but they have 24 games left against each other.
+BRO can only allow ['NY1', 'PHI', 'PIT'] to win 22 total games but they have 24 games left against each other.
 It looked like the Brooklyn Dodgers were in contention after 19050822 but the remaining intra-division games ruled them out.
-BSN can only allow ['NY1', 'PIT', 'CHN', 'PHI'] to win 38 total games but they have 40 games left against each other.
+BSN can only allow ['CHN', 'NY1', 'PHI', 'PIT'] to win 38 total games but they have 40 games left against each other.
 It looked like the Boston Braves were in contention after 19050822 but the remaining intra-division games ruled them out.
-BRO can only allow ['NY1', 'PIT', 'CHN', 'PHI', 'CIN'] to win 66 total games but they have 67 games left against each other.
+BRO can only allow ['CHN', 'CIN', 'NY1', 'PHI', 'PIT'] to win 66 total games but they have 67 games left against each other.
 It looked like the Brooklyn Dodgers were in contention after 19050821 but the remaining intra-division games ruled them out.
-BSN can only allow ['NY1', 'PIT', 'CHN', 'PHI', 'CIN'] to win 66 total games but they have 67 games left against each other.
+BSN can only allow ['CHN', 'CIN', 'NY1', 'PHI', 'PIT'] to win 66 total games but they have 67 games left against each other.
 It looked like the Boston Braves were in contention after 19050821 but the remaining intra-division games ruled them out.
 The Brooklyn Dodgers were eliminated from the NL title on 19050821 with 45 games left to play.
 The Boston Braves were eliminated from the NL title on 19050821 with 40 games left to play.

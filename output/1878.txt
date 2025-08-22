@@ -4,7 +4,7 @@ The NL has 60 games per team.
 The Cincinnati Reds were eliminated from the NL title on 18780912 with 1 games left to play.
 The Providence Grays were eliminated from the NL title on 18780902 with 11 games left to play.
 The Chicago Cubs were eliminated from the NL title on 18780831 with 7 games left to play.
-IN1 can only allow ['BSN', 'CHN', 'PRO', 'CN1'] to win 24 total games but they have 25 games left against each other.
+IN1 can only allow ['BSN', 'CHN', 'CN1', 'PRO'] to win 24 total games but they have 25 games left against each other.
 It looked like the Indianapolis Blues were in contention after 18780813 but the remaining intra-division games ruled them out.
 IN1 can only allow ['BSN', 'CHN', 'CN1', 'PRO'] to win 24 total games but they have 25 games left against each other.
 It looked like the Indianapolis Blues were in contention after 18780812 but the remaining intra-division games ruled them out.

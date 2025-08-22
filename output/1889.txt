@@ -16,8 +16,8 @@ The Pittsburgh Pirates were eliminated from the NL title on 18890907 with 19 gam
 The Kansas City Cowboys were eliminated from the AA title on 18890904 with 25 games left to play.
 The Washington Senators were eliminated from the NL title on 18890902 with 26 games left to play.
 The Columbus Colts were eliminated from the AA title on 18890827 with 33 games left to play.
-LS2 can only allow ['SL4', 'BR3', 'PH4', 'BL2'] to win 40 total games but they have 41 games left against each other.
+LS2 can only allow ['BL2', 'BR3', 'PH4', 'SL4'] to win 40 total games but they have 41 games left against each other.
 It looked like the Louisville Colonels were in contention after 18890812 but the remaining intra-division games ruled them out.
-LS2 can only allow ['SL4', 'BR3', 'PH4', 'BL2', 'CN2', 'KC2'] to win 100 total games but they have 102 games left against each other.
+LS2 can only allow ['BL2', 'BR3', 'CN2', 'KC2', 'PH4', 'SL4'] to win 100 total games but they have 102 games left against each other.
 It looked like the Louisville Colonels were in contention after 18890811 but the remaining intra-division games ruled them out.
 The Louisville Colonels were eliminated from the AA title on 18890811 with 47 games left to play.

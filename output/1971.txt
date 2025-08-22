@@ -20,9 +20,9 @@ The California Angels were eliminated from the ALW title on 19710904 with 24 gam
 The Philadelphia Phillies were eliminated from the NLE title on 19710904 with 24 games left to play.
 The Washington Senators were eliminated from the ALE title on 19710904 with 25 games left to play.
 The Cleveland Indians were eliminated from the ALE title on 19710901 with 27 games left to play.
-SDN can only allow ['SFN', 'LAN', 'ATL'] to win 16 total games but they have 17 games left against each other.
+SDN can only allow ['ATL', 'LAN', 'SFN'] to win 16 total games but they have 17 games left against each other.
 It looked like the San Diego Padres were in contention after 19710830 but the remaining intra-division games ruled them out.
 The Milwaukee Brewers were eliminated from the ALW title on 19710831 with 30 games left to play.
-SDN can only allow ['SFN', 'LAN', 'ATL', 'CIN', 'HOU'] to win 48 total games but they have 55 games left against each other.
+SDN can only allow ['ATL', 'CIN', 'HOU', 'LAN', 'SFN'] to win 48 total games but they have 55 games left against each other.
 It looked like the San Diego Padres were in contention after 19710829 but the remaining intra-division games ruled them out.
 The San Diego Padres were eliminated from the NLW title on 19710829 with 29 games left to play.

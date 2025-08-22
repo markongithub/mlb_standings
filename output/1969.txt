@@ -21,22 +21,22 @@ PHI can only allow ['CHN', 'NYN', 'PIT', 'SLN'] to win 31 total games but they h
 It looked like the Philadelphia Phillies were in contention after 19690901 but the remaining intra-division games ruled them out.
 The Seattle Pilots were eliminated from the ALW title on 19690902 with 29 games left to play.
 The Philadelphia Phillies were eliminated from the NLE title on 19690901 with 31 games left to play.
-SDN can only allow ['CIN', 'SFN'] to win 4 total games but they have 6 games left against each other.
+SDN can only allow ['ATL', 'SFN'] to win 1 total games but they have 4 games left against each other.
 It looked like the San Diego Padres were in contention after 19690826 but the remaining intra-division games ruled them out.
 The Cleveland Indians were eliminated from the ALE title on 19690827 with 32 games left to play.
-SDN can only allow ['CIN', 'SFN', 'LAN'] to win 16 total games but they have 19 games left against each other.
+SDN can only allow ['ATL', 'CIN', 'SFN'] to win 13 total games but they have 15 games left against each other.
 It looked like the San Diego Padres were in contention after 19690825 but the remaining intra-division games ruled them out.
-SDN can only allow ['CIN', 'SFN', 'LAN'] to win 17 total games but they have 19 games left against each other.
+SDN can only allow ['ATL', 'LAN', 'SFN'] to win 13 total games but they have 14 games left against each other.
 It looked like the San Diego Padres were in contention after 19690824 but the remaining intra-division games ruled them out.
-SDN can only allow ['CIN', 'LAN', 'SFN', 'HOU'] to win 30 total games but they have 37 games left against each other.
+SDN can only allow ['ATL', 'CIN', 'LAN', 'SFN'] to win 26 total games but they have 32 games left against each other.
 It looked like the San Diego Padres were in contention after 19690823 but the remaining intra-division games ruled them out.
-SDN can only allow ['CIN', 'LAN', 'SFN', 'HOU'] to win 35 total games but they have 37 games left against each other.
+SDN can only allow ['ATL', 'CIN', 'HOU', 'LAN'] to win 34 total games but they have 35 games left against each other.
 It looked like the San Diego Padres were in contention after 19690822 but the remaining intra-division games ruled them out.
-MON can only allow ['CHN', 'NYN', 'SLN', 'PIT'] to win 32 total games but they have 35 games left against each other.
+MON can only allow ['CHN', 'NYN', 'PIT', 'SLN'] to win 32 total games but they have 35 games left against each other.
 It looked like the Montreal Expos were in contention after 19690821 but the remaining intra-division games ruled them out.
-SDN can only allow ['CIN', 'LAN', 'SFN', 'HOU', 'ATL'] to win 50 total games but they have 56 games left against each other.
+SDN can only allow ['ATL', 'CIN', 'HOU', 'LAN', 'SFN'] to win 50 total games but they have 56 games left against each other.
 It looked like the San Diego Padres were in contention after 19690821 but the remaining intra-division games ruled them out.
-SDN can only allow ['CIN', 'LAN', 'HOU', 'SFN', 'ATL'] to win 53 total games but they have 56 games left against each other.
+SDN can only allow ['ATL', 'CIN', 'HOU', 'LAN', 'SFN'] to win 53 total games but they have 56 games left against each other.
 It looked like the San Diego Padres were in contention after 19690820 but the remaining intra-division games ruled them out.
 The Montreal Expos were eliminated from the NLE title on 19690821 with 38 games left to play.
 The San Diego Padres were eliminated from the NLW title on 19690820 with 40 games left to play.

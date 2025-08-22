@@ -21,9 +21,9 @@ The Syracuse Stars were eliminated from the AA title on 18900916 with 20 games l
 The Pittsburgh Burghers were eliminated from the PL title on 18900904 with 22 games left to play.
 The Cleveland Infants were eliminated from the PL title on 18900901 with 26 games left to play.
 The New York Giants were eliminated from the NL title on 18900830 with 23 games left to play.
-BL3 can only allow ['LS2', 'SL4', 'TL2', 'CL6', 'PH4', 'RC2'] to win 82 total games but they have 83 games left against each other.
+BL3 can only allow ['CL6', 'LS2', 'PH4', 'RC2', 'SL4', 'TL2'] to win 82 total games but they have 83 games left against each other.
 It looked like the Baltimore Orioles were in contention after 18900826 but the remaining intra-division games ruled them out.
-BL3 can only allow ['LS2', 'SL4', 'PH4', 'TL2', 'CL6', 'RC2'] to win 83 total games but they have 84 games left against each other.
+BL3 can only allow ['CL6', 'LS2', 'PH4', 'RC2', 'SL4', 'TL2'] to win 83 total games but they have 84 games left against each other.
 It looked like the Baltimore Orioles were in contention after 18900825 but the remaining intra-division games ruled them out.
 The Buffalo Bisons were eliminated from the PL title on 18900826 with 34 games left to play.
 The Baltimore Orioles were eliminated from the AA title on 18900825 with 36 games left to play.

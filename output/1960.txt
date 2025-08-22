@@ -7,40 +7,40 @@ The Chicago White Sox were eliminated from the AL title on 19600925 with 5 games
 The St. Louis Cardinals were eliminated from the NL title on 19600925 with 6 games left to play.
 The Milwaukee Braves were eliminated from the NL title on 19600922 with 8 games left to play.
 The Los Angeles Dodgers were eliminated from the NL title on 19600919 with 10 games left to play.
-CLE can only allow ['NYA', 'BAL'] to win 2 total games but they have 3 games left against each other.
+CLE can only allow ['BAL', 'NYA'] to win 2 total games but they have 3 games left against each other.
 It looked like the Cleveland Indians were in contention after 19600916 but the remaining intra-division games ruled them out.
-WS1 can only allow ['NYA', 'BAL'] to win 2 total games but they have 3 games left against each other.
+WS1 can only allow ['BAL', 'NYA'] to win 2 total games but they have 3 games left against each other.
 It looked like the Washington Senators were in contention after 19600916 but the remaining intra-division games ruled them out.
-CLE can only allow ['NYA', 'BAL'] to win 3 total games but they have 4 games left against each other.
+CLE can only allow ['BAL', 'NYA'] to win 3 total games but they have 4 games left against each other.
 It looked like the Cleveland Indians were in contention after 19600915 but the remaining intra-division games ruled them out.
-WS1 can only allow ['NYA', 'BAL'] to win 3 total games but they have 4 games left against each other.
+WS1 can only allow ['BAL', 'NYA'] to win 3 total games but they have 4 games left against each other.
 It looked like the Washington Senators were in contention after 19600915 but the remaining intra-division games ruled them out.
-CLE can only allow ['NYA', 'BAL'] to win 3 total games but they have 4 games left against each other.
+CLE can only allow ['BAL', 'NYA'] to win 3 total games but they have 4 games left against each other.
 It looked like the Cleveland Indians were in contention after 19600914 but the remaining intra-division games ruled them out.
-WS1 can only allow ['NYA', 'BAL'] to win 3 total games but they have 4 games left against each other.
+WS1 can only allow ['BAL', 'NYA'] to win 3 total games but they have 4 games left against each other.
 It looked like the Washington Senators were in contention after 19600914 but the remaining intra-division games ruled them out.
 The Cleveland Indians were eliminated from the AL title on 19600914 with 14 games left to play.
 The Washington Senators were eliminated from the AL title on 19600914 with 13 games left to play.
 The San Francisco Giants were eliminated from the NL title on 19600912 with 16 games left to play.
 The Detroit Tigers were eliminated from the AL title on 19600908 with 19 games left to play.
-CIN can only allow ['PIT', 'MLN'] to win 7 total games but they have 9 games left against each other.
+CIN can only allow ['MLN', 'PIT'] to win 7 total games but they have 9 games left against each other.
 It looked like the Cincinnati Reds were in contention after 19600904 but the remaining intra-division games ruled them out.
 The Boston Red Sox were eliminated from the AL title on 19600905 with 22 games left to play.
-CIN can only allow ['PIT', 'MLN'] to win 8 total games but they have 9 games left against each other.
+CIN can only allow ['MLN', 'PIT'] to win 8 total games but they have 9 games left against each other.
 It looked like the Cincinnati Reds were in contention after 19600903 but the remaining intra-division games ruled them out.
-CHN can only allow ['PIT', 'MLN'] to win 7 total games but they have 9 games left against each other.
+CHN can only allow ['MLN', 'PIT'] to win 7 total games but they have 9 games left against each other.
 It looked like the Chicago Cubs were in contention after 19600902 but the remaining intra-division games ruled them out.
 The Cincinnati Reds were eliminated from the NL title on 19600903 with 23 games left to play.
-CHN can only allow ['PIT', 'MLN'] to win 8 total games but they have 9 games left against each other.
+CHN can only allow ['MLN', 'PIT'] to win 8 total games but they have 9 games left against each other.
 It looked like the Chicago Cubs were in contention after 19600901 but the remaining intra-division games ruled them out.
 The Chicago Cubs were eliminated from the NL title on 19600901 with 28 games left to play.
-KC1 can only allow ['NYA', 'BAL'] to win 1 total games but they have 7 games left against each other.
+KC1 can only allow ['BAL', 'NYA'] to win 1 total games but they have 7 games left against each other.
 It looked like the Kansas City Athletics were in contention after 19600829 but the remaining intra-division games ruled them out.
-PHI can only allow ['PIT', 'SLN', 'MLN', 'LAN', 'SFN'] to win 44 total games but they have 45 games left against each other.
+PHI can only allow ['LAN', 'MLN', 'PIT', 'SFN', 'SLN'] to win 44 total games but they have 45 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19600829 but the remaining intra-division games ruled them out.
-KC1 can only allow ['NYA', 'BAL'] to win 4 total games but they have 7 games left against each other.
+KC1 can only allow ['BAL', 'NYA'] to win 4 total games but they have 7 games left against each other.
 It looked like the Kansas City Athletics were in contention after 19600828 but the remaining intra-division games ruled them out.
-PHI can only allow ['PIT', 'MLN', 'SLN', 'LAN', 'SFN'] to win 46 total games but they have 47 games left against each other.
+PHI can only allow ['LAN', 'MLN', 'PIT', 'SFN', 'SLN'] to win 46 total games but they have 47 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19600828 but the remaining intra-division games ruled them out.
 The Kansas City Athletics were eliminated from the AL title on 19600828 with 31 games left to play.
 The Philadelphia Phillies were eliminated from the NL title on 19600828 with 30 games left to play.

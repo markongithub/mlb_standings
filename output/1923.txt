@@ -14,29 +14,29 @@ The Washington Senators were eliminated from the AL title on 19230912 with 24 ga
 The Chicago White Sox were eliminated from the AL title on 19230910 with 27 games left to play.
 The Philadelphia Athletics were eliminated from the AL title on 19230905 with 30 games left to play.
 The Boston Red Sox were eliminated from the AL title on 19230904 with 33 games left to play.
-PHI can only allow ['NY1', 'CIN', 'PIT'] to win 11 total games but they have 13 games left against each other.
+PHI can only allow ['CIN', 'NY1', 'PIT'] to win 11 total games but they have 13 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19230824 but the remaining intra-division games ruled them out.
-BSN can only allow ['NY1', 'CIN', 'PIT'] to win 11 total games but they have 13 games left against each other.
+BSN can only allow ['CIN', 'NY1', 'PIT'] to win 11 total games but they have 13 games left against each other.
 It looked like the Boston Braves were in contention after 19230823 but the remaining intra-division games ruled them out.
-PHI can only allow ['NY1', 'CIN', 'PIT', 'CHN'] to win 25 total games but they have 33 games left against each other.
+PHI can only allow ['CHN', 'CIN', 'NY1', 'PIT'] to win 25 total games but they have 33 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19230823 but the remaining intra-division games ruled them out.
-BSN can only allow ['NY1', 'CIN', 'PIT', 'CHN'] to win 29 total games but they have 33 games left against each other.
+BSN can only allow ['CHN', 'CIN', 'NY1', 'PIT'] to win 29 total games but they have 33 games left against each other.
 It looked like the Boston Braves were in contention after 19230822 but the remaining intra-division games ruled them out.
-PHI can only allow ['NY1', 'CIN', 'PIT', 'CHN', 'SLN'] to win 52 total games but they have 56 games left against each other.
+PHI can only allow ['CHN', 'CIN', 'NY1', 'PIT', 'SLN'] to win 52 total games but they have 56 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19230822 but the remaining intra-division games ruled them out.
-BSN can only allow ['NY1', 'CIN', 'PIT', 'CHN'] to win 29 total games but they have 33 games left against each other.
+BSN can only allow ['CHN', 'CIN', 'NY1', 'PIT'] to win 29 total games but they have 33 games left against each other.
 It looked like the Boston Braves were in contention after 19230821 but the remaining intra-division games ruled them out.
-PHI can only allow ['NY1', 'CIN', 'PIT', 'CHN', 'SLN'] to win 52 total games but they have 56 games left against each other.
+PHI can only allow ['CHN', 'CIN', 'NY1', 'PIT', 'SLN'] to win 52 total games but they have 56 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19230821 but the remaining intra-division games ruled them out.
-BSN can only allow ['NY1', 'CIN', 'PIT', 'CHN', 'BRO'] to win 56 total games but they have 57 games left against each other.
+BSN can only allow ['BRO', 'CHN', 'CIN', 'NY1', 'PIT'] to win 56 total games but they have 57 games left against each other.
 It looked like the Boston Braves were in contention after 19230820 but the remaining intra-division games ruled them out.
-PHI can only allow ['NY1', 'CIN', 'PIT', 'CHN', 'BRO', 'SLN'] to win 82 total games but they have 84 games left against each other.
+PHI can only allow ['BRO', 'CHN', 'CIN', 'NY1', 'PIT', 'SLN'] to win 82 total games but they have 84 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19230820 but the remaining intra-division games ruled them out.
-BSN can only allow ['NY1', 'CIN', 'PIT', 'CHN', 'BRO', 'SLN'] to win 80 total games but they have 86 games left against each other.
+BSN can only allow ['BRO', 'CHN', 'CIN', 'NY1', 'PIT', 'SLN'] to win 80 total games but they have 86 games left against each other.
 It looked like the Boston Braves were in contention after 19230819 but the remaining intra-division games ruled them out.
 The Philadelphia Phillies were eliminated from the NL title on 19230820 with 40 games left to play.
-BSN can only allow ['NY1', 'CIN', 'PIT', 'CHN', 'BRO', 'SLN'] to win 82 total games but they have 88 games left against each other.
+BSN can only allow ['BRO', 'CHN', 'CIN', 'NY1', 'PIT', 'SLN'] to win 82 total games but they have 88 games left against each other.
 It looked like the Boston Braves were in contention after 19230818 but the remaining intra-division games ruled them out.
-BSN can only allow ['NY1', 'CIN', 'PIT', 'CHN', 'BRO', 'SLN'] to win 85 total games but they have 90 games left against each other.
+BSN can only allow ['BRO', 'CHN', 'CIN', 'NY1', 'PIT', 'SLN'] to win 85 total games but they have 90 games left against each other.
 It looked like the Boston Braves were in contention after 19230817 but the remaining intra-division games ruled them out.
 The Boston Braves were eliminated from the NL title on 19230817 with 44 games left to play.

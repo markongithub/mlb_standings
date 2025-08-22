@@ -12,11 +12,11 @@ The New York Yankees were eliminated from the AL title on 19070912 with 18 games
 The Philadelphia Phillies were eliminated from the NL title on 19070912 with 23 games left to play.
 The Boston Red Sox were eliminated from the AL title on 19070909 with 22 games left to play.
 The St.Louis Browns were eliminated from the AL title on 19070907 with 27 games left to play.
-WS1 can only allow ['DET', 'CHA', 'CLE'] to win 18 total games but they have 20 games left against each other.
+WS1 can only allow ['CHA', 'CLE', 'DET'] to win 18 total games but they have 20 games left against each other.
 It looked like the Washington Senators were in contention after 19070901 but the remaining intra-division games ruled them out.
-WS1 can only allow ['DET', 'CHA', 'CLE'] to win 20 total games but they have 21 games left against each other.
+WS1 can only allow ['CHA', 'CLE', 'DET'] to win 20 total games but they have 21 games left against each other.
 It looked like the Washington Senators were in contention after 19070831 but the remaining intra-division games ruled them out.
-WS1 can only allow ['DET', 'CHA', 'CLE'] to win 21 total games but they have 22 games left against each other.
+WS1 can only allow ['CHA', 'CLE', 'DET'] to win 21 total games but they have 22 games left against each other.
 It looked like the Washington Senators were in contention after 19070830 but the remaining intra-division games ruled them out.
 The Brooklyn Dodgers were eliminated from the NL title on 19070830 with 32 games left to play.
 The Washington Senators were eliminated from the AL title on 19070830 with 38 games left to play.

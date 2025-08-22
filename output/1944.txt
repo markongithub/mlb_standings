@@ -6,19 +6,19 @@ The Detroit Tigers were eliminated from the AL title on 19441001 with 0 games le
 The New York Yankees were eliminated from the AL title on 19440929 with 2 games left to play.
 The Boston Red Sox were eliminated from the AL title on 19440923 with 8 games left to play.
 The Pittsburgh Pirates were eliminated from the NL title on 19440921 with 11 games left to play.
-CLE can only allow ['DET', 'SLA', 'NYA'] to win 4 total games but they have 6 games left against each other.
+CLE can only allow ['DET', 'NYA', 'SLA'] to win 4 total games but they have 6 games left against each other.
 It looked like the Cleveland Indians were in contention after 19440919 but the remaining intra-division games ruled them out.
-CLE can only allow ['DET', 'SLA', 'NYA'] to win 5 total games but they have 7 games left against each other.
+CLE can only allow ['DET', 'NYA', 'SLA'] to win 5 total games but they have 7 games left against each other.
 It looked like the Cleveland Indians were in contention after 19440918 but the remaining intra-division games ruled them out.
-PHA can only allow ['DET', 'SLA', 'NYA'] to win 5 total games but they have 7 games left against each other.
+PHA can only allow ['DET', 'NYA', 'SLA'] to win 5 total games but they have 7 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19440918 but the remaining intra-division games ruled them out.
-CLE can only allow ['DET', 'SLA', 'NYA'] to win 5 total games but they have 7 games left against each other.
+CLE can only allow ['DET', 'NYA', 'SLA'] to win 5 total games but they have 7 games left against each other.
 It looked like the Cleveland Indians were in contention after 19440917 but the remaining intra-division games ruled them out.
-PHA can only allow ['DET', 'SLA', 'NYA'] to win 5 total games but they have 7 games left against each other.
+PHA can only allow ['DET', 'NYA', 'SLA'] to win 5 total games but they have 7 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19440917 but the remaining intra-division games ruled them out.
-CHA can only allow ['SLA', 'NYA'] to win 3 total games but they have 4 games left against each other.
+CHA can only allow ['NYA', 'SLA'] to win 3 total games but they have 4 games left against each other.
 It looked like the Chicago White Sox were in contention after 19440916 but the remaining intra-division games ruled them out.
-PHA can only allow ['SLA', 'NYA', 'DET', 'BOS'] to win 13 total games but they have 14 games left against each other.
+PHA can only allow ['BOS', 'DET', 'NYA', 'SLA'] to win 13 total games but they have 14 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19440916 but the remaining intra-division games ruled them out.
 The Cleveland Indians were eliminated from the AL title on 19440917 with 13 games left to play.
 The Chicago White Sox were eliminated from the AL title on 19440916 with 15 games left to play.
@@ -34,7 +34,7 @@ WS1 can only allow ['NYA', 'SLA'] to win 3 total games but they have 4 games lef
 It looked like the Washington Senators were in contention after 19440905 but the remaining intra-division games ruled them out.
 WS1 can only allow ['NYA', 'SLA'] to win 3 total games but they have 4 games left against each other.
 It looked like the Washington Senators were in contention after 19440904 but the remaining intra-division games ruled them out.
-WS1 can only allow ['SLA', 'NYA', 'DET', 'BOS', 'CHA'] to win 38 total games but they have 39 games left against each other.
+WS1 can only allow ['BOS', 'CLE', 'DET', 'NYA', 'PHA', 'SLA'] to win 47 total games but they have 49 games left against each other.
 It looked like the Washington Senators were in contention after 19440903 but the remaining intra-division games ruled them out.
 The Washington Senators were eliminated from the AL title on 19440903 with 22 games left to play.
 The Chicago Cubs were eliminated from the NL title on 19440829 with 37 games left to play.

@@ -18,18 +18,20 @@ The Tampa Bay Rays were eliminated from the ALE title on 20130920 with 9 games l
 The Arizona Diamondbacks were eliminated from NL wildcard contention on 20130920 with 9 games left to play.
 The Arizona Diamondbacks were eliminated from the NLW title on 20130919 with 10 games left to play.
 The Baltimore Orioles were eliminated from the ALE title on 20130919 with 10 games left to play.
-TOR can only allow ['TEX', 'KCA'] to win 2 total games but they have 3 games left against each other.
+TOR can only allow ['KCA', 'TEX'] to win 2 total games but they have 3 games left against each other.
 It looked like the Toronto Blue Jays were in wildcard contention after 20130916 but the remaining intra-contender games ruled them out.
-TOR can only allow ['TBA', 'BAL'] to win 2 total games but they have 4 games left against each other.
+TOR can only allow ['BAL', 'TBA'] to win 2 total games but they have 4 games left against each other.
+TOR can only allow ['CLE', 'KCA', 'TEX'] to win 3 total games but they have 6 games left against each other.
+TOR can only allow ['TBA', 'TEX'] to win 0 total games but they have 4 games left against each other.
 It looked like the Toronto Blue Jays were in wildcard contention after 20130915 but the remaining intra-contender games ruled them out.
 The New York Yankees were eliminated from the ALE title on 20130915 with 12 games left to play.
 The Toronto Blue Jays were eliminated from AL wildcard contention on 20130915 with 13 games left to play.
-SEA can only allow ['TBA', 'NYA'] to win 1 total games but they have 3 games left against each other.
+SEA can only allow ['NYA', 'TBA'] to win 1 total games but they have 3 games left against each other.
 It looked like the Seattle Mariners were in wildcard contention after 20130913 but the remaining intra-contender games ruled them out.
 The Philadelphia Phillies were eliminated from NL wildcard contention on 20130914 with 14 games left to play.
 The San Diego Padres were eliminated from NL wildcard contention on 20130914 with 15 games left to play.
 The Los Angeles Angels were eliminated from the ALW title on 20130913 with 15 games left to play.
-MIN can only allow ['TBA', 'NYA'] to win 2 total games but they have 3 games left against each other.
+MIN can only allow ['NYA', 'TBA'] to win 2 total games but they have 3 games left against each other.
 It looked like the Minnesota Twins were in wildcard contention after 20130912 but the remaining intra-contender games ruled them out.
 The Seattle Mariners were eliminated from AL wildcard contention on 20130913 with 15 games left to play.
 The Minnesota Twins were eliminated from AL wildcard contention on 20130912 with 17 games left to play.
@@ -46,33 +48,33 @@ The New York Mets were eliminated from the NLE title on 20130909 with 20 games l
 The Philadelphia Phillies were eliminated from the NLE title on 20130909 with 19 games left to play.
 The Seattle Mariners were eliminated from the ALW title on 20130909 with 18 games left to play.
 The San Francisco Giants were eliminated from the NLW title on 20130909 with 18 games left to play.
-MIL can only allow ['PIT', 'CIN'] to win 2 total games but they have 6 games left against each other.
+MIL can only allow ['CIN', 'PIT'] to win 2 total games but they have 6 games left against each other.
 It looked like the Milwaukee Brewers were in contention after 20130907 but the remaining intra-division games ruled them out.
-CHA can only allow ['TBA', 'BAL'] to win 1 total games but they have 4 games left against each other.
+CHA can only allow ['BAL', 'TBA'] to win 1 total games but they have 4 games left against each other.
 It looked like the Chicago White Sox were in wildcard contention after 20130907 but the remaining intra-contender games ruled them out.
 The Chicago Cubs were eliminated from NL wildcard contention on 20130908 with 20 games left to play.
-CHN can only allow ['PIT', 'CIN'] to win 3 total games but they have 6 games left against each other.
+CHN can only allow ['CIN', 'PIT'] to win 3 total games but they have 6 games left against each other.
 It looked like the Chicago Cubs were in contention after 20130906 but the remaining intra-division games ruled them out.
-MIL can only allow ['PIT', 'CIN'] to win 3 total games but they have 6 games left against each other.
+MIL can only allow ['CIN', 'PIT'] to win 3 total games but they have 6 games left against each other.
 It looked like the Milwaukee Brewers were in contention after 20130906 but the remaining intra-division games ruled them out.
 The Toronto Blue Jays were eliminated from the ALE title on 20130907 with 20 games left to play.
-CHA can only allow ['TBA', 'BAL', 'NYA'] to win 7 total games but they have 11 games left against each other.
+CHA can only allow ['BAL', 'NYA', 'TBA'] to win 7 total games but they have 11 games left against each other.
 It looked like the Chicago White Sox were in wildcard contention after 20130906 but the remaining intra-contender games ruled them out.
-CHN can only allow ['PIT', 'CIN'] to win 4 total games but they have 6 games left against each other.
+CHN can only allow ['CIN', 'PIT'] to win 4 total games but they have 6 games left against each other.
 It looked like the Chicago Cubs were in contention after 20130905 but the remaining intra-division games ruled them out.
 The Milwaukee Brewers were eliminated from the NLC title on 20130906 with 22 games left to play.
 The Chicago White Sox were eliminated from AL wildcard contention on 20130906 with 22 games left to play.
-CHN can only allow ['PIT', 'CIN'] to win 5 total games but they have 6 games left against each other.
+CHN can only allow ['CIN', 'PIT'] to win 5 total games but they have 6 games left against each other.
 It looked like the Chicago Cubs were in contention after 20130904 but the remaining intra-division games ruled them out.
-CHN can only allow ['PIT', 'CIN'] to win 5 total games but they have 6 games left against each other.
+CHN can only allow ['CIN', 'PIT'] to win 5 total games but they have 6 games left against each other.
 It looked like the Chicago Cubs were in contention after 20130903 but the remaining intra-division games ruled them out.
 The Chicago White Sox were eliminated from the ALC title on 20130904 with 24 games left to play.
 The Chicago Cubs were eliminated from the NLC title on 20130903 with 24 games left to play.
 The Miami Marlins were eliminated from NL wildcard contention on 20130903 with 25 games left to play.
 The Miami Marlins were eliminated from the NLE title on 20130829 with 30 games left to play.
 The Houston Astros were eliminated from AL wildcard contention on 20130828 with 30 games left to play.
-HOU can only allow ['TEX', 'OAK'] to win 3 total games but they have 6 games left against each other.
+HOU can only allow ['OAK', 'TEX'] to win 3 total games but they have 6 games left against each other.
 It looked like the Houston Astros were in contention after 20130826 but the remaining intra-division games ruled them out.
-HOU can only allow ['TEX', 'OAK'] to win 5 total games but they have 6 games left against each other.
+HOU can only allow ['OAK', 'TEX'] to win 5 total games but they have 6 games left against each other.
 It looked like the Houston Astros were in contention after 20130825 but the remaining intra-division games ruled them out.
 The Houston Astros were eliminated from the ALW title on 20130825 with 33 games left to play.

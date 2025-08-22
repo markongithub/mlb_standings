@@ -18,18 +18,18 @@ SL5 can only allow ['CHN', 'DTN'] to win 5 total games but they have 6 games lef
 It looked like the St. Louis Maroons were in contention after 18860827 but the remaining intra-division games ruled them out.
 SL5 can only allow ['CHN', 'DTN', 'NY1'] to win 16 total games but they have 19 games left against each other.
 It looked like the St. Louis Maroons were in contention after 18860826 but the remaining intra-division games ruled them out.
-SL5 can only allow ['DTN', 'CHN', 'NY1'] to win 18 total games but they have 19 games left against each other.
+SL5 can only allow ['CHN', 'DTN', 'NY1'] to win 18 total games but they have 19 games left against each other.
 It looked like the St. Louis Maroons were in contention after 18860825 but the remaining intra-division games ruled them out.
 The St. Louis Maroons were eliminated from the NL title on 18860825 with 35 games left to play.
-KCN can only allow ['DTN', 'CHN', 'NY1'] to win 17 total games but they have 20 games left against each other.
+KCN can only allow ['CHN', 'DTN', 'NY1'] to win 17 total games but they have 20 games left against each other.
 It looked like the Kansas City Cowboys were in contention after 18860822 but the remaining intra-division games ruled them out.
-KCN can only allow ['DTN', 'CHN', 'NY1'] to win 17 total games but they have 20 games left against each other.
+KCN can only allow ['CHN', 'DTN', 'NY1'] to win 17 total games but they have 20 games left against each other.
 It looked like the Kansas City Cowboys were in contention after 18860821 but the remaining intra-division games ruled them out.
 The Kansas City Cowboys were eliminated from the NL title on 18860821 with 44 games left to play.
-WS8 can only allow ['DTN', 'CHN', 'NY1'] to win 17 total games but they have 22 games left against each other.
+WS8 can only allow ['CHN', 'DTN', 'NY1'] to win 17 total games but they have 22 games left against each other.
 It looked like the Washington Senators were in contention after 18860816 but the remaining intra-division games ruled them out.
-WS8 can only allow ['DTN', 'CHN', 'NY1'] to win 18 total games but they have 22 games left against each other.
+WS8 can only allow ['CHN', 'DTN', 'NY1'] to win 18 total games but they have 22 games left against each other.
 It looked like the Washington Senators were in contention after 18860815 but the remaining intra-division games ruled them out.
-WS8 can only allow ['DTN', 'CHN', 'NY1'] to win 18 total games but they have 22 games left against each other.
+WS8 can only allow ['CHN', 'DTN', 'NY1'] to win 18 total games but they have 22 games left against each other.
 It looked like the Washington Senators were in contention after 18860814 but the remaining intra-division games ruled them out.
 The Washington Senators were eliminated from the NL title on 18860814 with 47 games left to play.

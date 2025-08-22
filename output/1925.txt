@@ -15,10 +15,10 @@ The Boston Braves were eliminated from the NL title on 19250906 with 20 games le
 The Philadelphia Phillies were eliminated from the NL title on 19250906 with 26 games left to play.
 The Chicago Cubs were eliminated from the NL title on 19250905 with 21 games left to play.
 The New York Yankees were eliminated from the AL title on 19250905 with 29 games left to play.
-BOS can only allow ['WS1', 'PHA'] to win 2 total games but they have 7 games left against each other.
+BOS can only allow ['PHA', 'WS1'] to win 2 total games but they have 7 games left against each other.
 It looked like the Boston Red Sox were in contention after 19250820 but the remaining intra-division games ruled them out.
 BOS can only allow ['PHA', 'WS1'] to win 5 total games but they have 7 games left against each other.
 It looked like the Boston Red Sox were in contention after 19250819 but the remaining intra-division games ruled them out.
-BOS can only allow ['PHA', 'WS1', 'CHA', 'SLA', 'DET', 'NYA', 'CLE'] to win 115 total games but they have 122 games left against each other.
+BOS can only allow ['CHA', 'CLE', 'DET', 'NYA', 'PHA', 'SLA', 'WS1'] to win 115 total games but they have 122 games left against each other.
 It looked like the Boston Red Sox were in contention after 19250818 but the remaining intra-division games ruled them out.
 The Boston Red Sox were eliminated from the AL title on 19250818 with 42 games left to play.
