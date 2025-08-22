@@ -24,17 +24,17 @@ It looked like the Boston Braves were in contention after 19080909 but the remai
 BSN can only allow ['CHN', 'NY1', 'PHI', 'PIT'] to win 23 total games but they have 24 games left against each other.
 It looked like the Boston Braves were in contention after 19080908 but the remaining intra-division games ruled them out.
 The Boston Braves were eliminated from the NL title on 19080908 with 27 games left to play.
-BRO can only allow ['NY1', 'PIT'] to win 2 total games but they have 3 games left against each other.
+BRO can only allow ['CHN', 'NY1'] to win 2 total games but they have 4 games left against each other.
 It looked like the Brooklyn Dodgers were in contention after 19080905 but the remaining intra-division games ruled them out.
-NYA can only allow ['DET', 'SLA'] to win 2 total games but they have 9 games left against each other.
+NYA can only allow ['CHA', 'DET'] to win 2 total games but they have 8 games left against each other.
 It looked like the New York Yankees were in contention after 19080905 but the remaining intra-division games ruled them out.
-SLN can only allow ['NY1', 'PIT'] to win 2 total games but they have 3 games left against each other.
+SLN can only allow ['CHN', 'NY1'] to win 2 total games but they have 4 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 19080905 but the remaining intra-division games ruled them out.
-BRO can only allow ['NY1', 'PHI', 'PIT'] to win 17 total games but they have 18 games left against each other.
+BRO can only allow ['CHN', 'NY1', 'PIT'] to win 8 total games but they have 11 games left against each other.
 It looked like the Brooklyn Dodgers were in contention after 19080904 but the remaining intra-division games ruled them out.
-NYA can only allow ['DET', 'SLA'] to win 5 total games but they have 10 games left against each other.
+NYA can only allow ['CHA', 'DET'] to win 5 total games but they have 8 games left against each other.
 It looked like the New York Yankees were in contention after 19080904 but the remaining intra-division games ruled them out.
-SLN can only allow ['NY1', 'PHI', 'PIT'] to win 17 total games but they have 18 games left against each other.
+SLN can only allow ['CHN', 'NY1', 'PIT'] to win 8 total games but they have 11 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 19080904 but the remaining intra-division games ruled them out.
 BRO can only allow ['CHN', 'NY1', 'PHI', 'PIT'] to win 26 total games but they have 32 games left against each other.
 It looked like the Brooklyn Dodgers were in contention after 19080903 but the remaining intra-division games ruled them out.
@@ -42,11 +42,11 @@ NYA can only allow ['DET', 'SLA'] to win 8 total games but they have 11 games le
 It looked like the New York Yankees were in contention after 19080903 but the remaining intra-division games ruled them out.
 SLN can only allow ['CHN', 'NY1', 'PIT'] to win 10 total games but they have 12 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 19080903 but the remaining intra-division games ruled them out.
-NYA can only allow ['DET', 'SLA'] to win 10 total games but they have 11 games left against each other.
+NYA can only allow ['CHA', 'CLE'] to win 11 total games but they have 12 games left against each other.
 It looked like the New York Yankees were in contention after 19080902 but the remaining intra-division games ruled them out.
 The Brooklyn Dodgers were eliminated from the NL title on 19080903 with 35 games left to play.
 The St. Louis Cardinals were eliminated from the NL title on 19080903 with 34 games left to play.
-NYA can only allow ['CHA', 'DET', 'SLA'] to win 20 total games but they have 21 games left against each other.
+NYA can only allow ['CHA', 'CLE', 'DET'] to win 20 total games but they have 22 games left against each other.
 It looked like the New York Yankees were in contention after 19080901 but the remaining intra-division games ruled them out.
 NYA can only allow ['CHA', 'CLE', 'DET', 'SLA'] to win 33 total games but they have 45 games left against each other.
 It looked like the New York Yankees were in contention after 19080831 but the remaining intra-division games ruled them out.

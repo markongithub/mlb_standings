@@ -20,7 +20,7 @@ PHI can only allow ['BRO', 'CHN', 'NY1'] to win 9 total games but they have 13 g
 It looked like the Philadelphia Phillies were in contention after 19300823 but the remaining intra-division games ruled them out.
 PHI can only allow ['BRO', 'CHN', 'NY1'] to win 13 total games but they have 14 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19300822 but the remaining intra-division games ruled them out.
-PHI can only allow ['BRO', 'BSN', 'CHN', 'CIN', 'NY1', 'PIT'] to win 80 total games but they have 82 games left against each other.
+PHI can only allow ['BRO', 'BSN', 'CHN', 'NY1', 'PIT', 'SLN'] to win 65 total games but they have 71 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19300821 but the remaining intra-division games ruled them out.
 PHI can only allow ['BRO', 'BSN', 'CHN', 'CIN', 'NY1', 'PIT', 'SLN'] to win 101 total games but they have 109 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19300820 but the remaining intra-division games ruled them out.

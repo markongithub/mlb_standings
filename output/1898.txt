@@ -19,13 +19,13 @@ The Pittsburgh Pirates were eliminated from the NL title on 18980921 with 20 gam
 The Brooklyn Dodgers were eliminated from the NL title on 18980915 with 36 games left to play.
 The Louisville Colonels were eliminated from the NL title on 18980915 with 26 games left to play.
 The Washington Senators were eliminated from the NL title on 18980906 with 37 games left to play.
-SLN can only allow ['CIN', 'CL4'] to win 7 total games but they have 9 games left against each other.
+SLN can only allow ['BLN', 'BSN', 'CIN'] to win 6 total games but they have 10 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 18980830 but the remaining intra-division games ruled them out.
-SLN can only allow ['CIN', 'CL4'] to win 7 total games but they have 9 games left against each other.
+SLN can only allow ['BLN', 'BSN', 'CIN'] to win 7 total games but they have 10 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 18980829 but the remaining intra-division games ruled them out.
-SLN can only allow ['CIN', 'CL4'] to win 7 total games but they have 9 games left against each other.
+SLN can only allow ['BLN', 'BSN', 'CIN'] to win 8 total games but they have 10 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 18980828 but the remaining intra-division games ruled them out.
-SLN can only allow ['BLN', 'BSN', 'CIN', 'CL4', 'NY1', 'PHI', 'PIT'] to win 82 total games but they have 83 games left against each other.
+SLN can only allow ['BLN', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PIT'] to win 70 total games but they have 79 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 18980827 but the remaining intra-division games ruled them out.
 SLN can only allow ['BLN', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PHI', 'PIT'] to win 107 total games but they have 111 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 18980826 but the remaining intra-division games ruled them out.

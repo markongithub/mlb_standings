@@ -11,11 +11,11 @@ The New York Giants were eliminated from the NL title on 19060916 with 18 games 
 The Detroit Tigers were eliminated from the AL title on 19060915 with 19 games left to play.
 The Pittsburgh Pirates were eliminated from the NL title on 19060915 with 20 games left to play.
 The Washington Senators were eliminated from the AL title on 19060906 with 26 games left to play.
-BOS can only allow ['CHA', 'CLE', 'DET', 'PHA', 'SLA'] to win 54 total games but they have 58 games left against each other.
+BOS can only allow ['CHA', 'CLE', 'NYA', 'PHA', 'SLA'] to win 43 total games but they have 50 games left against each other.
 It looked like the Boston Red Sox were in contention after 19060830 but the remaining intra-division games ruled them out.
-BOS can only allow ['CHA', 'CLE', 'DET', 'PHA', 'SLA'] to win 54 total games but they have 58 games left against each other.
+BOS can only allow ['CHA', 'CLE', 'NYA', 'PHA', 'SLA'] to win 45 total games but they have 50 games left against each other.
 It looked like the Boston Red Sox were in contention after 19060829 but the remaining intra-division games ruled them out.
-BOS can only allow ['CHA', 'CLE', 'DET', 'PHA', 'SLA'] to win 55 total games but they have 59 games left against each other.
+BOS can only allow ['CHA', 'CLE', 'NYA', 'PHA', 'SLA'] to win 47 total games but they have 52 games left against each other.
 It looked like the Boston Red Sox were in contention after 19060828 but the remaining intra-division games ruled them out.
 The Philadelphia Phillies were eliminated from the NL title on 19060829 with 36 games left to play.
 BOS can only allow ['CHA', 'CLE', 'DET', 'NYA', 'PHA', 'SLA'] to win 74 total games but they have 82 games left against each other.

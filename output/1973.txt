@@ -9,7 +9,7 @@ The Montreal Expos were eliminated from the NLE title on 19730930 with 0 games l
 The Los Angeles Dodgers were eliminated from the NLW title on 19730924 with 5 games left to play.
 The Kansas City Royals were eliminated from the ALW title on 19730923 with 6 games left to play.
 The Boston Red Sox were eliminated from the ALE title on 19730922 with 8 games left to play.
-PHI can only allow ['CHN', 'NYN', 'SLN'] to win 7 total games but they have 9 games left against each other.
+PHI can only allow ['MON', 'PIT'] to win 4 total games but they have 7 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19730920 but the remaining intra-division games ruled them out.
 The Detroit Tigers were eliminated from the ALE title on 19730921 with 9 games left to play.
 The San Francisco Giants were eliminated from the NLW title on 19730921 with 8 games left to play.
@@ -29,7 +29,7 @@ The Philadelphia Phillies were eliminated from the NLE title on 19730916 with 13
 The Houston Astros were eliminated from the NLW title on 19730913 with 14 games left to play.
 The Milwaukee Brewers were eliminated from the ALE title on 19730913 with 15 games left to play.
 The Atlanta Braves were eliminated from the NLW title on 19730909 with 17 games left to play.
-CLE can only allow ['BAL', 'DET', 'MIL', 'NYA'] to win 27 total games but they have 29 games left against each other.
+CLE can only allow ['BAL', 'BOS', 'DET'] to win 8 total games but they have 14 games left against each other.
 It looked like the Cleveland Indians were in contention after 19730907 but the remaining intra-division games ruled them out.
 CLE can only allow ['BAL', 'BOS', 'DET'] to win 13 total games but they have 15 games left against each other.
 It looked like the Cleveland Indians were in contention after 19730906 but the remaining intra-division games ruled them out.

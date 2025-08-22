@@ -385,8 +385,15 @@ def all_matchups_after_date(played, unplayed, date):
     debug(f"logged_games: {logged_games}")
     unplayed_games = unplayed
     debug(f"unplayed_games: {unplayed_games}")
+    if logged_games.empty and unplayed_games.empty:
+        debug("No games after this date. Hope that's okay.")
+        return pd.DataFrame(columns=["alpha1", "alpha2"])
     all_games = pd.concat(
-        [logged_games[["home", "visitor"]], unplayed_games[["home", "visitor"]]]
+        [
+            df[["home", "visitor"]]
+            for df in [logged_games, unplayed_games]
+            if not df.empty
+        ]
     )
     alpha_pairs = pd.DataFrame(
         np.where(
@@ -1324,7 +1331,7 @@ def show_dumb_elimination_output4(played, unplayed, season_params, schedule=None
 
         if use_percentage:
             debug(
-                "Latest games: {schedule.sort_values(by=['completion_date'], ascending=False)}"
+                f"Latest games: {schedule.sort_values(by=['completion_date'], ascending=False)}"
             )
             remaining_matchups = (
                 all_matchups_after_date(schedule, pd.DataFrame(), date_str)

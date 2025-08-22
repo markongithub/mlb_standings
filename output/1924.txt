@@ -21,13 +21,13 @@ It looked like the Chicago White Sox were in contention after 19240907 but the r
 The Chicago White Sox were eliminated from the AL title on 19240907 with 20 games left to play.
 SLN can only allow ['BRO', 'NY1', 'PIT'] to win 6 total games but they have 8 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 19240902 but the remaining intra-division games ruled them out.
-PHI can only allow ['CHN', 'CIN', 'NY1', 'PIT'] to win 20 total games but they have 23 games left against each other.
+PHI can only allow ['BRO', 'NY1', 'PIT'] to win 6 total games but they have 8 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19240901 but the remaining intra-division games ruled them out.
 SLN can only allow ['BRO', 'CHN', 'CIN', 'NY1', 'PIT'] to win 28 total games but they have 33 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 19240901 but the remaining intra-division games ruled them out.
 The Philadelphia Phillies were eliminated from the NL title on 19240901 with 28 games left to play.
 The St. Louis Cardinals were eliminated from the NL title on 19240901 with 24 games left to play.
-BSN can only allow ['CHN', 'NY1', 'PIT'] to win 12 total games but they have 14 games left against each other.
+BSN can only allow ['BRO', 'NY1', 'PIT'] to win 9 total games but they have 10 games left against each other.
 It looked like the Boston Braves were in contention after 19240829 but the remaining intra-division games ruled them out.
 BSN can only allow ['CHN', 'NY1', 'PIT'] to win 13 total games but they have 14 games left against each other.
 It looked like the Boston Braves were in contention after 19240828 but the remaining intra-division games ruled them out.

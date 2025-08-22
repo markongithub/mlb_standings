@@ -33,7 +33,7 @@ It looked like the Pittsburgh Pirates were in contention after 19490905 but the 
 The Pittsburgh Pirates were eliminated from the NL title on 19490905 with 24 games left to play.
 CIN can only allow ['BRO', 'SLN'] to win 1 total games but they have 3 games left against each other.
 It looked like the Cincinnati Reds were in contention after 19490903 but the remaining intra-division games ruled them out.
-CHA can only allow ['CLE', 'DET'] to win 7 total games but they have 8 games left against each other.
+CHA can only allow ['BOS', 'NYA'] to win 0 total games but they have 7 games left against each other.
 It looked like the Chicago White Sox were in contention after 19490902 but the remaining intra-division games ruled them out.
 CIN can only allow ['BRO', 'SLN'] to win 1 total games but they have 3 games left against each other.
 It looked like the Cincinnati Reds were in contention after 19490902 but the remaining intra-division games ruled them out.
@@ -52,23 +52,23 @@ CHA can only allow ['BOS', 'CLE', 'DET', 'NYA'] to win 26 total games but they h
 It looked like the Chicago White Sox were in contention after 19490828 but the remaining intra-division games ruled them out.
 The Chicago White Sox were eliminated from the AL title on 19490828 with 29 games left to play.
 The Chicago Cubs were eliminated from the NL title on 19490828 with 27 games left to play.
-WS1 can only allow ['BOS', 'CLE', 'DET'] to win 12 total games but they have 18 games left against each other.
+WS1 can only allow ['BOS', 'NYA'] to win 2 total games but they have 7 games left against each other.
 It looked like the Washington Senators were in contention after 19490826 but the remaining intra-division games ruled them out.
-WS1 can only allow ['BOS', 'CLE', 'DET', 'PHA'] to win 29 total games but they have 32 games left against each other.
+WS1 can only allow ['BOS', 'NYA'] to win 6 total games but they have 7 games left against each other.
 It looked like the Washington Senators were in contention after 19490825 but the remaining intra-division games ruled them out.
-SLA can only allow ['BOS', 'CLE', 'DET'] to win 14 total games but they have 18 games left against each other.
+SLA can only allow ['BOS', 'NYA'] to win 3 total games but they have 7 games left against each other.
 It looked like the St. Louis Browns were in contention after 19490824 but the remaining intra-division games ruled them out.
 WS1 can only allow ['BOS', 'CLE', 'NYA'] to win 17 total games but they have 18 games left against each other.
 It looked like the Washington Senators were in contention after 19490824 but the remaining intra-division games ruled them out.
-SLA can only allow ['BOS', 'CLE', 'DET'] to win 15 total games but they have 18 games left against each other.
+SLA can only allow ['BOS', 'NYA'] to win 3 total games but they have 7 games left against each other.
 It looked like the St. Louis Browns were in contention after 19490823 but the remaining intra-division games ruled them out.
 WS1 can only allow ['BOS', 'CLE', 'NYA'] to win 17 total games but they have 18 games left against each other.
 It looked like the Washington Senators were in contention after 19490823 but the remaining intra-division games ruled them out.
-SLA can only allow ['BOS', 'CLE', 'DET'] to win 16 total games but they have 18 games left against each other.
+SLA can only allow ['BOS', 'NYA'] to win 3 total games but they have 7 games left against each other.
 It looked like the St. Louis Browns were in contention after 19490822 but the remaining intra-division games ruled them out.
 WS1 can only allow ['BOS', 'CLE', 'NYA'] to win 17 total games but they have 18 games left against each other.
 It looked like the Washington Senators were in contention after 19490822 but the remaining intra-division games ruled them out.
-SLA can only allow ['BOS', 'CLE', 'DET'] to win 16 total games but they have 18 games left against each other.
+SLA can only allow ['BOS', 'NYA'] to win 3 total games but they have 7 games left against each other.
 It looked like the St. Louis Browns were in contention after 19490821 but the remaining intra-division games ruled them out.
 WS1 can only allow ['BOS', 'CLE', 'NYA'] to win 17 total games but they have 18 games left against each other.
 It looked like the Washington Senators were in contention after 19490821 but the remaining intra-division games ruled them out.

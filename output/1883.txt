@@ -34,10 +34,10 @@ LS2 can only allow ['PH4', 'SL4'] to win 2 total games but they have 3 games lef
 It looked like the Louisville Colonels were in contention after 18830906 but the remaining intra-division games ruled them out.
 LS2 can only allow ['PH4', 'SL4'] to win 3 total games but they have 4 games left against each other.
 It looked like the Louisville Colonels were in contention after 18830905 but the remaining intra-division games ruled them out.
-DTN can only allow ['BSN', 'PRO'] to win 2 total games but they have 3 games left against each other.
+DTN can only allow ['BSN', 'CHN'] to win 2 total games but they have 4 games left against each other.
 It looked like the Detroit Wolverines were in contention after 18830904 but the remaining intra-division games ruled them out.
 The Louisville Colonels were eliminated from the AA title on 18830905 with 16 games left to play.
-DTN can only allow ['BSN', 'CHN', 'PRO'] to win 8 total games but they have 10 games left against each other.
+DTN can only allow ['BSN', 'CL2', 'PRO'] to win 7 total games but they have 9 games left against each other.
 It looked like the Detroit Wolverines were in contention after 18830903 but the remaining intra-division games ruled them out.
 DTN can only allow ['BSN', 'CHN', 'CL2', 'PRO'] to win 14 total games but they have 16 games left against each other.
 It looked like the Detroit Wolverines were in contention after 18830902 but the remaining intra-division games ruled them out.
@@ -85,7 +85,7 @@ It looked like the Philadelphia Phillies were in contention after 18830809 but t
 The Baltimore Orioles were eliminated from the AA title on 18830810 with 32 games left to play.
 PHI can only allow ['BSN', 'PRO'] to win 7 total games but they have 8 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 18830808 but the remaining intra-division games ruled them out.
-PHI can only allow ['BSN', 'CL2', 'PRO'] to win 13 total games but they have 15 games left against each other.
+PHI can only allow ['CHN', 'CL2', 'PRO'] to win 12 total games but they have 14 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 18830807 but the remaining intra-division games ruled them out.
 PHI can only allow ['BSN', 'CHN', 'CL2', 'PRO'] to win 25 total games but they have 31 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 18830806 but the remaining intra-division games ruled them out.
@@ -97,7 +97,7 @@ PHI can only allow ['BSN', 'CHN', 'CL2', 'PRO'] to win 27 total games but they h
 It looked like the Philadelphia Phillies were in contention after 18830803 but the remaining intra-division games ruled them out.
 PHI can only allow ['BSN', 'CHN', 'CL2', 'PRO'] to win 27 total games but they have 32 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 18830802 but the remaining intra-division games ruled them out.
-PHI can only allow ['BSN', 'CHN', 'CL2', 'DTN', 'NY1', 'PRO'] to win 71 total games but they have 74 games left against each other.
+PHI can only allow ['BFN', 'BSN', 'CHN', 'CL2', 'PRO'] to win 48 total games but they have 57 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 18830801 but the remaining intra-division games ruled them out.
 PHI can only allow ['BFN', 'BSN', 'CHN', 'CL2', 'PRO'] to win 55 total games but they have 59 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 18830731 but the remaining intra-division games ruled them out.

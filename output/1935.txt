@@ -32,9 +32,9 @@ The Cincinnati Reds were eliminated from the NL title on 19350831 with 26 games 
 The Philadelphia Athletics were eliminated from the AL title on 19350831 with 28 games left to play.
 The Washington Senators were eliminated from the AL title on 19350831 with 30 games left to play.
 The St. Louis Browns were eliminated from the AL title on 19350828 with 31 games left to play.
-BSN can only allow ['BRO', 'CIN', 'NY1', 'PHI', 'PIT', 'SLN'] to win 85 total games but they have 89 games left against each other.
+BSN can only allow ['CHN', 'NY1'] to win 4 total games but they have 8 games left against each other.
 It looked like the Boston Braves were in contention after 19350819 but the remaining intra-division games ruled them out.
-BSN can only allow ['BRO', 'CIN', 'NY1', 'PHI', 'PIT', 'SLN'] to win 86 total games but they have 90 games left against each other.
+BSN can only allow ['CHN', 'NY1'] to win 6 total games but they have 8 games left against each other.
 It looked like the Boston Braves were in contention after 19350818 but the remaining intra-division games ruled them out.
 BSN can only allow ['CHN', 'NY1', 'PIT', 'SLN'] to win 29 total games but they have 34 games left against each other.
 It looked like the Boston Braves were in contention after 19350817 but the remaining intra-division games ruled them out.

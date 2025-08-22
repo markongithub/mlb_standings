@@ -21,7 +21,7 @@ It looked like the Chicago White Sox were in contention after 19320818 but the r
 CHA can only allow ['CLE', 'DET', 'NYA', 'PHA', 'SLA', 'WS1'] to win 83 total games but they have 85 games left against each other.
 It looked like the Chicago White Sox were in contention after 19320817 but the remaining intra-division games ruled them out.
 The Chicago White Sox were eliminated from the AL title on 19320817 with 43 games left to play.
-BOS can only allow ['CLE', 'DET', 'NYA', 'PHA'] to win 34 total games but they have 40 games left against each other.
+BOS can only allow ['CLE', 'NYA', 'PHA', 'WS1'] to win 29 total games but they have 34 games left against each other.
 It looked like the Boston Red Sox were in contention after 19320809 but the remaining intra-division games ruled them out.
 BOS can only allow ['CLE', 'DET', 'NYA', 'PHA', 'WS1'] to win 60 total games but they have 65 games left against each other.
 It looked like the Boston Red Sox were in contention after 19320808 but the remaining intra-division games ruled them out.

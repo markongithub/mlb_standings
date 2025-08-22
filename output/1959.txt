@@ -38,13 +38,13 @@ PHI can only allow ['LAN', 'SFN'] to win 2 total games but they have 3 games lef
 It looked like the Philadelphia Phillies were in contention after 19590903 but the remaining intra-division games ruled them out.
 The Boston Red Sox were eliminated from the AL title on 19590904 with 19 games left to play.
 The Kansas City Athletics were eliminated from the AL title on 19590904 with 23 games left to play.
-PHI can only allow ['CHN', 'CIN', 'LAN', 'MLN', 'SFN', 'SLN'] to win 44 total games but they have 48 games left against each other.
+PHI can only allow ['LAN', 'MLN', 'PIT', 'SFN'] to win 13 total games but they have 17 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19590902 but the remaining intra-division games ruled them out.
-PHI can only allow ['CHN', 'CIN', 'LAN', 'MLN', 'SFN', 'SLN'] to win 48 total games but they have 50 games left against each other.
+PHI can only allow ['LAN', 'MLN', 'PIT', 'SFN'] to win 15 total games but they have 17 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19590901 but the remaining intra-division games ruled them out.
-PHI can only allow ['CHN', 'CIN', 'LAN', 'MLN', 'SFN', 'SLN'] to win 49 total games but they have 51 games left against each other.
+PHI can only allow ['LAN', 'MLN', 'PIT', 'SFN'] to win 15 total games but they have 17 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19590831 but the remaining intra-division games ruled them out.
-PHI can only allow ['CHN', 'CIN', 'LAN', 'MLN', 'SFN', 'SLN'] to win 50 total games but they have 52 games left against each other.
+PHI can only allow ['LAN', 'MLN', 'PIT', 'SFN'] to win 16 total games but they have 18 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19590830 but the remaining intra-division games ruled them out.
 The Philadelphia Phillies were eliminated from the NL title on 19590830 with 21 games left to play.
 WS1 can only allow ['CHA', 'CLE'] to win 4 total games but they have 7 games left against each other.

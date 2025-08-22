@@ -23,9 +23,9 @@ The Boston Red Sox were eliminated from the AL title on 19360904 with 21 games l
 BRO can only allow ['CHN', 'NY1', 'SLN'] to win 9 total games but they have 12 games left against each other.
 It looked like the Brooklyn Dodgers were in contention after 19360902 but the remaining intra-division games ruled them out.
 The Brooklyn Dodgers were eliminated from the NL title on 19360902 with 28 games left to play.
-PHI can only allow ['NY1', 'SLN'] to win 3 total games but they have 5 games left against each other.
+PHI can only allow ['CHN', 'NY1'] to win 2 total games but they have 6 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19360828 but the remaining intra-division games ruled them out.
-PHI can only allow ['NY1', 'SLN'] to win 4 total games but they have 5 games left against each other.
+PHI can only allow ['CHN', 'NY1'] to win 4 total games but they have 6 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19360827 but the remaining intra-division games ruled them out.
 PHI can only allow ['CHN', 'NY1', 'SLN'] to win 11 total games but they have 17 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19360826 but the remaining intra-division games ruled them out.

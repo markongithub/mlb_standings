@@ -23,9 +23,9 @@ The Pittsburgh Pirates were eliminated from the NL title on 19150918 with 10 gam
 The Washington Senators were eliminated from the AL title on 19150918 with 17 games left to play.
 The New York Giants were eliminated from the NL title on 19150917 with 15 games left to play.
 The New York Yankees were eliminated from the AL title on 19150909 with 24 games left to play.
-BLF can only allow ['CHF', 'KCF', 'NEW', 'SLF'] to win 21 total games but they have 22 games left against each other.
+BLF can only allow ['CHF', 'NEW', 'PTF'] to win 13 total games but they have 15 games left against each other.
 It looked like the Baltimore Terrapins were in contention after 19150905 but the remaining intra-division games ruled them out.
-BLF can only allow ['BRF', 'KCF', 'NEW', 'PTF', 'SLF'] to win 39 total games but they have 40 games left against each other.
+BLF can only allow ['CHF', 'KCF', 'NEW', 'PTF', 'SLF'] to win 31 total games but they have 37 games left against each other.
 It looked like the Baltimore Terrapins were in contention after 19150904 but the remaining intra-division games ruled them out.
 BLF can only allow ['CHF', 'KCF', 'NEW', 'PTF', 'SLF'] to win 38 total games but they have 39 games left against each other.
 It looked like the Baltimore Terrapins were in contention after 19150903 but the remaining intra-division games ruled them out.

@@ -17,11 +17,11 @@ The Philadelphia Blue Jays were eliminated from the NL title on 19430904 with 29
 PHA can only allow ['CHA', 'CLE', 'DET', 'NYA', 'WS1'] to win 41 total games but they have 47 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19430828 but the remaining intra-division games ruled them out.
 The New York Giants were eliminated from the NL title on 19430829 with 33 games left to play.
-PHA can only allow ['CHA', 'CLE', 'DET', 'NYA', 'SLA', 'WS1'] to win 68 total games but they have 75 games left against each other.
+PHA can only allow ['BOS', 'CHA', 'CLE', 'DET', 'NYA', 'WS1'] to win 65 total games but they have 71 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19430827 but the remaining intra-division games ruled them out.
-PHA can only allow ['CHA', 'CLE', 'DET', 'NYA', 'SLA', 'WS1'] to win 70 total games but they have 77 games left against each other.
+PHA can only allow ['BOS', 'CHA', 'CLE', 'DET', 'NYA', 'WS1'] to win 66 total games but they have 72 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19430826 but the remaining intra-division games ruled them out.
-PHA can only allow ['CHA', 'CLE', 'DET', 'NYA', 'SLA', 'WS1'] to win 72 total games but they have 79 games left against each other.
+PHA can only allow ['BOS', 'CHA', 'CLE', 'DET', 'NYA', 'WS1'] to win 68 total games but they have 73 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19430825 but the remaining intra-division games ruled them out.
 PHA can only allow ['BOS', 'CHA', 'CLE', 'DET', 'NYA', 'SLA', 'WS1'] to win 103 total games but they have 110 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19430824 but the remaining intra-division games ruled them out.

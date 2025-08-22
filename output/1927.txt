@@ -7,18 +7,18 @@ The New York Giants were eliminated from the NL title on 19270930 with 2 games l
 The Chicago Cubs were eliminated from the NL title on 19270925 with 4 games left to play.
 The Cincinnati Reds were eliminated from the NL title on 19270917 with 17 games left to play.
 The Philadelphia Athletics were eliminated from the AL title on 19270913 with 17 games left to play.
-BSN can only allow ['NY1', 'SLN'] to win 4 total games but they have 7 games left against each other.
+BSN can only allow ['CHN', 'PIT'] to win 0 total games but they have 4 games left against each other.
 It looked like the Boston Braves were in contention after 19270911 but the remaining intra-division games ruled them out.
 BSN can only allow ['CHN', 'NY1', 'PIT'] to win 9 total games but they have 10 games left against each other.
 It looked like the Boston Braves were in contention after 19270910 but the remaining intra-division games ruled them out.
-BRO can only allow ['CHN', 'NY1'] to win 2 total games but they have 3 games left against each other.
+BRO can only allow ['CHN', 'PIT'] to win 1 total games but they have 4 games left against each other.
 It looked like the Brooklyn Robins were in contention after 19270909 but the remaining intra-division games ruled them out.
 BSN can only allow ['CHN', 'NY1', 'PIT', 'SLN'] to win 17 total games but they have 20 games left against each other.
 It looked like the Boston Braves were in contention after 19270909 but the remaining intra-division games ruled them out.
-BRO can only allow ['CHN', 'NY1', 'SLN'] to win 10 total games but they have 13 games left against each other.
+BRO can only allow ['CHN', 'NY1', 'PIT'] to win 7 total games but they have 12 games left against each other.
 It looked like the Brooklyn Robins were in contention after 19270908 but the remaining intra-division games ruled them out.
 The Boston Braves were eliminated from the NL title on 19270909 with 25 games left to play.
-BRO can only allow ['CHN', 'NY1', 'SLN'] to win 11 total games but they have 14 games left against each other.
+BRO can only allow ['CHN', 'NY1', 'PIT'] to win 8 total games but they have 12 games left against each other.
 It looked like the Brooklyn Robins were in contention after 19270907 but the remaining intra-division games ruled them out.
 The Detroit Tigers were eliminated from the AL title on 19270908 with 22 games left to play.
 The Washington Senators were eliminated from the AL title on 19270908 with 23 games left to play.
@@ -27,12 +27,12 @@ It looked like the Brooklyn Robins were in contention after 19270906 but the rem
 BRO can only allow ['CHN', 'NY1', 'PIT', 'SLN'] to win 22 total games but they have 25 games left against each other.
 It looked like the Brooklyn Robins were in contention after 19270905 but the remaining intra-division games ruled them out.
 The Brooklyn Robins were eliminated from the NL title on 19270905 with 24 games left to play.
-PHI can only allow ['CHN', 'SLN'] to win 6 total games but they have 9 games left against each other.
+PHI can only allow ['CHN', 'PIT'] to win 2 total games but they have 4 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19270902 but the remaining intra-division games ruled them out.
-PHI can only allow ['CHN', 'SLN'] to win 6 total games but they have 9 games left against each other.
+PHI can only allow ['CHN', 'PIT'] to win 3 total games but they have 4 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19270901 but the remaining intra-division games ruled them out.
 The Chicago White Sox were eliminated from the AL title on 19270902 with 29 games left to play.
-PHI can only allow ['CHN', 'SLN'] to win 6 total games but they have 9 games left against each other.
+PHI can only allow ['CHN', 'PIT'] to win 4 total games but they have 5 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19270831 but the remaining intra-division games ruled them out.
 PHI can only allow ['CHN', 'NY1', 'SLN'] to win 17 total games but they have 20 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19270830 but the remaining intra-division games ruled them out.

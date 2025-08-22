@@ -37,9 +37,9 @@ WS1 can only allow ['BOS', 'CHA', 'CLE', 'NYA', 'PHA'] to win 57 total games but
 It looked like the Washington Senators were in contention after 19040825 but the remaining intra-division games ruled them out.
 WS1 can only allow ['BOS', 'CHA', 'CLE', 'NYA', 'PHA'] to win 65 total games but they have 66 games left against each other.
 It looked like the Washington Senators were in contention after 19040824 but the remaining intra-division games ruled them out.
-WS1 can only allow ['BOS', 'CHA', 'CLE', 'NYA', 'PHA', 'SLA'] to win 101 total games but they have 103 games left against each other.
+WS1 can only allow ['BOS', 'CHA', 'CLE', 'DET', 'NYA', 'PHA'] to win 96 total games but they have 101 games left against each other.
 It looked like the Washington Senators were in contention after 19040823 but the remaining intra-division games ruled them out.
-PHI can only allow ['CHN', 'CIN', 'NY1', 'SLN'] to win 41 total games but they have 42 games left against each other.
+PHI can only allow ['CHN', 'CIN', 'NY1', 'PIT'] to win 39 total games but they have 41 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19040822 but the remaining intra-division games ruled them out.
 WS1 can only allow ['BOS', 'CHA', 'CLE', 'DET', 'NYA', 'PHA', 'SLA'] to win 141 total games but they have 149 games left against each other.
 It looked like the Washington Senators were in contention after 19040822 but the remaining intra-division games ruled them out.

@@ -16,18 +16,18 @@ The Washington Senators were eliminated from the NL title on 18880915 with 29 ga
 IN3 can only allow ['BSN', 'CHN', 'DTN', 'NY1', 'PHI', 'PIT'] to win 56 total games but they have 60 games left against each other.
 It looked like the Indianapolis Hoosiers were in contention after 18880913 but the remaining intra-division games ruled them out.
 The Indianapolis Hoosiers were eliminated from the NL title on 18880913 with 26 games left to play.
-LS2 can only allow ['CN2', 'PH4', 'SL4'] to win 15 total games but they have 16 games left against each other.
+LS2 can only allow ['BR3', 'PH4', 'SL4'] to win 9 total games but they have 13 games left against each other.
 It looked like the Louisville Colonels were in contention after 18880911 but the remaining intra-division games ruled them out.
 KC2 can only allow ['PH4', 'SL4'] to win 4 total games but they have 5 games left against each other.
 It looked like the Kansas City Cowboys were in contention after 18880910 but the remaining intra-division games ruled them out.
 LS2 can only allow ['BR3', 'CN2', 'PH4', 'SL4'] to win 26 total games but they have 28 games left against each other.
 It looked like the Louisville Colonels were in contention after 18880910 but the remaining intra-division games ruled them out.
-KC2 can only allow ['CN2', 'PH4', 'SL4'] to win 15 total games but they have 16 games left against each other.
+KC2 can only allow ['BR3', 'PH4', 'SL4'] to win 10 total games but they have 13 games left against each other.
 It looked like the Kansas City Cowboys were in contention after 18880909 but the remaining intra-division games ruled them out.
 The Louisville Colonels were eliminated from the AA title on 18880910 with 33 games left to play.
-KC2 can only allow ['CN2', 'PH4', 'SL4'] to win 15 total games but they have 16 games left against each other.
+KC2 can only allow ['BR3', 'PH4', 'SL4'] to win 11 total games but they have 13 games left against each other.
 It looked like the Kansas City Cowboys were in contention after 18880908 but the remaining intra-division games ruled them out.
-KC2 can only allow ['CN2', 'PH4', 'SL4'] to win 15 total games but they have 16 games left against each other.
+KC2 can only allow ['BR3', 'PH4', 'SL4'] to win 11 total games but they have 13 games left against each other.
 It looked like the Kansas City Cowboys were in contention after 18880907 but the remaining intra-division games ruled them out.
 KC2 can only allow ['BR3', 'CN2', 'PH4', 'SL4'] to win 27 total games but they have 28 games left against each other.
 It looked like the Kansas City Cowboys were in contention after 18880906 but the remaining intra-division games ruled them out.

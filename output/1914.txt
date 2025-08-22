@@ -37,9 +37,9 @@ The Cincinnati Reds were eliminated from the NL title on 19140916 with 22 games 
 The Chicago White Sox were eliminated from the AL title on 19140913 with 22 games left to play.
 The New York Yankees were eliminated from the AL title on 19140908 with 25 games left to play.
 The St.Louis Browns were eliminated from the AL title on 19140907 with 26 games left to play.
-CLE can only allow ['BOS', 'CHA', 'NYA', 'PHA', 'SLA', 'WS1'] to win 87 total games but they have 92 games left against each other.
+CLE can only allow ['BOS', 'CHA', 'DET', 'PHA', 'SLA', 'WS1'] to win 82 total games but they have 89 games left against each other.
 It looked like the Cleveland Indians were in contention after 19140823 but the remaining intra-division games ruled them out.
-CLE can only allow ['BOS', 'CHA', 'NYA', 'PHA', 'SLA', 'WS1'] to win 87 total games but they have 92 games left against each other.
+CLE can only allow ['BOS', 'CHA', 'DET', 'PHA', 'SLA', 'WS1'] to win 82 total games but they have 89 games left against each other.
 It looked like the Cleveland Indians were in contention after 19140822 but the remaining intra-division games ruled them out.
 CLE can only allow ['BOS', 'CHA', 'DET', 'NYA', 'PHA', 'SLA', 'WS1'] to win 117 total games but they have 131 games left against each other.
 It looked like the Cleveland Indians were in contention after 19140821 but the remaining intra-division games ruled them out.

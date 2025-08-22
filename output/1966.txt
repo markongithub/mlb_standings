@@ -15,13 +15,13 @@ The Cincinnati Reds were eliminated from the NL title on 19660916 with 16 games 
 The California Angels were eliminated from the AL title on 19660915 with 16 games left to play.
 The Chicago White Sox were eliminated from the AL title on 19660915 with 13 games left to play.
 The Cleveland Indians were eliminated from the AL title on 19660913 with 15 games left to play.
-HOU can only allow ['LAN', 'PHI', 'PIT'] to win 9 total games but they have 13 games left against each other.
+HOU can only allow ['PIT', 'SFN'] to win 1 total games but they have 7 games left against each other.
 It looked like the Houston Astros were in contention after 19660908 but the remaining intra-division games ruled them out.
-HOU can only allow ['LAN', 'PHI', 'PIT'] to win 9 total games but they have 13 games left against each other.
+HOU can only allow ['PIT', 'SFN'] to win 1 total games but they have 7 games left against each other.
 It looked like the Houston Astros were in contention after 19660907 but the remaining intra-division games ruled them out.
-HOU can only allow ['LAN', 'PHI', 'PIT'] to win 12 total games but they have 13 games left against each other.
+HOU can only allow ['PIT', 'SFN'] to win 4 total games but they have 7 games left against each other.
 It looked like the Houston Astros were in contention after 19660906 but the remaining intra-division games ruled them out.
-HOU can only allow ['LAN', 'PHI', 'PIT'] to win 12 total games but they have 13 games left against each other.
+HOU can only allow ['PIT', 'SFN'] to win 5 total games but they have 7 games left against each other.
 It looked like the Houston Astros were in contention after 19660905 but the remaining intra-division games ruled them out.
 HOU can only allow ['LAN', 'PHI', 'PIT', 'SFN'] to win 23 total games but they have 25 games left against each other.
 It looked like the Houston Astros were in contention after 19660904 but the remaining intra-division games ruled them out.
@@ -33,11 +33,11 @@ The Kansas City Athletics were eliminated from the AL title on 19660904 with 22 
 The New York Mets were eliminated from the NL title on 19660904 with 24 games left to play.
 The Washington Senators were eliminated from the AL title on 19660904 with 21 games left to play.
 The Boston Red Sox were eliminated from the AL title on 19660903 with 22 games left to play.
-CHN can only allow ['LAN', 'PHI', 'SFN'] to win 10 total games but they have 12 games left against each other.
+CHN can only allow ['PIT', 'SFN'] to win 0 total games but they have 7 games left against each other.
 It looked like the Chicago Cubs were in contention after 19660830 but the remaining intra-division games ruled them out.
-CHN can only allow ['LAN', 'PHI', 'SFN'] to win 11 total games but they have 13 games left against each other.
+CHN can only allow ['PIT', 'SFN'] to win 2 total games but they have 7 games left against each other.
 It looked like the Chicago Cubs were in contention after 19660829 but the remaining intra-division games ruled them out.
-CHN can only allow ['LAN', 'PHI', 'SFN'] to win 12 total games but they have 14 games left against each other.
+CHN can only allow ['PIT', 'SFN'] to win 2 total games but they have 7 games left against each other.
 It looked like the Chicago Cubs were in contention after 19660828 but the remaining intra-division games ruled them out.
 CHN can only allow ['PIT', 'SFN'] to win 5 total games but they have 7 games left against each other.
 It looked like the Chicago Cubs were in contention after 19660827 but the remaining intra-division games ruled them out.

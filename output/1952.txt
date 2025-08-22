@@ -29,18 +29,18 @@ SLA can only allow ['BOS', 'NYA', 'PHA', 'WS1'] to win 37 total games but they h
 It looked like the St. Louis Browns were in contention after 19520827 but the remaining intra-division games ruled them out.
 SLA can only allow ['BOS', 'CHA', 'CLE', 'NYA', 'PHA', 'WS1'] to win 64 total games but they have 67 games left against each other.
 It looked like the St. Louis Browns were in contention after 19520826 but the remaining intra-division games ruled them out.
-DET can only allow ['BOS', 'NYA', 'PHA'] to win 18 total games but they have 23 games left against each other.
+DET can only allow ['BOS', 'NYA', 'WS1'] to win 17 total games but they have 20 games left against each other.
 It looked like the Detroit Tigers were in contention after 19520825 but the remaining intra-division games ruled them out.
 The St. Louis Browns were eliminated from the AL title on 19520826 with 26 games left to play.
-DET can only allow ['BOS', 'NYA', 'PHA'] to win 18 total games but they have 23 games left against each other.
+DET can only allow ['BOS', 'NYA', 'WS1'] to win 17 total games but they have 20 games left against each other.
 It looked like the Detroit Tigers were in contention after 19520824 but the remaining intra-division games ruled them out.
-DET can only allow ['BOS', 'CLE', 'NYA', 'PHA'] to win 30 total games but they have 31 games left against each other.
+DET can only allow ['BOS', 'CHA', 'CLE', 'NYA', 'WS1'] to win 39 total games but they have 42 games left against each other.
 It looked like the Detroit Tigers were in contention after 19520823 but the remaining intra-division games ruled them out.
-DET can only allow ['BOS', 'CHA', 'CLE', 'NYA', 'PHA'] to win 42 total games but they have 46 games left against each other.
+DET can only allow ['BOS', 'CHA', 'CLE', 'NYA', 'WS1'] to win 41 total games but they have 44 games left against each other.
 It looked like the Detroit Tigers were in contention after 19520822 but the remaining intra-division games ruled them out.
-DET can only allow ['BOS', 'CHA', 'CLE', 'NYA', 'PHA'] to win 46 total games but they have 48 games left against each other.
+DET can only allow ['BOS', 'CHA', 'CLE', 'NYA', 'WS1'] to win 43 total games but they have 46 games left against each other.
 It looked like the Detroit Tigers were in contention after 19520821 but the remaining intra-division games ruled them out.
-DET can only allow ['BOS', 'CHA', 'CLE', 'NYA', 'PHA'] to win 48 total games but they have 50 games left against each other.
+DET can only allow ['BOS', 'CHA', 'CLE', 'NYA', 'WS1'] to win 46 total games but they have 48 games left against each other.
 It looked like the Detroit Tigers were in contention after 19520820 but the remaining intra-division games ruled them out.
 DET can only allow ['BOS', 'CLE', 'NYA', 'PHA', 'WS1'] to win 55 total games but they have 58 games left against each other.
 It looked like the Detroit Tigers were in contention after 19520819 but the remaining intra-division games ruled them out.

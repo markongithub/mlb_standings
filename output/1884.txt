@@ -72,15 +72,15 @@ It looked like the Pittsburgh Pirates were in contention after 18840816 but the 
 RIC can only allow ['CL5', 'NY4'] to win 3 total games but they have 4 games left against each other.
 It looked like the Richmond Virginias were in contention after 18840815 but the remaining intra-division games ruled them out.
 The Pittsburgh Pirates were eliminated from the AA title on 18840816 with 35 games left to play.
-RIC can only allow ['CL5', 'CN2', 'LS2', 'NY4', 'PH4'] to win 32 total games but they have 35 games left against each other.
+RIC can only allow ['CL5', 'CN2', 'LS2', 'NY4', 'SL4'] to win 28 total games but they have 30 games left against each other.
 It looked like the Richmond Virginias were in contention after 18840814 but the remaining intra-division games ruled them out.
-DTN can only allow ['BSN', 'CHN', 'CL2', 'NY1', 'PRO'] to win 56 total games but they have 57 games left against each other.
+DTN can only allow ['BFN', 'PRO'] to win 8 total games but they have 9 games left against each other.
 It looked like the Detroit Wolverines were in contention after 18840813 but the remaining intra-division games ruled them out.
-RIC can only allow ['CL5', 'CN2', 'LS2', 'NY4', 'PH4'] to win 34 total games but they have 37 games left against each other.
+RIC can only allow ['CL5', 'CN2', 'LS2', 'NY4', 'SL4'] to win 31 total games but they have 32 games left against each other.
 It looked like the Richmond Virginias were in contention after 18840813 but the remaining intra-division games ruled them out.
 DTN can only allow ['BFN', 'BSN', 'PRO'] to win 16 total games but they have 19 games left against each other.
 It looked like the Detroit Wolverines were in contention after 18840812 but the remaining intra-division games ruled them out.
-RIC can only allow ['CL5', 'CN2', 'LS2', 'NY4', 'PH4'] to win 36 total games but they have 39 games left against each other.
+RIC can only allow ['CL5', 'CN2', 'LS2', 'NY4', 'SL4'] to win 32 total games but they have 33 games left against each other.
 It looked like the Richmond Virginias were in contention after 18840812 but the remaining intra-division games ruled them out.
 DTN can only allow ['BFN', 'BSN', 'CHN', 'PRO'] to win 39 total games but they have 40 games left against each other.
 It looked like the Detroit Wolverines were in contention after 18840811 but the remaining intra-division games ruled them out.

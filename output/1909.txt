@@ -14,9 +14,9 @@ The St.Louis Browns were eliminated from the AL title on 19090906 with 29 games 
 The Philadelphia Phillies were eliminated from the NL title on 19090904 with 30 games left to play.
 The St. Louis Cardinals were eliminated from the NL title on 19090828 with 39 games left to play.
 The Brooklyn Dodgers were eliminated from the NL title on 19090827 with 41 games left to play.
-WS1 can only allow ['BOS', 'PHA'] to win 2 total games but they have 3 games left against each other.
+WS1 can only allow ['BOS', 'DET'] to win 1 total games but they have 7 games left against each other.
 It looked like the Washington Senators were in contention after 19090825 but the remaining intra-division games ruled them out.
-WS1 can only allow ['BOS', 'PHA'] to win 2 total games but they have 3 games left against each other.
+WS1 can only allow ['BOS', 'DET'] to win 2 total games but they have 7 games left against each other.
 It looked like the Washington Senators were in contention after 19090824 but the remaining intra-division games ruled them out.
 WS1 can only allow ['DET', 'PHA'] to win 5 total games but they have 7 games left against each other.
 It looked like the Washington Senators were in contention after 19090823 but the remaining intra-division games ruled them out.

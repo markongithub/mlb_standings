@@ -28,7 +28,7 @@ The Chicago Cubs were eliminated from the NL title on 19500904 with 26 games lef
 WS1 can only allow ['BOS', 'CLE', 'DET', 'NYA'] to win 20 total games but they have 22 games left against each other.
 It looked like the Washington Senators were in contention after 19500902 but the remaining intra-division games ruled them out.
 The Washington Senators were eliminated from the AL title on 19500902 with 28 games left to play.
-CHA can only allow ['CLE', 'DET'] to win 6 total games but they have 7 games left against each other.
+CHA can only allow ['BOS', 'NYA'] to win 5 total games but they have 6 games left against each other.
 It looked like the Chicago White Sox were in contention after 19500829 but the remaining intra-division games ruled them out.
 CHA can only allow ['CLE', 'DET', 'NYA'] to win 12 total games but they have 16 games left against each other.
 It looked like the Chicago White Sox were in contention after 19500828 but the remaining intra-division games ruled them out.
@@ -40,9 +40,9 @@ CHA can only allow ['BOS', 'CLE', 'DET', 'NYA'] to win 25 total games but they h
 It looked like the Chicago White Sox were in contention after 19500826 but the remaining intra-division games ruled them out.
 PIT can only allow ['BRO', 'BSN', 'NY1', 'PHI'] to win 42 total games but they have 45 games left against each other.
 It looked like the Pittsburgh Pirates were in contention after 19500826 but the remaining intra-division games ruled them out.
-SLA can only allow ['DET', 'NYA'] to win 2 total games but they have 3 games left against each other.
+SLA can only allow ['CLE', 'DET'] to win 1 total games but they have 7 games left against each other.
 It looked like the St. Louis Browns were in contention after 19500826 but the remaining intra-division games ruled them out.
-PHA can only allow ['DET', 'NYA'] to win 2 total games but they have 3 games left against each other.
+PHA can only allow ['CLE', 'DET'] to win 1 total games but they have 7 games left against each other.
 It looked like the Philadelphia Athletics were in contention after 19500825 but the remaining intra-division games ruled them out.
 PIT can only allow ['BRO', 'BSN', 'CHN', 'NY1', 'PHI', 'SLN'] to win 84 total games but they have 85 games left against each other.
 It looked like the Pittsburgh Pirates were in contention after 19500825 but the remaining intra-division games ruled them out.

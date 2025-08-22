@@ -16,9 +16,9 @@ The Boston Red Sox were eliminated from the AL title on 19620910 with 17 games l
 The Milwaukee Braves were eliminated from the NL title on 19620908 with 18 games left to play.
 The Kansas City Athletics were eliminated from the AL title on 19620907 with 20 games left to play.
 The Philadelphia Phillies were eliminated from the NL title on 19620901 with 22 games left to play.
-WS2 can only allow ['BAL', 'CLE', 'DET', 'LAA', 'MIN', 'NYA'] to win 48 total games but they have 50 games left against each other.
+WS2 can only allow ['BAL', 'CHA', 'DET', 'LAA', 'MIN', 'NYA'] to win 44 total games but they have 45 games left against each other.
 It looked like the Washington Senators were in contention after 19620830 but the remaining intra-division games ruled them out.
-WS2 can only allow ['BAL', 'CLE', 'DET', 'LAA', 'MIN', 'NYA'] to win 48 total games but they have 50 games left against each other.
+WS2 can only allow ['BAL', 'CHA', 'DET', 'LAA', 'MIN', 'NYA'] to win 45 total games but they have 46 games left against each other.
 It looked like the Washington Senators were in contention after 19620829 but the remaining intra-division games ruled them out.
 WS2 can only allow ['BAL', 'BOS', 'CHA', 'CLE', 'DET', 'LAA', 'MIN', 'NYA'] to win 88 total games but they have 89 games left against each other.
 It looked like the Washington Senators were in contention after 19620828 but the remaining intra-division games ruled them out.
@@ -27,11 +27,11 @@ It looked like the Washington Senators were in contention after 19620827 but the
 WS2 can only allow ['BAL', 'CHA', 'CLE', 'DET', 'KC1', 'LAA', 'MIN', 'NYA'] to win 94 total games but they have 98 games left against each other.
 It looked like the Washington Senators were in contention after 19620826 but the remaining intra-division games ruled them out.
 The Washington Senators were eliminated from the AL title on 19620826 with 31 games left to play.
-CHN can only allow ['LAN', 'PIT', 'SFN', 'SLN'] to win 26 total games but they have 28 games left against each other.
+CHN can only allow ['CIN', 'LAN', 'SFN'] to win 8 total games but they have 12 games left against each other.
 It looked like the Chicago Cubs were in contention after 19620822 but the remaining intra-division games ruled them out.
 CHN can only allow ['CIN', 'LAN', 'PIT', 'SFN'] to win 23 total games but they have 26 games left against each other.
 It looked like the Chicago Cubs were in contention after 19620821 but the remaining intra-division games ruled them out.
-HOU can only allow ['LAN', 'PIT', 'SFN', 'SLN'] to win 27 total games but they have 28 games left against each other.
+HOU can only allow ['CIN', 'LAN', 'SFN'] to win 9 total games but they have 12 games left against each other.
 It looked like the Houston Colt .45's were in contention after 19620821 but the remaining intra-division games ruled them out.
 CHN can only allow ['CIN', 'LAN', 'PIT', 'SFN', 'SLN'] to win 44 total games but they have 46 games left against each other.
 It looked like the Chicago Cubs were in contention after 19620820 but the remaining intra-division games ruled them out.

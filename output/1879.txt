@@ -25,7 +25,7 @@ It looked like the Cincinnati Reds were in contention after 18790916 but the rem
 CN1 can only allow ['BSN', 'PRO'] to win 5 total games but they have 6 games left against each other.
 It looked like the Cincinnati Reds were in contention after 18790915 but the remaining intra-division games ruled them out.
 The Cincinnati Reds were eliminated from the NL title on 18790915 with 15 games left to play.
-CL2 can only allow ['CHN', 'PRO'] to win 2 total games but they have 3 games left against each other.
+CL2 can only allow ['BSN', 'PRO'] to win 2 total games but they have 6 games left against each other.
 It looked like the Cleveland Spiders were in contention after 18790828 but the remaining intra-division games ruled them out.
 CL2 can only allow ['BSN', 'PRO'] to win 4 total games but they have 6 games left against each other.
 It looked like the Cleveland Spiders were in contention after 18790827 but the remaining intra-division games ruled them out.

@@ -10,7 +10,7 @@ The Chicago White Sox were eliminated from the AL title on 19670929 with 2 games
 The California Angels were eliminated from the AL title on 19670922 with 10 games left to play.
 The San Francisco Giants were eliminated from the NL title on 19670918 with 13 games left to play.
 The Cincinnati Reds were eliminated from the NL title on 19670917 with 12 games left to play.
-WS2 can only allow ['BOS', 'MIN'] to win 0 total games but they have 2 games left against each other.
+WS2 can only allow ['BOS', 'DET'] to win 0 total games but they have 2 games left against each other.
 It looked like the Washington Senators were in contention after 19670915 but the remaining intra-division games ruled them out.
 The Chicago Cubs were eliminated from the NL title on 19670916 with 11 games left to play.
 The Philadelphia Phillies were eliminated from the NL title on 19670915 with 16 games left to play.
@@ -24,7 +24,7 @@ The Pittsburgh Pirates were eliminated from the NL title on 19670911 with 17 gam
 NYA can only allow ['BOS', 'DET', 'MIN'] to win 3 total games but they have 4 games left against each other.
 It looked like the New York Yankees were in contention after 19670909 but the remaining intra-division games ruled them out.
 The New York Yankees were eliminated from the AL title on 19670909 with 19 games left to play.
-KC1 can only allow ['BOS', 'MIN'] to win 1 total games but they have 2 games left against each other.
+KC1 can only allow ['BOS', 'DET'] to win 1 total games but they have 2 games left against each other.
 It looked like the Kansas City Athletics were in contention after 19670907 but the remaining intra-division games ruled them out.
 KC1 can only allow ['CHA', 'DET'] to win 3 total games but they have 4 games left against each other.
 It looked like the Kansas City Athletics were in contention after 19670906 but the remaining intra-division games ruled them out.

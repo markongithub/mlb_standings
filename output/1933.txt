@@ -11,7 +11,7 @@ The Philadelphia Athletics were eliminated from the AL title on 19330910 with 21
 BRO can only allow ['CHN', 'NY1'] to win 4 total games but they have 6 games left against each other.
 It looked like the Brooklyn Dodgers were in contention after 19330908 but the remaining intra-division games ruled them out.
 The Cleveland Indians were eliminated from the AL title on 19330909 with 15 games left to play.
-PHI can only allow ['BSN', 'NY1', 'PIT', 'SLN'] to win 17 total games but they have 19 games left against each other.
+PHI can only allow ['CHN', 'NY1'] to win 4 total games but they have 6 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19330907 but the remaining intra-division games ruled them out.
 The Brooklyn Dodgers were eliminated from the NL title on 19330908 with 25 games left to play.
 PHI can only allow ['BSN', 'CHN', 'NY1', 'PIT', 'SLN'] to win 29 total games but they have 30 games left against each other.
@@ -19,11 +19,11 @@ It looked like the Philadelphia Phillies were in contention after 19330906 but t
 The Detroit Tigers were eliminated from the AL title on 19330906 with 20 games left to play.
 The Philadelphia Phillies were eliminated from the NL title on 19330906 with 28 games left to play.
 The Chicago White Sox were eliminated from the AL title on 19330904 with 22 games left to play.
-CIN can only allow ['BSN', 'NY1', 'PIT', 'SLN'] to win 21 total games but they have 26 games left against each other.
+CIN can only allow ['BSN', 'CHN', 'NY1', 'PIT'] to win 21 total games but they have 23 games left against each other.
 It looked like the Cincinnati Reds were in contention after 19330901 but the remaining intra-division games ruled them out.
-CIN can only allow ['BSN', 'NY1', 'PIT', 'SLN'] to win 24 total games but they have 29 games left against each other.
+CIN can only allow ['BSN', 'CHN', 'NY1', 'SLN'] to win 23 total games but they have 28 games left against each other.
 It looked like the Cincinnati Reds were in contention after 19330831 but the remaining intra-division games ruled them out.
-CIN can only allow ['BSN', 'NY1', 'PIT', 'SLN'] to win 28 total games but they have 30 games left against each other.
+CIN can only allow ['BSN', 'CHN', 'NY1', 'SLN'] to win 26 total games but they have 29 games left against each other.
 It looked like the Cincinnati Reds were in contention after 19330830 but the remaining intra-division games ruled them out.
 CIN can only allow ['BSN', 'CHN', 'NY1', 'PIT', 'SLN'] to win 44 total games but they have 45 games left against each other.
 It looked like the Cincinnati Reds were in contention after 19330829 but the remaining intra-division games ruled them out.

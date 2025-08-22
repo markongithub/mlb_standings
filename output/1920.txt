@@ -30,7 +30,7 @@ The Boston Braves were eliminated from the NL title on 19200909 with 28 games le
 The Washington Senators were eliminated from the AL title on 19200909 with 26 games left to play.
 BOS can only allow ['CHA', 'CLE', 'NYA'] to win 7 total games but they have 9 games left against each other.
 It looked like the Boston Red Sox were in contention after 19200907 but the remaining intra-division games ruled them out.
-PHI can only allow ['CIN', 'NY1', 'PIT'] to win 16 total games but they have 17 games left against each other.
+PHI can only allow ['BRO', 'CIN', 'NY1'] to win 8 total games but they have 12 games left against each other.
 It looked like the Philadelphia Phillies were in contention after 19200907 but the remaining intra-division games ruled them out.
 The Boston Red Sox were eliminated from the AL title on 19200907 with 21 games left to play.
 The Philadelphia Phillies were eliminated from the NL title on 19200907 with 24 games left to play.

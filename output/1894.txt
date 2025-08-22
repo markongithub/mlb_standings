@@ -27,9 +27,9 @@ WSN can only allow ['BLN', 'BSN', 'CL4', 'NY1', 'PIT'] to win 35 total games but
 It looked like the Washington Senators were in contention after 18940818 but the remaining intra-division games ruled them out.
 WSN can only allow ['BLN', 'BSN', 'CL4', 'NY1', 'PIT'] to win 36 total games but they have 38 games left against each other.
 It looked like the Washington Senators were in contention after 18940817 but the remaining intra-division games ruled them out.
-WSN can only allow ['BLN', 'BRO', 'BSN', 'CHN', 'CL4', 'NY1', 'PHI', 'PIT', 'SLN'] to win 121 total games but they have 125 games left against each other.
+WSN can only allow ['BLN', 'BRO', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PHI', 'PIT'] to win 119 total games but they have 126 games left against each other.
 It looked like the Washington Senators were in contention after 18940816 but the remaining intra-division games ruled them out.
-WSN can only allow ['BLN', 'BRO', 'BSN', 'CHN', 'CL4', 'NY1', 'PHI', 'PIT', 'SLN'] to win 126 total games but they have 128 games left against each other.
+WSN can only allow ['BLN', 'BRO', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PHI', 'PIT'] to win 124 total games but they have 129 games left against each other.
 It looked like the Washington Senators were in contention after 18940815 but the remaining intra-division games ruled them out.
 WSN can only allow ['BLN', 'BRO', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PHI', 'PIT'] to win 128 total games but they have 132 games left against each other.
 It looked like the Washington Senators were in contention after 18940814 but the remaining intra-division games ruled them out.
