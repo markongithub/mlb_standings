@@ -452,8 +452,8 @@ def get_season_lengths(schedule):
 
 
 def get_season_lengths_statsapi(played, unplayed, divisions):
-    pd.set_option('display.max_rows', None)
-    pd.set_option('display.max_columns', None)
+    pd.set_option("display.max_rows", None)
+    pd.set_option("display.max_columns", None)
     debug("divisions:")
     debug(divisions)
     debug("end of divisions")
@@ -1619,16 +1619,16 @@ def get_elimination_number(
     if max_h2h_margin == 0:
         confident = False
         if remaining_h2h == 0:
-            print(
+            debug(
                 f"Um there is a guaranteed head-to-head tie between {team1} and {team2} and I am not sure how to handle that."
             )
         else:
-            print(
+            debug(
                 f"Um the best {team1} can do is a head-to-head tie with {team2} and I am not sure how to handle that."
             )
     okay_to_tie = max_h2h_margin > 0
     if "OAK" in [team1, team2] and "HOU" in [team1, team2]:
-        print(
+        debug(
             f"for HOU and OAK, h2h_wins {h2h_wins} h2h_losses {h2h_losses} remaining_h2h {remaining_h2h}"
         )
     our_losses = standings.loc[team1]["L"]
@@ -1708,7 +1708,7 @@ def get_division_contenders3(
     )
     remaining_indexed = remaining.set_index(["alpha1", "alpha2"])
     set_eliminations = []
-    standings_wc = wild_card_standings(standings, season_params)
+    standings_wc = wildcard_standings(standings, season_params)
     debug(f"standings_wc: {standings_wc}")
     for team in standings.index:
         division_rivals = get_division_rivals(standings, season_params.divisions, team)
