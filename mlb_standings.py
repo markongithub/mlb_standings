@@ -1643,7 +1643,14 @@ def get_elimination_number(
 
 
 def all_elimination_numbers(
-    standings, head_to_head, remaining, remaining_indexed, season_length, team, rivals
+    standings,
+    head_to_head,
+    remaining,
+    remaining_indexed,
+    season_length,
+    team,
+    rivals,
+    label,
 ):
     eliminations = {
         rival: get_elimination_number(
@@ -1672,6 +1679,7 @@ def all_elimination_numbers(
             total_elimination,
             subset_matchup_count,
             confident,
+            label,
         )
         if True:  # final_number < 30:
             debug(f"Appending new tuple {new_tuple} to set_eliminations")
@@ -1733,6 +1741,7 @@ def get_division_contenders3(
             162,
             team,
             division_rivals,
+            season_params.divisions.loc[team]["div"],
         )
         set_eliminations += division_elimination_numbers
         wild_card_elimination_numbers = all_elimination_numbers(
@@ -1743,6 +1752,7 @@ def get_division_contenders3(
             162,
             team,
             wild_card_rivals,
+            f"{season_params.divisions.loc[team]['lg']} wildcard",
         )
         set_eliminations += wild_card_elimination_numbers
     return sorted(set_eliminations)
