@@ -8,4 +8,5 @@ name = "calculate_standings"
 path = "calculate_standings.rs"
 
 [dependencies]
+clap = { version = "4", features = ["derive"] }
 csv = "1"

@@ -1,7 +1,8 @@
 use std::collections::HashMap;
-use std::env;
 use std::error::Error;
 use std::process;
+
+use clap::Parser;
 
 #[allow(dead_code)]
 struct Game {
@@ -141,15 +142,22 @@ fn calculate_standings(games: &[Game], through_date: Option<&str>) -> Vec<(Strin
     teams
 }
 
-fn main() {
-    let args: Vec<String> = env::args().collect();
-    let path = args
-        .get(1)
-        .map(|s| s.as_str())
-        .unwrap_or("data/retrosheet_2022/gl1999.txt");
-    let through_date = args.get(2).map(|s| s.as_str());
+#[derive(Parser)]
+#[command(about = "Compute W/L standings from a Retrosheet game log (GL*.TXT).")]
+struct Args {
+    /// Path to the game log CSV (e.g. data/retrosheet_2022/gl1999.txt)
+    #[arg(long, short = 'g', default_value = "data/retrosheet_2022/gl1999.txt")]
+    game_log: String,
 
-    let games = match parse_game_log(path) {
+    /// Only count games on or before this date (yyyymmdd, e.g. 19990701)
+    #[arg(long, short = 't')]
+    through: Option<String>,
+}
+
+fn main() {
+    let args = Args::parse();
+
+    let games = match parse_game_log(&args.game_log) {
         Ok(g) => g,
         Err(e) => {
             eprintln!("Error: {e}");
@@ -157,6 +165,7 @@ fn main() {
         }
     };
 
+    let through_date = args.through.as_deref();
     let teams = calculate_standings(&games, through_date);
 
     if let Some(d) = through_date {
