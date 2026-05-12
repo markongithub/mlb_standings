@@ -129,3 +129,5 @@ dmypy.json
 .pyre/
 
 non_git_data/
+
+rust/target

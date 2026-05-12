@@ -1,0 +1,11 @@
+[package]
+name = "calculate_standings"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "calculate_standings"
+path = "calculate_standings.rs"
+
+[dependencies]
+csv = "1"
