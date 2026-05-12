@@ -67,6 +67,51 @@ fn parse_game_log(path: &str) -> Result<Vec<Game>, Box<dyn Error>> {
     Ok(games)
 }
 
+#[allow(dead_code)]
+struct ScheduledGame {
+    date: String,
+    doubleheader_index: String,
+    day_of_week: String,
+    visitor: String,
+    visitor_league: String,
+    visitor_game_num: u32,
+    home: String,
+    home_league: String,
+    home_game_num: u32,
+    day_night: String,
+    postponement: String,
+    makeup_date: String,
+}
+
+#[allow(dead_code)]
+fn parse_schedule(path: &str) -> Result<Vec<ScheduledGame>, Box<dyn Error>> {
+    let mut games = Vec::new();
+    let mut rdr = csv::ReaderBuilder::new()
+        .has_headers(false)
+        .from_path(path)?;
+
+    for result in rdr.records() {
+        let row = result?;
+
+        games.push(ScheduledGame {
+            date: field(&row, 0),
+            doubleheader_index: field(&row, 1),
+            day_of_week: field(&row, 2),
+            visitor: field(&row, 3),
+            visitor_league: field(&row, 4),
+            visitor_game_num: parse_u32(&row, 5).ok_or("missing visitor game num")?,
+            home: field(&row, 6),
+            home_league: field(&row, 7),
+            home_game_num: parse_u32(&row, 8).ok_or("missing home game num")?,
+            day_night: field(&row, 9),
+            postponement: field(&row, 10),
+            makeup_date: field(&row, 11),
+        });
+    }
+
+    Ok(games)
+}
+
 fn calculate_standings(games: &[Game]) -> Vec<(String, Record)> {
     let mut standings: HashMap<String, Record> = HashMap::new();
 
