@@ -3,17 +3,37 @@ use std::env;
 use std::error::Error;
 use std::process;
 
+#[allow(dead_code)]
 struct Game {
+    date: String,
+    doubleheader_index: String,
+    weekday: String,
     visitor: String,
+    visitor_league: String,
+    visitor_game_num: u32,
     home: String,
+    home_league: String,
+    home_game_num: u32,
     visitor_score: u32,
     home_score: u32,
+    length_outs: Option<u32>,
+    day_night: String,
+    completion: String,
+    forfeit: String,
 }
 
 #[derive(Default)]
 struct Record {
     wins: u32,
     losses: u32,
+}
+
+fn field(row: &csv::StringRecord, idx: usize) -> String {
+    row.get(idx).unwrap_or("").to_string()
+}
+
+fn parse_u32(row: &csv::StringRecord, idx: usize) -> Option<u32> {
+    row.get(idx).and_then(|s| s.parse().ok())
 }
 
 fn parse_game_log(path: &str) -> Result<Vec<Game>, Box<dyn Error>> {
@@ -25,12 +45,23 @@ fn parse_game_log(path: &str) -> Result<Vec<Game>, Box<dyn Error>> {
     for result in rdr.records() {
         let row = result?;
 
-        let visitor = row.get(3).ok_or("missing visiting team")?.to_string();
-        let home = row.get(6).ok_or("missing home team")?.to_string();
-        let visitor_score: u32 = row.get(9).ok_or("missing visitor score")?.parse()?;
-        let home_score: u32 = row.get(10).ok_or("missing home score")?.parse()?;
-
-        games.push(Game { visitor, home, visitor_score, home_score });
+        games.push(Game {
+            date: field(&row, 0),
+            doubleheader_index: field(&row, 1),
+            weekday: field(&row, 2),
+            visitor: field(&row, 3),
+            visitor_league: field(&row, 4),
+            visitor_game_num: parse_u32(&row, 5).ok_or("missing visitor game num")?,
+            home: field(&row, 6),
+            home_league: field(&row, 7),
+            home_game_num: parse_u32(&row, 8).ok_or("missing home game num")?,
+            visitor_score: parse_u32(&row, 9).ok_or("missing visitor score")?,
+            home_score: parse_u32(&row, 10).ok_or("missing home score")?,
+            length_outs: parse_u32(&row, 11),
+            day_night: field(&row, 12),
+            completion: field(&row, 13),
+            forfeit: field(&row, 14),
+        });
     }
 
     Ok(games)
