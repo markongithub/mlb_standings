@@ -112,10 +112,16 @@ fn parse_schedule(path: &str) -> Result<Vec<ScheduledGame>, Box<dyn Error>> {
     Ok(games)
 }
 
-fn calculate_standings(games: &[Game]) -> Vec<(String, Record)> {
+fn calculate_standings(games: &[Game], through_date: Option<&str>) -> Vec<(String, Record)> {
     let mut standings: HashMap<String, Record> = HashMap::new();
 
     for game in games {
+        if let Some(cutoff) = through_date {
+            if game.date.as_str() > cutoff {
+                continue;
+            }
+        }
+
         if game.visitor_score > game.home_score {
             standings.entry(game.visitor.clone()).or_default().wins += 1;
             standings.entry(game.home.clone()).or_default().losses += 1;
@@ -136,11 +142,14 @@ fn calculate_standings(games: &[Game]) -> Vec<(String, Record)> {
 }
 
 fn main() {
-    let path = env::args()
-        .nth(1)
-        .unwrap_or_else(|| "data/retrosheet_2022/gl1999.txt".to_string());
+    let args: Vec<String> = env::args().collect();
+    let path = args
+        .get(1)
+        .map(|s| s.as_str())
+        .unwrap_or("data/retrosheet_2022/gl1999.txt");
+    let through_date = args.get(2).map(|s| s.as_str());
 
-    let games = match parse_game_log(&path) {
+    let games = match parse_game_log(path) {
         Ok(g) => g,
         Err(e) => {
             eprintln!("Error: {e}");
@@ -148,8 +157,11 @@ fn main() {
         }
     };
 
-    let teams = calculate_standings(&games);
+    let teams = calculate_standings(&games, through_date);
 
+    if let Some(d) = through_date {
+        println!("Standings through {d}:");
+    }
     println!("{:<6} {:>4} {:>4} {:>7}", "Team", "W", "L", "Pct");
     println!("{}", "-".repeat(25));
     for (name, rec) in &teams {
