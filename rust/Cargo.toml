@@ -1,10 +1,10 @@
 [package]
-name = "calculate_standings"
+name = "mlb_standings"
 version = "0.1.0"
 edition = "2021"
 
 [lib]
-name = "calculate_standings"
+name = "mlb_standings"
 path = "src/lib.rs"
 
 [[bin]]

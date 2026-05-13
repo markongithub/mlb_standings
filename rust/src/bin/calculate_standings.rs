@@ -1,7 +1,7 @@
 use std::process;
 
 use clap::Parser;
-use calculate_standings::{calculate_standings, parse_game_log};
+use mlb_standings::{calculate_standings, parse_game_log};
 
 #[derive(Parser)]
 #[command(about = "Compute W/L standings from a Retrosheet game log (GL*.TXT).")]
