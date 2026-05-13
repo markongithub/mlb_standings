@@ -1,47 +1,44 @@
+//! Shared Retrosheet parsers and standings helpers. Add more binaries under `src/bin/` that `use calculate_standings::…`.
+
 use std::collections::HashMap;
 use std::error::Error;
-use std::process;
+use std::fs::File;
 
-use clap::Parser;
+use csv::{ReaderBuilder, StringRecord};
 
-#[allow(dead_code)]
-struct Game {
-    date: String,
-    doubleheader_index: String,
-    weekday: String,
-    visitor: String,
-    visitor_league: String,
-    visitor_game_num: u32,
-    home: String,
-    home_league: String,
-    home_game_num: u32,
-    visitor_score: u32,
-    home_score: u32,
-    length_outs: Option<u32>,
-    day_night: String,
-    completion: String,
-    forfeit: String,
-}
-
-#[derive(Default)]
-struct Record {
-    wins: u32,
-    losses: u32,
-}
-
-fn field(row: &csv::StringRecord, idx: usize) -> String {
+fn field(row: &StringRecord, idx: usize) -> String {
     row.get(idx).unwrap_or("").to_string()
 }
 
-fn parse_u32(row: &csv::StringRecord, idx: usize) -> Option<u32> {
+fn parse_u32(row: &StringRecord, idx: usize) -> Option<u32> {
     row.get(idx).and_then(|s| s.parse().ok())
 }
 
-fn parse_game_log(path: &str) -> Result<Vec<Game>, Box<dyn Error>> {
+/// One row of a Retrosheet game log (`GL*.TXT`), first 15 columns (same subset as `mlb_standings.load_game_log`).
+#[derive(Debug, Clone)]
+pub struct Game {
+    pub date: String,
+    pub doubleheader_index: String,
+    pub weekday: String,
+    pub visitor: String,
+    pub visitor_league: String,
+    pub visitor_game_num: u32,
+    pub home: String,
+    pub home_league: String,
+    pub home_game_num: u32,
+    pub visitor_score: u32,
+    pub home_score: u32,
+    pub length_outs: Option<u32>,
+    pub day_night: String,
+    pub completion: String,
+    pub forfeit: String,
+}
+
+pub fn parse_game_log(path: &str) -> Result<Vec<Game>, Box<dyn Error>> {
     let mut games = Vec::new();
-    let mut rdr = csv::ReaderBuilder::new()
+    let mut rdr = ReaderBuilder::new()
         .has_headers(false)
-        .from_path(path)?;
+        .from_reader(File::open(path)?);
 
     for result in rdr.records() {
         let row = result?;
@@ -68,28 +65,28 @@ fn parse_game_log(path: &str) -> Result<Vec<Game>, Box<dyn Error>> {
     Ok(games)
 }
 
-#[allow(dead_code)]
-struct ScheduledGame {
-    date: String,
-    doubleheader_index: String,
-    day_of_week: String,
-    visitor: String,
-    visitor_league: String,
-    visitor_game_num: u32,
-    home: String,
-    home_league: String,
-    home_game_num: u32,
-    day_night: String,
-    postponement: String,
-    makeup_date: String,
+/// One row of a Retrosheet schedule file (`YYYYSKED.TXT`). See <https://www.retrosheet.org/schedule/index.html>.
+#[derive(Debug, Clone)]
+pub struct ScheduledGame {
+    pub date: String,
+    pub doubleheader_index: String,
+    pub day_of_week: String,
+    pub visitor: String,
+    pub visitor_league: String,
+    pub visitor_game_num: u32,
+    pub home: String,
+    pub home_league: String,
+    pub home_game_num: u32,
+    pub day_night: String,
+    pub postponement: String,
+    pub makeup_date: String,
 }
 
-#[allow(dead_code)]
-fn parse_schedule(path: &str) -> Result<Vec<ScheduledGame>, Box<dyn Error>> {
+pub fn parse_schedule(path: &str) -> Result<Vec<ScheduledGame>, Box<dyn Error>> {
     let mut games = Vec::new();
-    let mut rdr = csv::ReaderBuilder::new()
+    let mut rdr = ReaderBuilder::new()
         .has_headers(false)
-        .from_path(path)?;
+        .from_reader(File::open(path)?);
 
     for result in rdr.records() {
         let row = result?;
@@ -113,7 +110,13 @@ fn parse_schedule(path: &str) -> Result<Vec<ScheduledGame>, Box<dyn Error>> {
     Ok(games)
 }
 
-fn calculate_standings(games: &[Game], through_date: Option<&str>) -> Vec<(String, Record)> {
+#[derive(Debug, Clone, Default)]
+pub struct Record {
+    pub wins: u32,
+    pub losses: u32,
+}
+
+pub fn calculate_standings(games: &[Game], through_date: Option<&str>) -> Vec<(String, Record)> {
     let mut standings: HashMap<String, Record> = HashMap::new();
 
     for game in games {
@@ -133,41 +136,4 @@ fn calculate_standings(games: &[Game], through_date: Option<&str>) -> Vec<(Strin
     }
 
     standings.into_iter().collect()
-}
-
-#[derive(Parser)]
-#[command(about = "Compute W/L standings from a Retrosheet game log (GL*.TXT).")]
-struct Args {
-    /// Path to the game log CSV (e.g. data/retrosheet_2022/gl1999.txt)
-    #[arg(long, short = 'g', default_value = "data/retrosheet_2022/gl1999.txt")]
-    game_log: String,
-
-    /// Only count games on or before this date (yyyymmdd, e.g. 19990701)
-    #[arg(long, short = 't')]
-    through: Option<String>,
-}
-
-fn main() {
-    let args = Args::parse();
-
-    let games = match parse_game_log(&args.game_log) {
-        Ok(g) => g,
-        Err(e) => {
-            eprintln!("Error: {e}");
-            process::exit(1);
-        }
-    };
-
-    let through_date = args.through.as_deref();
-    let standings = calculate_standings(&games, through_date);
-
-    if let Some(d) = through_date {
-        println!("Standings through {d}:");
-    }
-    println!("{:<6} {:>4} {:>4} {:>7}", "Team", "W", "L", "Pct");
-    println!("{}", "-".repeat(25));
-    for (name, rec) in &standings {
-        let pct = rec.wins as f64 / (rec.wins + rec.losses) as f64;
-        println!("{:<6} {:>4} {:>4} {:>7.3}", name, rec.wins, rec.losses, pct);
-    }
 }
