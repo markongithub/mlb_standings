@@ -16,7 +16,7 @@ fn parse_u32(row: &StringRecord, idx: usize) -> Option<u32> {
 
 /// One row of a Retrosheet game log (`GL*.TXT`), first 15 columns (same subset as `mlb_standings.load_game_log`).
 #[derive(Debug, Clone)]
-pub struct Game {
+pub struct LoggedGame {
     pub date: String,
     pub doubleheader_index: String,
     pub weekday: String,
@@ -34,7 +34,7 @@ pub struct Game {
     pub forfeit: String,
 }
 
-pub fn parse_game_log(path: &str) -> Result<Vec<Game>, Box<dyn Error>> {
+pub fn parse_game_log(path: &str) -> Result<Vec<LoggedGame>, Box<dyn Error>> {
     let mut games = Vec::new();
     let mut rdr = ReaderBuilder::new()
         .has_headers(false)
@@ -43,7 +43,7 @@ pub fn parse_game_log(path: &str) -> Result<Vec<Game>, Box<dyn Error>> {
     for result in rdr.records() {
         let row = result?;
 
-        games.push(Game {
+        games.push(LoggedGame {
             date: field(&row, 0),
             doubleheader_index: field(&row, 1),
             weekday: field(&row, 2),
@@ -116,7 +116,7 @@ pub struct Record {
     pub losses: u32,
 }
 
-pub fn calculate_standings(games: &[Game], through_date: Option<&str>) -> Vec<(String, Record)> {
+pub fn calculate_standings(games: &[LoggedGame], through_date: Option<&str>) -> Vec<(String, Record)> {
     let mut standings: HashMap<String, Record> = HashMap::new();
 
     for game in games {
