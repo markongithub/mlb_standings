@@ -34,6 +34,14 @@ pub struct LoggedGame {
     pub forfeit: String,
 }
 
+#[derive(Debug, Clone)]
+pub struct SeasonParameters {
+    pub year: u32,
+    pub wild_card_count: u32,
+    pub winners_per_division: u32,
+}
+
+
 pub fn parse_game_log(path: &str) -> Result<Vec<LoggedGame>, Box<dyn Error>> {
     let mut games = Vec::new();
     let mut rdr = ReaderBuilder::new()
@@ -108,6 +116,60 @@ pub fn parse_schedule(path: &str) -> Result<Vec<ScheduledGame>, Box<dyn Error>> 
     }
 
     Ok(games)
+}
+
+/// One row of Retrosheet `CurrentNames.csv` (franchise / team nicknames over time).
+///
+/// Columns: franchise_id, team_id, league, division, city, nickname, secondary_nickname,
+/// start_date, end_date, park_city, park_state. Dates are left as strings (e.g. `m/d/yyyy`);
+/// empty fields are empty strings.
+#[derive(Debug, Clone)]
+pub struct NicknameRow {
+    pub franchise_id: String,
+    pub team_id: String,
+    pub league: String,
+    pub division: String,
+    pub city: String,
+    pub nickname: String,
+    pub secondary_nickname: String,
+    pub start_date: String,
+    pub end_date: String,
+    pub park_city: String,
+    pub park_state: String,
+}
+
+pub fn parse_current_names(path: &str) -> Result<Vec<NicknameRow>, Box<dyn Error>> {
+    let mut rows = Vec::new();
+    let mut rdr = ReaderBuilder::new()
+        .has_headers(false)
+        .from_reader(File::open(path)?);
+
+    for result in rdr.records() {
+        let row = result?;
+        if row.len() < 11 {
+            return Err(format!(
+                "expected 11 columns in CurrentNames row, got {}",
+                row.len()
+            )
+            .into());
+        }
+
+        rows.push(NicknameRow {
+            franchise_id: field(&row, 0),
+            team_id: field(&row, 1),
+            league: field(&row, 2),
+            division: field(&row, 3),
+            city: field(&row, 4),
+            nickname: field(&row, 5),
+            secondary_nickname: field(&row, 6),
+            start_date: field(&row, 7),
+            end_date: field(&row, 8),
+            park_city: field(&row, 9),
+            park_state: field(&row, 10),
+        });
+    }
+
+    Ok(rows)
 }
 
 #[derive(Debug, Clone, Default)]
