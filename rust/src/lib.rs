@@ -41,7 +41,6 @@ pub struct SeasonParameters {
     pub winners_per_division: u32,
 }
 
-
 pub fn parse_game_log(path: &str) -> Result<Vec<LoggedGame>, Box<dyn Error>> {
     let mut games = Vec::new();
     let mut rdr = ReaderBuilder::new()
@@ -188,13 +187,20 @@ pub fn calculate_standings(games: &[LoggedGame], through_date: Option<&str>) -> 
             }
         }
 
-        if game.visitor_score > game.home_score {
+        if game.forfeit == "H" {
+            standings.entry(game.home.clone()).or_default().wins += 1;
+            standings.entry(game.visitor.clone()).or_default().losses += 1;
+        } else if game.forfeit == "V" {
+            standings.entry(game.visitor.clone()).or_default().wins += 1;
+            standings.entry(game.home.clone()).or_default().losses += 1;
+        } else if game.visitor_score > game.home_score {
             standings.entry(game.visitor.clone()).or_default().wins += 1;
             standings.entry(game.home.clone()).or_default().losses += 1;
         } else if game.home_score > game.visitor_score {
             standings.entry(game.home.clone()).or_default().wins += 1;
             standings.entry(game.visitor.clone()).or_default().losses += 1;
         }
+        // If all of these conditions fail it could be a tie so we just don't count it in the standings. We might want to do something with ties later on.
     }
 
     standings.into_iter().collect()
