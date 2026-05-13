@@ -132,14 +132,7 @@ fn calculate_standings(games: &[Game], through_date: Option<&str>) -> Vec<(Strin
         }
     }
 
-    let mut teams: Vec<(String, Record)> = standings.into_iter().collect();
-    teams.sort_by(|a, b| {
-        let pct_a = a.1.wins as f64 / (a.1.wins + a.1.losses) as f64;
-        let pct_b = b.1.wins as f64 / (b.1.wins + b.1.losses) as f64;
-        pct_b.partial_cmp(&pct_a).unwrap()
-    });
-
-    teams
+    standings.into_iter().collect()
 }
 
 #[derive(Parser)]
@@ -166,14 +159,14 @@ fn main() {
     };
 
     let through_date = args.through.as_deref();
-    let teams = calculate_standings(&games, through_date);
+    let standings = calculate_standings(&games, through_date);
 
     if let Some(d) = through_date {
         println!("Standings through {d}:");
     }
     println!("{:<6} {:>4} {:>4} {:>7}", "Team", "W", "L", "Pct");
     println!("{}", "-".repeat(25));
-    for (name, rec) in &teams {
+    for (name, rec) in &standings {
         let pct = rec.wins as f64 / (rec.wins + rec.losses) as f64;
         println!("{:<6} {:>4} {:>4} {:>7.3}", name, rec.wins, rec.losses, pct);
     }
