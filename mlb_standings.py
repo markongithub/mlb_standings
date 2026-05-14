@@ -1326,7 +1326,6 @@ def show_dumb_elimination_output4(played, unplayed, season_params, schedule=None
     tomorrows_div_contenders = None
     wildcard_contenders = set()
     tomorrows_wildcard_contenders = None
-    tomorrows_contenders_any = None
     tomorrows_standings = None
     tomorrows_remaining_games = pd.Series(dtype=object)
     remaining_games = None
@@ -1542,15 +1541,9 @@ def show_dumb_elimination_output4(played, unplayed, season_params, schedule=None
             else:
                 eliminations[elim_franchise] = {"wildcard": new_pair}
 
-        contenders_any = div_contenders.union(wildcard_contenders)
-        if tomorrows_contenders_any:
-            new_contenders = contenders_any.difference(tomorrows_contenders_any)
-        # if new_contenders:
-        #     print(f'Teams eliminated from ALL postseason contention on {datetime_to_retro(tomorrow)}: {new_contenders}')
         tomorrow = current_date
         tomorrows_div_contenders = div_contenders.copy()
         tomorrows_wildcard_contenders = wildcard_contenders.copy()
-        tomorrows_contenders_any = contenders_any.copy()
         tomorrows_standings = current_standings.copy()
         tomorrows_remaining_games = remaining_games
         current_date = current_date - timedelta(days=1)
