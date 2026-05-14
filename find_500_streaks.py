@@ -28,7 +28,7 @@ def find_500_streaks(years, data_path="data"):
         print(f"Beginning year {year}...")
         from_statsapi = False
         if year > 2021:
-            played, _ = mlb_standings.statsapi_schedule_to_played_unplayed(
+            played, _, _ = mlb_standings.statsapi_schedule_to_played_unplayed(
                 f"{data_path}/schedule_{year}_1.json"
             )
             from_statsapi = True
@@ -86,6 +86,9 @@ def find_500_streaks(years, data_path="data"):
                         f"The {franchise_to_latest_name[team]} have no .500 streak going back to the beginning of their franchise."
                     )
                     finished[team] = True
+                    if len(finished) >= 30:
+                        return
+
     for team in streak_length:
         if not finished.get(team):
             print(
