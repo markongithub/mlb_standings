@@ -30,7 +30,7 @@ pub struct LoggedGame {
     pub home_score: u32,
     pub length_outs: Option<u32>,
     pub day_night: String,
-    pub completion: String,
+    pub completion_date: String,
     pub forfeit: String,
 }
 
@@ -83,7 +83,7 @@ pub fn parse_game_log(path: &str) -> Result<Vec<LoggedGame>, Box<dyn Error>> {
             home_score: parse_u32(&row, 10).ok_or("missing home score")?,
             length_outs: parse_u32(&row, 11),
             day_night: field(&row, 12),
-            completion: field(&row, 13),
+            completion_date: field(&row, 13),
             forfeit: field(&row, 14),
         });
     }
@@ -220,8 +220,9 @@ pub fn calculate_standings(
     standings.into_iter().collect()
 }
 
-pub fn is_tiebreaker(_game: &LoggedGame) -> bool {
-    false
+pub fn is_tiebreaker(game: &LoggedGame) -> bool {
+    // THIS IS VERY BAD AND WILL BREAK
+    (game.home_game_num > 162) || (game.visitor_game_num > 162)
 }
 
 pub fn game_log_to_played(game_log: &Vec<LoggedGame>) -> Vec<PlayedGame> {
@@ -246,8 +247,8 @@ pub fn game_log_to_played(game_log: &Vec<LoggedGame>) -> Vec<PlayedGame> {
         if outcome == Outcome::Tie {
             continue;
         }; // not sure about this
-        let completion_date = if logged.completion != "" {
-            logged.completion.clone()
+        let completion_date = if logged.completion_date != "" {
+            logged.completion_date.clone()
         } else {
             logged.date.clone()
         };
@@ -333,11 +334,20 @@ pub fn teams_for_year(current_names: &Vec<NicknameRow>, year: &u32) -> HashMap<S
     teams
 }
 
-pub fn get_season_lengths(schedule: &Vec<ScheduledGame>, teams: &HashMap<String, TeamInfo>) -> HashMap<String, u32> {
+pub fn get_season_lengths(
+    schedule: &Vec<ScheduledGame>,
+    teams: &HashMap<String, TeamInfo>,
+) -> HashMap<String, u32> {
     let mut games_by_team: HashMap<String, u32> = HashMap::new();
     for game in schedule.iter() {
-        games_by_team.entry(game.home.clone()).and_modify(|count| *count += 1).or_insert(1);
-        games_by_team.entry(game.visitor.clone()).and_modify(|count| *count += 1).or_insert(1);
+        games_by_team
+            .entry(game.home.clone())
+            .and_modify(|count| *count += 1)
+            .or_insert(1);
+        games_by_team
+            .entry(game.visitor.clone())
+            .and_modify(|count| *count += 1)
+            .or_insert(1);
     }
     let mut games_by_league: HashMap<String, u32> = HashMap::new();
     for (team, games) in games_by_team.iter() {
@@ -345,7 +355,10 @@ pub fn get_season_lengths(schedule: &Vec<ScheduledGame>, teams: &HashMap<String,
         match games_by_league.get(&league) {
             Some(league_games) => {
                 if league_games != games {
-                    panic!("Uh oh, some teams in the {} had {} games and others had {}.", league, league_games, games)
+                    panic!(
+                        "Uh oh, some teams in the {} had {} games and others had {}.",
+                        league, league_games, games
+                    )
                 }
             }
             None => {
@@ -356,14 +369,23 @@ pub fn get_season_lengths(schedule: &Vec<ScheduledGame>, teams: &HashMap<String,
     games_by_league
 }
 
+#[derive(PartialEq)]
+pub enum ContentionStatus {
+    Eliminated,
+    Ambiguous,
+    InContention,
+}
+
 pub fn run_1999() {
     let year = 1999;
-    let _game_log = parse_game_log(&format!("../non_git_data/retrosheet_2022/gl{year}.txt")).unwrap();
-    let schedule = parse_schedule(&format!("../non_git_data/retrosheet_2022/{year}SKED.TXT")).unwrap();
+    let game_log =
+        parse_game_log(&format!("../non_git_data/retrosheet_2022/gl{year}.txt")).unwrap();
+    let schedule =
+        parse_schedule(&format!("../non_git_data/retrosheet_2022/{year}SKED.TXT")).unwrap();
     let current_names =
         parse_current_names("../non_git_data/retrosheet_2022/CurrentNames.csv").unwrap();
     let teams = teams_for_year(&current_names, &year);
-    let params =SeasonParameters {
+    let params = SeasonParameters {
         winners_per_division: 1,
         wild_card_count: 1,
         special_message: None,
@@ -372,9 +394,25 @@ pub fn run_1999() {
         println!("{}", special_message);
     }
     println!("This season has {} teams.", teams.len());
-    println!("The top {} teams from each division go to the postseason, plus {} wild cards.", params.winners_per_division, params.wild_card_count);
+    println!(
+        "The top {} teams from each division go to the postseason, plus {} wild cards.",
+        params.winners_per_division, params.wild_card_count
+    );
     let season_lengths = get_season_lengths(&schedule, &teams);
     for (league, games) in season_lengths.iter() {
         println!("The {league} has {games} games per team.");
     }
+    let (played, unplayed) = retrosheet_to_played_unplayed(&game_log, &schedule);
+    let max_date = played.iter().max_by_key(|g| g.completion_date.clone());
+    let min_date = played.iter().min_by_key(|g| g.completion_date.clone());
+    let mut current_date = max_date.clone();
+    let mut div_contenders: HashMap<String, ContentionStatus> = HashMap::new();
+    let mut tomorrows_div_contenders: HashMap<String, ContentionStatus>;
+    let mut tomorrows_standings: Vec<(String, Record)>;
+
+    /*
+    while (current_date > min_date) && (div_contenders.len() < teams.len()) {
+
+    }
+    */
 }
