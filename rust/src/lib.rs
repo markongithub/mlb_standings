@@ -195,30 +195,24 @@ pub struct Record {
 }
 
 pub fn calculate_standings(
-    games: &[LoggedGame],
+    games: &[PlayedGame],
     through_date: Option<&str>,
 ) -> Vec<(String, Record)> {
     let mut standings: HashMap<String, Record> = HashMap::new();
 
     for game in games {
         if let Some(cutoff) = through_date {
-            if game.date.as_str() > cutoff {
+            if game.completion_date.as_str() > cutoff {
                 continue;
             }
         }
 
-        if game.forfeit == "H" {
+        if game.outcome == Outcome::HomeWon {
             standings.entry(game.home.clone()).or_default().wins += 1;
             standings.entry(game.visitor.clone()).or_default().losses += 1;
-        } else if game.forfeit == "V" {
+        } else if game.outcome == Outcome::VisitorWon {
             standings.entry(game.visitor.clone()).or_default().wins += 1;
             standings.entry(game.home.clone()).or_default().losses += 1;
-        } else if game.visitor_score > game.home_score {
-            standings.entry(game.visitor.clone()).or_default().wins += 1;
-            standings.entry(game.home.clone()).or_default().losses += 1;
-        } else if game.home_score > game.visitor_score {
-            standings.entry(game.home.clone()).or_default().wins += 1;
-            standings.entry(game.visitor.clone()).or_default().losses += 1;
         }
         // If all of these conditions fail it could be a tie so we just don't count it in the standings. We might want to do something with ties later on.
     }
@@ -230,10 +224,7 @@ pub fn is_tiebreaker(_game: &LoggedGame) -> bool {
     false
 }
 
-pub fn retrosheet_to_played_unplayed(
-    game_log: &Vec<LoggedGame>,
-    schedule: &Vec<ScheduledGame>,
-) -> (Vec<PlayedGame>, Vec<UnplayedGame>) {
+pub fn game_log_to_played(game_log: &Vec<LoggedGame>) -> Vec<PlayedGame> {
     let mut played = Vec::new();
     for logged in game_log {
         if is_tiebreaker(logged) {
@@ -267,6 +258,10 @@ pub fn retrosheet_to_played_unplayed(
             visitor: logged.visitor.clone(),
         });
     }
+    played
+}
+
+pub fn schedule_to_unplayed(schedule: &Vec<ScheduledGame>) -> Vec<UnplayedGame> {
     let mut unplayed = Vec::new();
     for scheduled in schedule {
         if scheduled.makeup_date.starts_with("not") || scheduled.postponement.contains("No makeup")
@@ -278,8 +273,17 @@ pub fn retrosheet_to_played_unplayed(
         }
         // println!("there was a scheduled game with home team {0}", scheduled.home)
     }
+    unplayed
+}
+pub fn retrosheet_to_played_unplayed(
+    game_log: &Vec<LoggedGame>,
+    schedule: &Vec<ScheduledGame>,
+) -> (Vec<PlayedGame>, Vec<UnplayedGame>) {
+    let played = game_log_to_played(&game_log);
+    let unplayed = schedule_to_unplayed(&schedule);
     (played, unplayed)
 }
+
 pub struct TeamInfo {
     pub display_name: String,
     pub league: String,

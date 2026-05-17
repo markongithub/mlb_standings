@@ -1,7 +1,7 @@
 use std::process;
 
 use clap::Parser;
-use mlb_standings::{calculate_standings, parse_game_log};
+use mlb_standings::{calculate_standings, game_log_to_played, parse_game_log};
 
 #[derive(Parser)]
 #[command(about = "Compute W/L standings from a Retrosheet game log (GL*.TXT).")]
@@ -19,7 +19,7 @@ fn main() {
     let args = Args::parse();
 
     let games = match parse_game_log(&args.game_log) {
-        Ok(g) => g,
+        Ok(g) => game_log_to_played(&g),
         Err(e) => {
             eprintln!("Error: {e}");
             process::exit(1);
