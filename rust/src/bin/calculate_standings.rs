@@ -38,7 +38,7 @@ fn main() {
             }
         },
     };
-    let standings = calculate_standings(&games, through_date);
+    let standings = calculate_standings(&games, through_date, None);
 
     if let Some(d) = through_date {
         println!("Standings through {}:", d.format("%Y%m%d"));

@@ -51,6 +51,7 @@ pub struct SeasonParameters {
     pub winners_per_division: u32,
     pub special_message: Option<String>,
     pub use_winning_percentage: bool,
+    pub ties_ok: bool,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -210,9 +211,15 @@ pub struct Record {
 pub fn calculate_standings(
     games: &[PlayedGame],
     through_date: Option<NaiveDate>,
+    teams: Option<&HashMap<String, TeamInfo>>,
 ) -> HashMap<String, Record> {
     let mut standings: HashMap<String, Record> = HashMap::new();
 
+    if let Some(teams) = teams {
+        for (team, info) in teams.iter() {
+            standings.insert(team.clone(), Record { wins: 0, losses: 0 });
+        }
+    }
     for game in games {
         if let Some(cutoff) = through_date {
             if game.completion_date > cutoff {
@@ -342,7 +349,7 @@ pub fn teams_for_year(current_names: &Vec<NicknameRow>, year: &u32) -> HashMap<S
             TeamInfo {
                 display_name: display_name,
                 league: row.league.clone(),
-                division: row.division.clone(),
+                division: format!("{}{}", row.league, row.division),
             },
         );
     }
@@ -384,21 +391,132 @@ pub fn get_season_lengths(
     games_by_league
 }
 
-#[derive(PartialEq)]
+#[derive(PartialEq, Debug)]
 pub enum ContentionStatus {
     Ambiguous,
     InContention,
 }
 
 pub fn division_contenders(
-    standings: &HashMap<String, Record>,
-    unplayed: &Vec<UnplayedGame>,
     teams: &HashMap<String, TeamInfo>,
     season_parameters: &SeasonParameters,
-    current_date: &NaiveDate,
+    standings: &HashMap<String, Record>,
+    max_wins: &HashMap<String, u32>,
+    remaining_matchups: &HashMap<(String, String), u32>,
 ) -> HashMap<String, ContentionStatus> {
-    let mut contenders: HashMap<String, ContentionStatus> = HashMap::new();
-    contenders
+    let mut standings_by_division: HashMap<String, Vec<(String, Record)>> = HashMap::new();
+    for (team, record) in standings.iter() {
+        let info = teams.get(team).unwrap();
+        let division = info.division.clone();
+        standings_by_division
+            .entry(division)
+            .or_default()
+            .push((team.clone(), record.clone()));
+    }
+    let mut naive_contenders: HashMap<String, ContentionStatus> = HashMap::new();
+
+    for (_division, standings) in standings_by_division.iter() {
+        // standings.sort_by_key(|(_, record)| record.wins);
+        for (i, (team, record)) in standings.iter().enumerate() {
+            let mut teams_i_cant_catch = 0;
+            let mut teams_i_can_only_tie = 0;
+            let my_max_wins = max_wins.get(team).unwrap();
+            //            if team == "MIL" {
+            //                println!("Milwaukee's my_max_wins: {}", my_max_wins);//
+            //            }
+            for (j, (other_team, other_record)) in standings.iter().enumerate() {
+                if i == j {
+                    continue;
+                }
+                if other_record.wins > *my_max_wins {
+                    teams_i_cant_catch += 1;
+                    if teams_i_cant_catch >= season_parameters.winners_per_division {
+                        break;
+                    }
+                } else if other_record.wins == *my_max_wins {
+                    teams_i_can_only_tie += 1;
+                    if teams_i_can_only_tie + teams_i_cant_catch
+                        >= season_parameters.winners_per_division
+                    {
+                        break;
+                    }
+                }
+            }
+            if teams_i_cant_catch + teams_i_can_only_tie < season_parameters.winners_per_division {
+                naive_contenders.insert(team.clone(), ContentionStatus::InContention);
+            } else if teams_i_cant_catch < season_parameters.winners_per_division {
+                if season_parameters.ties_ok {
+                    naive_contenders.insert(team.clone(), ContentionStatus::InContention);
+                } else {
+                    naive_contenders.insert(team.clone(), ContentionStatus::Ambiguous);
+                }
+            }
+        }
+    }
+    let mut keys: Vec<_> = naive_contenders.keys().collect();
+    keys.sort();
+    for key in keys {
+        println!("{} is naively {:?}", key, naive_contenders[key]);
+    }
+    // let mut contenders: HashMap<String, ContentionStatus> = HashMap::new();
+
+    // for (team, status) in naive_contenders.iter() {}
+    naive_contenders
+}
+
+pub fn remaining_matchups_after_date(
+    played: &Vec<PlayedGame>,
+    unplayed: &Vec<UnplayedGame>,
+    date: &NaiveDate,
+) -> HashMap<(String, String), u32> {
+    let mut remaining_matchups: HashMap<(String, String), u32> = HashMap::new();
+    for game in played {
+        if game.completion_date > *date {
+            let alpha_pair = if game.home < game.visitor {
+                (game.home.clone(), game.visitor.clone())
+            } else {
+                (game.visitor.clone(), game.home.clone())
+            };
+            remaining_matchups
+                .entry(alpha_pair)
+                .and_modify(|count| *count += 1)
+                .or_insert(1);
+        }
+    }
+    for game in unplayed {
+        let alpha_pair = if game.home < game.visitor {
+            (game.home.clone(), game.visitor.clone())
+        } else {
+            (game.visitor.clone(), game.home.clone())
+        };
+        remaining_matchups
+            .entry(alpha_pair)
+            .and_modify(|count| *count += 1)
+            .or_insert(1);
+    }
+    remaining_matchups
+}
+
+pub fn calculate_max_wins(
+    standings: &HashMap<String, Record>,
+    teams: &HashMap<String, TeamInfo>,
+    season_lengths: &HashMap<String, u32>,
+    use_winning_percentage: bool,
+) -> HashMap<String, u32> {
+    let max_wins: HashMap<String, u32> = if use_winning_percentage {
+        panic!("use_winning_percentage doesn't work yet.")
+    } else {
+        standings
+            .iter()
+            .map(|(team, record)| {
+                let info = teams.get(team).unwrap();
+                let length = season_lengths.get(&info.league).unwrap();
+                let losses: u32 = record.losses;
+                (team.clone(), length - losses)
+            })
+            .collect()
+    };
+    max_wins
 }
 
 pub fn run_1999() {
@@ -415,6 +533,7 @@ pub fn run_1999() {
         wild_card_count: 1,
         special_message: None,
         use_winning_percentage: false,
+        ties_ok: true,
     };
     if let Some(ref special_message) = params.special_message {
         println!("{}", special_message);
@@ -438,22 +557,21 @@ pub fn run_1999() {
 
     while (current_date >= min_date) && (div_contenders.len() < teams.len()) {
         println!("Starting analysis of {current_date:?}");
-        let standings = calculate_standings(&played, Some(current_date));
-        let max_wins: HashMap<String, u32> = if params.use_winning_percentage {
-            panic!("use_winning_percentage doesn't work yet.")
-        } else {
-            standings
-                .iter()
-                .map(|(team, record)| {
-                    let info = teams.get(team).unwrap();
-                    let length = season_lengths.get(&info.league).unwrap();
-                    let losses: u32 = record.losses;
-                    (team.clone(), length - losses)
-                })
-                .collect()
-        };
-        let div_contenders =
-            division_contenders(&standings, &unplayed, &teams, &params, &current_date);
+        let standings = calculate_standings(&played, Some(current_date), Some(&teams));
+        let max_wins: HashMap<String, u32> = calculate_max_wins(
+            &standings,
+            &teams,
+            &season_lengths,
+            params.use_winning_percentage,
+        );
+        let remaining_matchups = remaining_matchups_after_date(&played, &unplayed, &current_date);
+        div_contenders =
+            division_contenders(&teams, &params, &standings, &max_wins, &remaining_matchups);
+        println!(
+            "There are {} div_contenders which may or may not be less than {} teams",
+            div_contenders.len(),
+            teams.len()
+        );
         current_date = current_date.pred_opt().unwrap();
     }
 }
