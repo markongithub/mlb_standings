@@ -165,11 +165,9 @@ pub fn parse_current_names(path: &str) -> Result<Vec<NicknameRow>, Box<dyn Error
     for result in rdr.records() {
         let row = result?;
         if row.len() < 11 {
-            return Err(format!(
-                "expected 11 columns in CurrentNames row, got {}",
-                row.len()
-            )
-            .into());
+            return Err(
+                format!("expected 11 columns in CurrentNames row, got {}", row.len()).into(),
+            );
         }
 
         rows.push(NicknameRow {
@@ -196,7 +194,10 @@ pub struct Record {
     pub losses: u32,
 }
 
-pub fn calculate_standings(games: &[LoggedGame], through_date: Option<&str>) -> Vec<(String, Record)> {
+pub fn calculate_standings(
+    games: &[LoggedGame],
+    through_date: Option<&str>,
+) -> Vec<(String, Record)> {
     let mut standings: HashMap<String, Record> = HashMap::new();
 
     for game in games {
@@ -229,36 +230,112 @@ pub fn is_tiebreaker(_game: &LoggedGame) -> bool {
     false
 }
 
-pub fn retrosheet_to_played_unplayed(game_log: &Vec<LoggedGame>, schedule: &Vec<ScheduledGame>, year: &u32) -> (Vec<PlayedGame>, Vec<UnplayedGame>) {
+pub fn retrosheet_to_played_unplayed(
+    game_log: &Vec<LoggedGame>,
+    schedule: &Vec<ScheduledGame>,
+    year: &u32,
+) -> (Vec<PlayedGame>, Vec<UnplayedGame>) {
     let mut played = Vec::new();
     for logged in game_log {
-        if is_tiebreaker(logged) {continue};
+        if is_tiebreaker(logged) {
+            continue;
+        };
 
-        let outcome = if logged.forfeit == "H" { Outcome::HomeWon }
-        else if logged.forfeit == "V" { Outcome::VisitorWon }
-        else if logged.visitor_score > logged.home_score { Outcome::VisitorWon }
-        else if logged.home_score > logged.visitor_score { Outcome::HomeWon }
-        else { Outcome::Tie };
+        let outcome = if logged.forfeit == "H" {
+            Outcome::HomeWon
+        } else if logged.forfeit == "V" {
+            Outcome::VisitorWon
+        } else if logged.visitor_score > logged.home_score {
+            Outcome::VisitorWon
+        } else if logged.home_score > logged.visitor_score {
+            Outcome::HomeWon
+        } else {
+            Outcome::Tie
+        };
 
-        if (outcome == Outcome::Tie) { continue }; // not sure about this
-        let completion_date = if logged.completion != "" {logged.completion.clone()} else { logged.date.clone() };
+        if outcome == Outcome::Tie {
+            continue;
+        }; // not sure about this
+        let completion_date = if logged.completion != "" {
+            logged.completion.clone()
+        } else {
+            logged.date.clone()
+        };
         played.push(PlayedGame {
             completion_date: completion_date,
             outcome: outcome,
             home: logged.home.clone(),
             visitor: logged.visitor.clone(),
-
         });
     }
     let mut unplayed = Vec::new();
     for scheduled in schedule {
-        if scheduled.makeup_date.starts_with("not") || scheduled.postponement.contains("No makeup") {
+        if scheduled.makeup_date.starts_with("not") || scheduled.postponement.contains("No makeup")
+        {
             unplayed.push(UnplayedGame {
                 home: scheduled.home.clone(),
                 visitor: scheduled.visitor.clone(),
             });
+        }
+        // println!("there was a scheduled game with home team {0}", scheduled.home)
     }
-        println!("there was a scheduled game with home team {0}", scheduled.home)
-    };
     (played, unplayed)
+}
+pub struct TeamInfo {
+    pub display_name: String,
+    pub league: String,
+    pub division: String,
+}
+
+pub fn teams_for_year(current_names: &Vec<NicknameRow>, year: &u32) -> HashMap<String, TeamInfo> {
+    let mut teams: HashMap<String, TeamInfo> = HashMap::new();
+    for row in current_names {
+        if row.start_date != "" {
+            let start_year = row
+                .start_date
+                .split('/')
+                .last()
+                .unwrap()
+                .parse::<u32>()
+                .unwrap();
+            if start_year > *year {
+                continue;
+            };
+        };
+        if row.end_date != "" {
+            let end_year = row
+                .end_date
+                .split('/')
+                .last()
+                .unwrap()
+                .parse::<u32>()
+                .unwrap();
+            if end_year < *year {
+                continue;
+            };
+        };
+        if teams.contains_key(&row.team_id) {
+            panic!("why are we definining {} twice?", row.team_id)
+        }
+        let display_name = format!("{} {}", row.city, row.nickname);
+        teams.insert(
+            row.team_id.clone(),
+            TeamInfo {
+                display_name: display_name,
+                league: row.league.clone(),
+                division: row.division.clone(),
+            },
+        );
+    }
+    teams
+}
+
+pub fn run_1999() {
+    let game_log = parse_game_log("../non_git_data/retrosheet_2022/gl1999.txt").unwrap();
+    let schedule = parse_schedule("../non_git_data/retrosheet_2022/1999SKED.TXT").unwrap();
+    let current_names =
+        parse_current_names("../non_git_data/retrosheet_2022/CurrentNames.csv").unwrap();
+    let teams = teams_for_year(&current_names, &1999);
+    let phillies = &teams.get("PHI").unwrap().display_name;
+    println!("I like the {phillies}.");
 }
