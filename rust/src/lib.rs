@@ -36,9 +36,9 @@ pub struct LoggedGame {
 
 #[derive(Debug, Clone)]
 pub struct SeasonParameters {
-    pub year: u32,
     pub wild_card_count: u32,
     pub winners_per_division: u32,
+    pub special_message: Option<String>,
 }
 
 #[derive(PartialEq)]
@@ -333,12 +333,48 @@ pub fn teams_for_year(current_names: &Vec<NicknameRow>, year: &u32) -> HashMap<S
     teams
 }
 
+pub fn get_season_lengths(schedule: &Vec<ScheduledGame>, teams: &HashMap<String, TeamInfo>) -> HashMap<String, u32> {
+    let mut games_by_team: HashMap<String, u32> = HashMap::new();
+    for game in schedule.iter() {
+        games_by_team.entry(game.home.clone()).and_modify(|count| *count += 1).or_insert(1);
+        games_by_team.entry(game.visitor.clone()).and_modify(|count| *count += 1).or_insert(1);
+    }
+    let mut games_by_league: HashMap<String, u32> = HashMap::new();
+    for (team, games) in games_by_team.iter() {
+        let league = teams.get(team).unwrap().league.clone();
+        match games_by_league.get(&league) {
+            Some(league_games) => {
+                if league_games != games {
+                    panic!("Uh oh, some teams in the {} had {} games and others had {}.", league, league_games, games)
+                }
+            }
+            None => {
+                games_by_league.insert(league, *games);
+            }
+        }
+    }
+    games_by_league
+}
+
 pub fn run_1999() {
-    let _game_log = parse_game_log("../non_git_data/retrosheet_2022/gl1999.txt").unwrap();
-    let _schedule = parse_schedule("../non_git_data/retrosheet_2022/1999SKED.TXT").unwrap();
+    let year = 1999;
+    let _game_log = parse_game_log(&format!("../non_git_data/retrosheet_2022/gl{year}.txt")).unwrap();
+    let schedule = parse_schedule(&format!("../non_git_data/retrosheet_2022/{year}SKED.TXT")).unwrap();
     let current_names =
         parse_current_names("../non_git_data/retrosheet_2022/CurrentNames.csv").unwrap();
-    let teams = teams_for_year(&current_names, &1999);
-    let phillies = &teams.get("PHI").unwrap().display_name;
-    println!("I like the {phillies}.");
+    let teams = teams_for_year(&current_names, &year);
+    let params =SeasonParameters {
+        winners_per_division: 1,
+        wild_card_count: 1,
+        special_message: None,
+    };
+    if let Some(special_message) = params.special_message {
+        println!("{}", special_message);
+    }
+    println!("This season has {} teams.", teams.len());
+    println!("The top {} teams from each division go to the postseason, plus {} wild cards.", params.winners_per_division, params.wild_card_count);
+    let season_lengths = get_season_lengths(&schedule, &teams);
+    for (league, games) in season_lengths.iter() {
+        println!("The {league} has {games} games per team.");
+    }
 }
