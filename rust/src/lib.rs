@@ -390,6 +390,16 @@ pub enum ContentionStatus {
     InContention,
 }
 
+pub fn division_contenders(
+    played: &Vec<PlayedGame>,
+    unplayed: &Vec<UnplayedGame>,
+    teams: &HashMap<String, TeamInfo>,
+    current_date: &NaiveDate,
+) -> HashMap<String, ContentionStatus> {
+    let mut contenders: HashMap<String, ContentionStatus> = HashMap::new();
+    contenders
+}
+
 pub fn run_1999() {
     let year = 1999;
     let game_log =
@@ -417,16 +427,16 @@ pub fn run_1999() {
         println!("The {league} has {games} games per team.");
     }
     let (played, unplayed) = retrosheet_to_played_unplayed(&game_log, &schedule);
-    let max_date = played.iter().map(|g| g.completion_date).max();
-    let min_date = played.iter().map(|g| g.completion_date).min();
+    let max_date = played.iter().map(|g| g.completion_date).max().unwrap();
+    let min_date = played.iter().map(|g| g.completion_date).min().unwrap();
     let mut current_date = max_date;
     let mut div_contenders: HashMap<String, ContentionStatus> = HashMap::new();
     let mut tomorrows_div_contenders: HashMap<String, ContentionStatus>;
     let mut tomorrows_standings: Vec<(String, Record)>;
 
-    /*
     while (current_date > min_date) && (div_contenders.len() < teams.len()) {
-
+        println!("Starting analysis of {current_date:?}");
+        div_contenders = division_contenders(&played, &unplayed, &teams, &current_date);
+        current_date = current_date.pred();
     }
-    */
 }
