@@ -50,6 +50,7 @@ pub struct SeasonParameters {
     pub wild_card_count: u32,
     pub winners_per_division: u32,
     pub special_message: Option<String>,
+    pub use_winning_percentage: bool,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -385,7 +386,6 @@ pub fn get_season_lengths(
 
 #[derive(PartialEq)]
 pub enum ContentionStatus {
-    Eliminated,
     Ambiguous,
     InContention,
 }
@@ -394,9 +394,11 @@ pub fn division_contenders(
     played: &Vec<PlayedGame>,
     unplayed: &Vec<UnplayedGame>,
     teams: &HashMap<String, TeamInfo>,
+    season_parameters: &SeasonParameters,
     current_date: &NaiveDate,
 ) -> HashMap<String, ContentionStatus> {
     let mut contenders: HashMap<String, ContentionStatus> = HashMap::new();
+    let current_standings = calculate_standings(played, Some(*current_date));
     contenders
 }
 
@@ -413,8 +415,9 @@ pub fn run_1999() {
         winners_per_division: 1,
         wild_card_count: 1,
         special_message: None,
+        use_winning_percentage: false,
     };
-    if let Some(special_message) = params.special_message {
+    if let Some(ref special_message) = params.special_message {
         println!("{}", special_message);
     }
     println!("This season has {} teams.", teams.len());
@@ -434,9 +437,24 @@ pub fn run_1999() {
     let mut tomorrows_div_contenders: HashMap<String, ContentionStatus>;
     let mut tomorrows_standings: Vec<(String, Record)>;
 
-    while (current_date > min_date) && (div_contenders.len() < teams.len()) {
+    while (current_date >= min_date) && (div_contenders.len() < teams.len()) {
         println!("Starting analysis of {current_date:?}");
-        div_contenders = division_contenders(&played, &unplayed, &teams, &current_date);
-        current_date = current_date.pred();
+        let standings = calculate_standings(&played, Some(current_date));
+        let max_wins: HashMap<String, u32> = if params.use_winning_percentage {
+            panic!("use_winning_percentage doesn't work yet.")
+        } else {
+            standings
+                .iter()
+                .map(|(team, record)| {
+                    let info = teams.get(team).unwrap();
+                    let length = season_lengths.get(&info.league).unwrap();
+                    let losses: u32 = record.losses;
+                    (team.clone(), length - losses)
+                })
+                .collect()
+        };
+        let div_contenders =
+            division_contenders(&played, &unplayed, &teams, &params, &current_date);
+        current_date = current_date.pred_opt().unwrap();
     }
 }
