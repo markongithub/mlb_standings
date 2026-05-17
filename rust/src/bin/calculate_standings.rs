@@ -1,7 +1,9 @@
 use std::process;
 
 use clap::Parser;
-use mlb_standings::{calculate_standings, game_log_to_played, parse_game_log};
+use mlb_standings::{
+    calculate_standings, game_log_to_played, parse_game_log, parse_retrosheet_date,
+};
 
 #[derive(Parser)]
 #[command(about = "Compute W/L standings from a Retrosheet game log (GL*.TXT).")]
@@ -26,11 +28,20 @@ fn main() {
         }
     };
 
-    let through_date = args.through.as_deref();
+    let through_date = match args.through.as_deref() {
+        None => None,
+        Some(s) => match parse_retrosheet_date(s) {
+            Ok(d) => Some(d),
+            Err(e) => {
+                eprintln!("Error parsing --through date: {e}");
+                process::exit(1);
+            }
+        },
+    };
     let standings = calculate_standings(&games, through_date);
 
     if let Some(d) = through_date {
-        println!("Standings through {d}:");
+        println!("Standings through {}:", d.format("%Y%m%d"));
     }
     println!("{:<6} {:>4} {:>4} {:>7}", "Team", "W", "L", "Pct");
     println!("{}", "-".repeat(25));

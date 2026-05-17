@@ -16,5 +16,6 @@ name = "run_1999"
 path = "src/bin/run_1999.rs"
 
 [dependencies]
+chrono = { version = "0.4", default-features = false, features = ["std"] }
 clap = { version = "4", features = ["derive"] }
 csv = "1"

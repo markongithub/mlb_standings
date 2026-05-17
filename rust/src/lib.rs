@@ -4,7 +4,18 @@ use std::collections::HashMap;
 use std::error::Error;
 use std::fs::File;
 
+use chrono::NaiveDate;
 use csv::{ReaderBuilder, StringRecord};
+
+/// Parse a Retrosheet date string (`yyyymmdd`, e.g. `19990701`).
+pub fn parse_retrosheet_date(s: &str) -> Result<NaiveDate, Box<dyn Error>> {
+    NaiveDate::parse_from_str(s, "%Y%m%d").map_err(|e| e.into())
+}
+
+/// Retrosheet completion field may include extra data after a comma; only the date prefix counts.
+fn completion_date_from_info(s: &str) -> &str {
+    s.split(',').next().unwrap_or("")
+}
 
 fn field(row: &StringRecord, idx: usize) -> String {
     row.get(idx).unwrap_or("").to_string()
@@ -41,15 +52,16 @@ pub struct SeasonParameters {
     pub special_message: Option<String>,
 }
 
-#[derive(PartialEq)]
+#[derive(Debug, Clone, PartialEq)]
 pub enum Outcome {
     HomeWon,
     VisitorWon,
     Tie,
 }
 
+#[derive(Debug, Clone)]
 pub struct PlayedGame {
-    pub completion_date: String,
+    pub completion_date: NaiveDate,
     pub home: String,
     pub visitor: String,
     pub outcome: Outcome,
@@ -83,7 +95,7 @@ pub fn parse_game_log(path: &str) -> Result<Vec<LoggedGame>, Box<dyn Error>> {
             home_score: parse_u32(&row, 10).ok_or("missing home score")?,
             length_outs: parse_u32(&row, 11),
             day_night: field(&row, 12),
-            completion_date: field(&row, 13),
+            completion_date: completion_date_from_info(&field(&row, 13)).to_string(),
             forfeit: field(&row, 14),
         });
     }
@@ -196,13 +208,13 @@ pub struct Record {
 
 pub fn calculate_standings(
     games: &[PlayedGame],
-    through_date: Option<&str>,
+    through_date: Option<NaiveDate>,
 ) -> Vec<(String, Record)> {
     let mut standings: HashMap<String, Record> = HashMap::new();
 
     for game in games {
         if let Some(cutoff) = through_date {
-            if game.completion_date.as_str() > cutoff {
+            if game.completion_date > cutoff {
                 continue;
             }
         }
@@ -247,13 +259,15 @@ pub fn game_log_to_played(game_log: &Vec<LoggedGame>) -> Vec<PlayedGame> {
         if outcome == Outcome::Tie {
             continue;
         }; // not sure about this
-        let completion_date = if logged.completion_date != "" {
-            logged.completion_date.clone()
+        let completion_date_str = if logged.completion_date.is_empty() {
+            logged.date.as_str()
         } else {
-            logged.date.clone()
+            logged.completion_date.as_str()
         };
+        let completion_date = parse_retrosheet_date(completion_date_str)
+            .unwrap_or_else(|e| panic!("invalid completion date {completion_date_str:?}: {e}"));
         played.push(PlayedGame {
-            completion_date: completion_date,
+            completion_date,
             outcome: outcome,
             home: logged.home.clone(),
             visitor: logged.visitor.clone(),
@@ -403,9 +417,9 @@ pub fn run_1999() {
         println!("The {league} has {games} games per team.");
     }
     let (played, unplayed) = retrosheet_to_played_unplayed(&game_log, &schedule);
-    let max_date = played.iter().max_by_key(|g| g.completion_date.clone());
-    let min_date = played.iter().min_by_key(|g| g.completion_date.clone());
-    let mut current_date = max_date.clone();
+    let max_date = played.iter().map(|g| g.completion_date).max();
+    let min_date = played.iter().map(|g| g.completion_date).min();
+    let mut current_date = max_date;
     let mut div_contenders: HashMap<String, ContentionStatus> = HashMap::new();
     let mut tomorrows_div_contenders: HashMap<String, ContentionStatus>;
     let mut tomorrows_standings: Vec<(String, Record)>;
