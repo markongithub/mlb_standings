@@ -41,6 +41,25 @@ pub struct SeasonParameters {
     pub winners_per_division: u32,
 }
 
+#[derive(PartialEq)]
+enum Outcome {
+    HomeWon,
+    VisitorWon,
+    Tie,
+}
+
+pub struct PlayedGame {
+    pub completion_date: String,
+    pub home: String,
+    pub visitor: String,
+    pub outcome: Outcome,
+}
+
+pub struct UnplayedGame {
+    pub home: String,
+    pub visitor: String,
+}
+
 pub fn parse_game_log(path: &str) -> Result<Vec<LoggedGame>, Box<dyn Error>> {
     let mut games = Vec::new();
     let mut rdr = ReaderBuilder::new()
@@ -204,4 +223,42 @@ pub fn calculate_standings(games: &[LoggedGame], through_date: Option<&str>) -> 
     }
 
     standings.into_iter().collect()
+}
+
+pub fn is_tiebreaker(_game: &LoggedGame) -> bool {
+    false
+}
+
+pub fn retrosheet_to_played_unplayed(game_log: &Vec<LoggedGame>, schedule: &Vec<ScheduledGame>, year: &u32) -> (Vec<PlayedGame>, Vec<UnplayedGame>) {
+    let mut played = Vec::new();
+    for logged in game_log {
+        if is_tiebreaker(logged) {continue};
+
+        let outcome = if logged.forfeit == "H" { Outcome::HomeWon }
+        else if logged.forfeit == "V" { Outcome::VisitorWon }
+        else if logged.visitor_score > logged.home_score { Outcome::VisitorWon }
+        else if logged.home_score > logged.visitor_score { Outcome::HomeWon }
+        else { Outcome::Tie };
+
+        if (outcome == Outcome::Tie) { continue }; // not sure about this
+        let completion_date = if logged.completion != "" {logged.completion.clone()} else { logged.date.clone() };
+        played.push(PlayedGame {
+            completion_date: completion_date,
+            outcome: outcome,
+            home: logged.home.clone(),
+            visitor: logged.visitor.clone(),
+
+        });
+    }
+    let mut unplayed = Vec::new();
+    for scheduled in schedule {
+        if scheduled.makeup_date.starts_with("not") || scheduled.postponement.contains("No makeup") {
+            unplayed.push(UnplayedGame {
+                home: scheduled.home.clone(),
+                visitor: scheduled.visitor.clone(),
+            });
+    }
+        println!("there was a scheduled game with home team {0}", scheduled.home)
+    };
+    (played, unplayed)
 }
