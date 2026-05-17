@@ -42,7 +42,7 @@ pub struct SeasonParameters {
 }
 
 #[derive(PartialEq)]
-enum Outcome {
+pub enum Outcome {
     HomeWon,
     VisitorWon,
     Tie,
@@ -233,7 +233,6 @@ pub fn is_tiebreaker(_game: &LoggedGame) -> bool {
 pub fn retrosheet_to_played_unplayed(
     game_log: &Vec<LoggedGame>,
     schedule: &Vec<ScheduledGame>,
-    year: &u32,
 ) -> (Vec<PlayedGame>, Vec<UnplayedGame>) {
     let mut played = Vec::new();
     for logged in game_log {
@@ -331,8 +330,8 @@ pub fn teams_for_year(current_names: &Vec<NicknameRow>, year: &u32) -> HashMap<S
 }
 
 pub fn run_1999() {
-    let game_log = parse_game_log("../non_git_data/retrosheet_2022/gl1999.txt").unwrap();
-    let schedule = parse_schedule("../non_git_data/retrosheet_2022/1999SKED.TXT").unwrap();
+    let _game_log = parse_game_log("../non_git_data/retrosheet_2022/gl1999.txt").unwrap();
+    let _schedule = parse_schedule("../non_git_data/retrosheet_2022/1999SKED.TXT").unwrap();
     let current_names =
         parse_current_names("../non_git_data/retrosheet_2022/CurrentNames.csv").unwrap();
     let teams = teams_for_year(&current_names, &1999);
