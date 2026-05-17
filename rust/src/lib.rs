@@ -210,7 +210,7 @@ pub struct Record {
 pub fn calculate_standings(
     games: &[PlayedGame],
     through_date: Option<NaiveDate>,
-) -> Vec<(String, Record)> {
+) -> HashMap<String, Record> {
     let mut standings: HashMap<String, Record> = HashMap::new();
 
     for game in games {
@@ -230,7 +230,7 @@ pub fn calculate_standings(
         // If all of these conditions fail it could be a tie so we just don't count it in the standings. We might want to do something with ties later on.
     }
 
-    standings.into_iter().collect()
+    standings
 }
 
 pub fn is_tiebreaker(game: &LoggedGame) -> bool {
@@ -391,14 +391,13 @@ pub enum ContentionStatus {
 }
 
 pub fn division_contenders(
-    played: &Vec<PlayedGame>,
+    standings: &HashMap<String, Record>,
     unplayed: &Vec<UnplayedGame>,
     teams: &HashMap<String, TeamInfo>,
     season_parameters: &SeasonParameters,
     current_date: &NaiveDate,
 ) -> HashMap<String, ContentionStatus> {
     let mut contenders: HashMap<String, ContentionStatus> = HashMap::new();
-    let current_standings = calculate_standings(played, Some(*current_date));
     contenders
 }
 
@@ -454,7 +453,7 @@ pub fn run_1999() {
                 .collect()
         };
         let div_contenders =
-            division_contenders(&played, &unplayed, &teams, &params, &current_date);
+            division_contenders(&standings, &unplayed, &teams, &params, &current_date);
         current_date = current_date.pred_opt().unwrap();
     }
 }

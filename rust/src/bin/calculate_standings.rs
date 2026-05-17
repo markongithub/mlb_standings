@@ -45,7 +45,7 @@ fn main() {
     }
     println!("{:<6} {:>4} {:>4} {:>7}", "Team", "W", "L", "Pct");
     println!("{}", "-".repeat(25));
-    for (name, rec) in &standings {
+    for (name, rec) in &standings.iter() {
         let pct = rec.wins as f64 / (rec.wins + rec.losses) as f64;
         println!("{:<6} {:>4} {:>4} {:>7.3}", name, rec.wins, rec.losses, pct);
     }
