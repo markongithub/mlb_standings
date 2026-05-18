@@ -544,7 +544,13 @@ pub fn check_internal_matchups(
                         .unwrap_or(0);
                 total_matchups += pair_matchups;
                 if total_matchups > subset_allowable_wins {
-                    return MatchupsResult::Bad(format!("{} can only allow {:?} to win {} total games but they have {} games left against each other.", team, subset, subset_allowable_wins, total_matchups));
+                    let mut printable_subset = subset.clone();
+                    printable_subset.sort();
+                    return MatchupsResult::Bad(
+                        str::replace(
+                        &format!("{} can only allow {:?} to win {} total games but they have {} games left against each other.", team, printable_subset, subset_allowable_wins, total_matchups), 
+                        "\"", 
+                        "'"));
                 }
             }
         }
@@ -643,6 +649,12 @@ pub fn format_division_elimination(
     format!("The {display_name} were eliminated from the {division} title on {tomorrows_date_string} with {games_to_go} games left to play.")
 }
 
+fn iter_sorted<T: Ord>(iter: impl Iterator<Item = T>) -> impl Iterator<Item = T> {
+    let mut sorted: Vec<T> = iter.collect();
+    sorted.sort();
+    sorted.into_iter()
+}
+
 pub fn run_1999() {
     let year = 1999;
     let game_log =
@@ -668,7 +680,8 @@ pub fn run_1999() {
         params.winners_per_division, params.wild_card_count
     );
     let season_lengths = get_season_lengths(&schedule, &teams);
-    for (league, games) in season_lengths.iter() {
+
+    for (league, games) in iter_sorted(season_lengths.iter()) {
         println!("The {league} has {games} games per team.");
     }
     let (played, unplayed) = retrosheet_to_played_unplayed(&game_log, &schedule);
@@ -718,8 +731,7 @@ pub fn run_1999() {
                     eliminated_teams.push(team.clone());
                 }
             }
-            eliminated_teams.sort();
-            for team in eliminated_teams {
+            for team in iter_sorted(eliminated_teams.iter()) {
                 println!(
                     "{}",
                     format_division_elimination(
