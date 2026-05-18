@@ -1,11 +1,11 @@
 //! Shared Retrosheet parsers and standings helpers. Add more binaries under `src/bin/` that `use calculate_standings::…`.
 
+use chrono::NaiveDate;
+use csv::{ReaderBuilder, StringRecord};
+use itertools::Itertools;
 use std::collections::HashMap;
 use std::error::Error;
 use std::fs::File;
-
-use chrono::NaiveDate;
-use csv::{ReaderBuilder, StringRecord};
 
 /// Parse a Retrosheet date string (`yyyymmdd`, e.g. `19990701`).
 pub fn parse_retrosheet_date(s: &str) -> Result<NaiveDate, Box<dyn Error>> {
@@ -216,7 +216,7 @@ pub fn calculate_standings(
     let mut standings: HashMap<String, Record> = HashMap::new();
 
     if let Some(teams) = teams {
-        for (team, info) in teams.iter() {
+        for (team, _info) in teams.iter() {
             standings.insert(team.clone(), Record { wins: 0, losses: 0 });
         }
     }
@@ -402,7 +402,7 @@ pub fn division_contenders(
     season_parameters: &SeasonParameters,
     standings: &HashMap<String, Record>,
     max_wins: &HashMap<String, u32>,
-    remaining_matchups: &HashMap<(String, String), u32>,
+    _remaining_matchups: &HashMap<(String, String), u32>,
 ) -> HashMap<String, ContentionStatus> {
     let mut standings_by_division: HashMap<String, Vec<(String, Record)>> = HashMap::new();
     for (team, record) in standings.iter() {
@@ -417,14 +417,14 @@ pub fn division_contenders(
 
     for (_division, standings) in standings_by_division.iter() {
         // standings.sort_by_key(|(_, record)| record.wins);
-        for (i, (team, record)) in standings.iter().enumerate() {
+        for (i, (team, _record)) in standings.iter().enumerate() {
             let mut teams_i_cant_catch = 0;
             let mut teams_i_can_only_tie = 0;
             let my_max_wins = max_wins.get(team).unwrap();
             //            if team == "MIL" {
             //                println!("Milwaukee's my_max_wins: {}", my_max_wins);//
             //            }
-            for (j, (other_team, other_record)) in standings.iter().enumerate() {
+            for (j, (_other_team, other_record)) in standings.iter().enumerate() {
                 if i == j {
                     continue;
                 }
@@ -460,8 +460,87 @@ pub fn division_contenders(
     }
     // let mut contenders: HashMap<String, ContentionStatus> = HashMap::new();
 
-    // for (team, status) in naive_contenders.iter() {}
+    //    for (team, status) in naive_contenders.iter() {
+    //    }
     naive_contenders
+}
+
+#[derive(Debug, Clone)]
+pub enum MatchupsResult {
+    Okay,
+    Bad(String),
+}
+
+pub fn check_internal_matchups(
+    remaining_matchups: &HashMap<(String, String), u32>,
+    standings: &HashMap<String, Record>,
+    team: &String,
+    max_wins: &u32,
+    rivals: &Vec<String>,
+) -> MatchupsResult {
+    let mut allowable_wins: HashMap<String, u32> = HashMap::new();
+    for rival in rivals {
+        let rival_wins = standings.get(rival).unwrap().wins;
+        let value = *max_wins - rival_wins;
+        if rival_wins > *max_wins {
+            panic!(
+                "{} has max_wins of {} but {} has {} wins. How did we get here?",
+                team, max_wins, rival, rival_wins
+            );
+        }
+        allowable_wins.insert(rival.clone(), value);
+    }
+
+    for subset_size in 2..=rivals.len() {
+        let subsets = rivals.into_iter().combinations(subset_size);
+        for subset in subsets {
+            let subset_clone_1 = subset.clone();
+            let subset_allowable_wins = subset_clone_1
+                .into_iter()
+                .map(|rival| allowable_wins.get(rival).unwrap())
+                .sum();
+            let mut total_matchups = 0;
+            let subset_clone_2 = subset.clone();
+            for pair in subset_clone_2.into_iter().combinations(2) {
+                let pair_matchups =
+                    get_alphabetical(remaining_matchups, pair[0].clone(), pair[1].clone())
+                        .unwrap_or(0);
+                total_matchups += pair_matchups;
+                if total_matchups > subset_allowable_wins {
+                    return MatchupsResult::Bad(format!("{} can only allow {:?} to win {} total games but they have {} games left against each other.", team, subset, subset_allowable_wins, total_matchups));
+                }
+            }
+        }
+    }
+    MatchupsResult::Okay
+}
+
+pub fn increment_alphabetical(
+    hmap: &mut HashMap<(String, String), u32>,
+    key1: String,
+    key2: String,
+) {
+    let alpha_pair = if key1 < key2 {
+        (key1.clone(), key2.clone())
+    } else {
+        (key2.clone(), key1.clone())
+    };
+    hmap.entry(alpha_pair)
+        .and_modify(|count| *count += 1)
+        .or_insert(1);
+}
+
+pub fn get_alphabetical(
+    hmap: &HashMap<(String, String), u32>,
+    key1: String,
+    key2: String,
+) -> Option<u32> {
+    let alpha_pair = if key1 < key2 {
+        (key1.clone(), key2.clone())
+    } else {
+        (key2.clone(), key1.clone())
+    };
+    hmap.get(&alpha_pair).copied()
 }
 
 pub fn remaining_matchups_after_date(
@@ -472,27 +551,19 @@ pub fn remaining_matchups_after_date(
     let mut remaining_matchups: HashMap<(String, String), u32> = HashMap::new();
     for game in played {
         if game.completion_date > *date {
-            let alpha_pair = if game.home < game.visitor {
-                (game.home.clone(), game.visitor.clone())
-            } else {
-                (game.visitor.clone(), game.home.clone())
-            };
-            remaining_matchups
-                .entry(alpha_pair)
-                .and_modify(|count| *count += 1)
-                .or_insert(1);
+            increment_alphabetical(
+                &mut remaining_matchups,
+                game.home.clone(),
+                game.visitor.clone(),
+            );
         }
     }
     for game in unplayed {
-        let alpha_pair = if game.home < game.visitor {
-            (game.home.clone(), game.visitor.clone())
-        } else {
-            (game.visitor.clone(), game.home.clone())
-        };
-        remaining_matchups
-            .entry(alpha_pair)
-            .and_modify(|count| *count += 1)
-            .or_insert(1);
+        increment_alphabetical(
+            &mut remaining_matchups,
+            game.home.clone(),
+            game.visitor.clone(),
+        );
     }
     remaining_matchups
 }
@@ -552,8 +623,8 @@ pub fn run_1999() {
     let min_date = played.iter().map(|g| g.completion_date).min().unwrap();
     let mut current_date = max_date;
     let mut div_contenders: HashMap<String, ContentionStatus> = HashMap::new();
-    let mut tomorrows_div_contenders: HashMap<String, ContentionStatus>;
-    let mut tomorrows_standings: Vec<(String, Record)>;
+    // let mut tomorrows_div_contenders: HashMap<String, ContentionStatus>;
+    // let mut tomorrows_standings: Vec<(String, Record)>;
 
     while (current_date >= min_date) && (div_contenders.len() < teams.len()) {
         println!("Starting analysis of {current_date:?}");
@@ -565,6 +636,7 @@ pub fn run_1999() {
             params.use_winning_percentage,
         );
         let remaining_matchups = remaining_matchups_after_date(&played, &unplayed, &current_date);
+        println!("remaining_matchups: {:?}", remaining_matchups);
         div_contenders =
             division_contenders(&teams, &params, &standings, &max_wins, &remaining_matchups);
         println!(

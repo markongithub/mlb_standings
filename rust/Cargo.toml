@@ -19,3 +19,4 @@ path = "src/bin/run_1999.rs"
 chrono = { version = "0.4", default-features = false, features = ["std"] }
 clap = { version = "4", features = ["derive"] }
 csv = "1"
+itertools = "0.14.0"
