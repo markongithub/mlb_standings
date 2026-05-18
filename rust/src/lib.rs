@@ -391,7 +391,7 @@ pub fn get_season_lengths(
     games_by_league
 }
 
-#[derive(PartialEq, Debug)]
+#[derive(PartialEq, Debug, Clone)]
 pub enum ContentionStatus {
     Ambiguous,
     InContention,
@@ -402,7 +402,8 @@ pub fn division_contenders(
     season_parameters: &SeasonParameters,
     standings: &HashMap<String, Record>,
     max_wins: &HashMap<String, u32>,
-    _remaining_matchups: &HashMap<(String, String), u32>,
+    remaining_matchups: &HashMap<(String, String), u32>,
+    date: &String,
 ) -> HashMap<String, ContentionStatus> {
     let mut standings_by_division: HashMap<String, Vec<(String, Record)>> = HashMap::new();
     for (team, record) in standings.iter() {
@@ -421,13 +422,23 @@ pub fn division_contenders(
             let mut teams_i_cant_catch = 0;
             let mut teams_i_can_only_tie = 0;
             let my_max_wins = max_wins.get(team).unwrap();
-            //            if team == "MIL" {
-            //                println!("Milwaukee's my_max_wins: {}", my_max_wins);//
-            //            }
+            /*
+            if team == "MIL" {
+                println!("Milwaukee's my_max_wins: {}", my_max_wins); //
+            }
+            */
             for (j, (_other_team, other_record)) in standings.iter().enumerate() {
                 if i == j {
                     continue;
                 }
+                /*
+                if team == "MIL" {
+                    println!(
+                        "Milwaukee's division rival {} has {} wins.",
+                        _other_team, other_record.wins
+                    );
+                }
+                */
                 if other_record.wins > *my_max_wins {
                     teams_i_cant_catch += 1;
                     if teams_i_cant_catch >= season_parameters.winners_per_division {
@@ -435,10 +446,12 @@ pub fn division_contenders(
                     }
                 } else if other_record.wins == *my_max_wins {
                     teams_i_can_only_tie += 1;
-                    if teams_i_can_only_tie + teams_i_cant_catch
-                        >= season_parameters.winners_per_division
-                    {
-                        break;
+                    if !season_parameters.ties_ok {
+                        if teams_i_can_only_tie + teams_i_cant_catch
+                            >= season_parameters.winners_per_division
+                        {
+                            break;
+                        }
                     }
                 }
             }
@@ -453,16 +466,40 @@ pub fn division_contenders(
             }
         }
     }
-    let mut keys: Vec<_> = naive_contenders.keys().collect();
-    keys.sort();
-    for key in keys {
-        println!("{} is naively {:?}", key, naive_contenders[key]);
-    }
-    // let mut contenders: HashMap<String, ContentionStatus> = HashMap::new();
+    // let mut keys: Vec<_> = naive_contenders.keys().collect();
+    // keys.sort();
+    // for key in keys {
+    //     println!("{} is naively {:?}", key, naive_contenders[key]);
+    // }
+    let mut contenders: HashMap<String, ContentionStatus> = HashMap::new();
 
-    //    for (team, status) in naive_contenders.iter() {
-    //    }
-    naive_contenders
+    for (team, _status) in naive_contenders.iter() {
+        let this_division = &teams.get(&team.clone()).unwrap().division;
+        let rivals = standings_by_division
+            .get(&this_division.clone())
+            .unwrap()
+            .iter()
+            .map(|(rival, _record)| rival.clone())
+            .filter(|rival| rival != team)
+            .collect();
+        match check_internal_matchups(
+            remaining_matchups,
+            standings,
+            team,
+            max_wins.get(team).unwrap(),
+            &rivals,
+        ) {
+            MatchupsResult::Okay => {
+                contenders.insert(team.clone(), ContentionStatus::InContention);
+            }
+            MatchupsResult::Bad(s) => {
+                println!("{}", s);
+                let display_name = teams.get(team).unwrap().display_name.clone();
+                println!("It looked like the {} were in contention after {} but the remaining intra-division games ruled them out.", display_name, date);
+            }
+        }
+    }
+    contenders
 }
 
 #[derive(Debug, Clone)]
@@ -481,13 +518,13 @@ pub fn check_internal_matchups(
     let mut allowable_wins: HashMap<String, u32> = HashMap::new();
     for rival in rivals {
         let rival_wins = standings.get(rival).unwrap().wins;
-        let value = *max_wins - rival_wins;
         if rival_wins > *max_wins {
             panic!(
                 "{} has max_wins of {} but {} has {} wins. How did we get here?",
                 team, max_wins, rival, rival_wins
             );
         }
+        let value = *max_wins - rival_wins;
         allowable_wins.insert(rival.clone(), value);
     }
 
@@ -590,6 +627,22 @@ pub fn calculate_max_wins(
     max_wins
 }
 
+pub fn format_division_elimination(
+    teams: &HashMap<String, TeamInfo>,
+    season_lengths: &HashMap<String, u32>,
+    tomorrows_standings: &HashMap<String, Record>,
+    tomorrows_date_string: &String,
+    team: &String,
+) -> String {
+    let team_info = teams.get(team).unwrap();
+    let display_name = &team_info.display_name;
+    let games_to_go = season_lengths.get(&team_info.league).unwrap()
+        - tomorrows_standings.get(team).unwrap().wins
+        - tomorrows_standings.get(team).unwrap().losses;
+    let division = &team_info.division;
+    format!("The {display_name} were eliminated from the {division} title on {tomorrows_date_string} with {games_to_go} games left to play.")
+}
+
 pub fn run_1999() {
     let year = 1999;
     let game_log =
@@ -623,11 +676,13 @@ pub fn run_1999() {
     let min_date = played.iter().map(|g| g.completion_date).min().unwrap();
     let mut current_date = max_date;
     let mut div_contenders: HashMap<String, ContentionStatus> = HashMap::new();
-    // let mut tomorrows_div_contenders: HashMap<String, ContentionStatus>;
-    // let mut tomorrows_standings: Vec<(String, Record)>;
+    let mut tomorrows_div_contenders: HashMap<String, ContentionStatus> = HashMap::new();
+    let mut tomorrows_standings: HashMap<String, Record> = HashMap::new();
+    let mut tomorrows_date_string: String = String::new();
 
     while (current_date >= min_date) && (div_contenders.len() < teams.len()) {
-        println!("Starting analysis of {current_date:?}");
+        let date_string = current_date.format("%Y%m%d").to_string();
+        // println!("Starting analysis of {date_string}");
         let standings = calculate_standings(&played, Some(current_date), Some(&teams));
         let max_wins: HashMap<String, u32> = calculate_max_wins(
             &standings,
@@ -636,14 +691,50 @@ pub fn run_1999() {
             params.use_winning_percentage,
         );
         let remaining_matchups = remaining_matchups_after_date(&played, &unplayed, &current_date);
-        println!("remaining_matchups: {:?}", remaining_matchups);
-        div_contenders =
-            division_contenders(&teams, &params, &standings, &max_wins, &remaining_matchups);
-        println!(
-            "There are {} div_contenders which may or may not be less than {} teams",
-            div_contenders.len(),
-            teams.len()
+        // println!("remaining_matchups: {:?}", remaining_matchups);
+        div_contenders = division_contenders(
+            &teams,
+            &params,
+            &standings,
+            &max_wins,
+            &remaining_matchups,
+            &date_string,
         );
+        // println!(
+        //     "There are {} div_contenders which may or may not be less than {} teams",
+        //     div_contenders.len(),
+        //     teams.len()
+        // );
+        if current_date != max_date {
+            if tomorrows_div_contenders.is_empty() {
+                panic!("tomorrows_div_contenders is empty");
+            }
+            if tomorrows_standings.is_empty() {
+                panic!("tomorrows_standings is empty");
+            }
+            let mut eliminated_teams: Vec<String> = Vec::new();
+            for (team, _status) in div_contenders.iter() {
+                if !tomorrows_div_contenders.contains_key(team) {
+                    eliminated_teams.push(team.clone());
+                }
+            }
+            eliminated_teams.sort();
+            for team in eliminated_teams {
+                println!(
+                    "{}",
+                    format_division_elimination(
+                        &teams,
+                        &season_lengths,
+                        &tomorrows_standings,
+                        &tomorrows_date_string,
+                        &team
+                    )
+                );
+            }
+        }
         current_date = current_date.pred_opt().unwrap();
+        tomorrows_div_contenders = div_contenders.clone();
+        tomorrows_standings = standings.clone();
+        tomorrows_date_string = date_string;
     }
 }
