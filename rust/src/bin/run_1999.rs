@@ -1,5 +1,5 @@
-use mlb_standings::run_1999;
+use mlb_standings::run_one_year_retro;
 
 fn main() {
-    run_1999();
+    run_one_year_retro(&1999);
 }

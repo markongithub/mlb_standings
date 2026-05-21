@@ -784,8 +784,21 @@ fn iter_sorted<T: Ord>(iter: impl Iterator<Item = T>) -> impl Iterator<Item = T>
     sorted.into_iter()
 }
 
-pub fn run_1999() {
-    let year = 1999;
+pub fn parameters_for_year(year: &u32) -> SeasonParameters {
+    if (*year >= 1995) && (*year <= 2010) {
+        SeasonParameters {
+            winners_per_division: 1,
+            wild_card_count: 1,
+            special_message: None,
+            use_winning_percentage: false,
+            ties_ok: true,
+        }
+    } else {
+        panic!("year {} is not supported", year);
+    }
+}
+
+pub fn run_one_year_retro(year: &u32) {
     let game_log =
         parse_game_log(&format!("../non_git_data/retrosheet_2022/gl{year}.txt")).unwrap();
     let schedule =
@@ -793,13 +806,7 @@ pub fn run_1999() {
     let current_names =
         parse_current_names("../non_git_data/retrosheet_2022/CurrentNames.csv").unwrap();
     let teams = teams_for_year(&current_names, &year);
-    let params = SeasonParameters {
-        winners_per_division: 1,
-        wild_card_count: 1,
-        special_message: None,
-        use_winning_percentage: false,
-        ties_ok: true,
-    };
+    let params = parameters_for_year(&year);
     if let Some(ref special_message) = params.special_message {
         println!("{}", special_message);
     }
