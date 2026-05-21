@@ -47,8 +47,8 @@ pub struct LoggedGame {
 
 #[derive(Debug, Clone)]
 pub struct SeasonParameters {
-    pub wild_card_count: u32,
-    pub winners_per_division: u32,
+    pub wild_card_count: usize,
+    pub winners_per_division: usize,
     pub special_message: Option<String>,
     pub use_winning_percentage: bool,
     pub ties_ok: bool,
@@ -419,10 +419,11 @@ pub fn wild_card_contenders(
     for (_league, standings) in standings_by_league.iter() {
         // standings.sort_by_key(|(_, record)| record.wins);
         for (i, (team, _record)) in standings.iter().enumerate() {
-            let mut teams_i_cant_catch = 0;
-            let mut teams_i_can_only_tie = 0;
+            let mut teams_i_cant_catch = Vec::new();
+            let mut teams_i_can_only_tie = Vec::new();
             let my_max_wins = max_wins.get(team).unwrap();
-            let mut ignored_teams_by_division: HashMap<String, u32> = HashMap::new();
+            let mut ignored_teams_by_division: HashMap<String, Vec<String>> = HashMap::new();
+            let _real_rivals: Vec<String> = Vec::new();
             /*
             if team == "MIL" {
                 println!("Milwaukee's my_max_wins: {}", my_max_wins); //
@@ -444,19 +445,19 @@ pub fn wild_card_contenders(
                     let rival_division = teams[other_team].division.clone();
                     let ignored_so_far =
                         ignored_teams_by_division.entry(rival_division).or_default();
-                    if *ignored_so_far < season_parameters.wild_card_count {
-                        *ignored_so_far += 1;
+                    if ignored_so_far.len() < season_parameters.wild_card_count {
+                        ignored_so_far.push(other_team.clone());
                     } else {
-                        teams_i_cant_catch += 1;
-                        if teams_i_cant_catch >= season_parameters.wild_card_count {
+                        teams_i_cant_catch.push(other_team.clone());
+                        if teams_i_cant_catch.len() >= season_parameters.wild_card_count {
                             break;
                         }
                     }
                 } else if other_record.wins == *my_max_wins {
-                    teams_i_can_only_tie += 1;
+                    teams_i_can_only_tie.push(other_team.clone());
                     if !season_parameters.ties_ok {
                         // This is fully non-functional for 2020 and post-2021 seasons but then so is everything I do.
-                        if teams_i_can_only_tie + teams_i_cant_catch
+                        if teams_i_can_only_tie.len() + teams_i_cant_catch.len()
                             >= season_parameters.wild_card_count
                         {
                             break;
@@ -464,9 +465,11 @@ pub fn wild_card_contenders(
                     }
                 }
             }
-            if teams_i_cant_catch + teams_i_can_only_tie < season_parameters.wild_card_count {
+            if teams_i_cant_catch.len() + teams_i_can_only_tie.len()
+                < season_parameters.wild_card_count
+            {
                 naive_contenders.insert(team.clone(), ContentionStatus::InContention);
-            } else if teams_i_cant_catch < season_parameters.wild_card_count {
+            } else if teams_i_cant_catch.len() < season_parameters.wild_card_count {
                 if season_parameters.ties_ok {
                     naive_contenders.insert(team.clone(), ContentionStatus::InContention);
                 } else {
@@ -528,19 +531,20 @@ pub fn division_contenders(
             .push((team.clone(), record.clone()));
     }
     let mut naive_contenders: HashMap<String, ContentionStatus> = HashMap::new();
-
+    let mut real_rivals: HashMap<String, Vec<String>> = HashMap::new();
     for (_division, standings) in standings_by_division.iter() {
         // standings.sort_by_key(|(_, record)| record.wins);
-        for (i, (team, _record)) in standings.iter().enumerate() {
-            let mut teams_i_cant_catch = 0;
-            let mut teams_i_can_only_tie = 0;
+        for (i, (team, record)) in standings.iter().enumerate() {
+            let mut teams_i_cant_catch = Vec::new();
+            let mut teams_i_can_only_tie = Vec::new();
             let my_max_wins = max_wins.get(team).unwrap();
+            let my_wins = record.wins;
             /*
             if team == "MIL" {
                 println!("Milwaukee's my_max_wins: {}", my_max_wins); //
             }
             */
-            for (j, (_other_team, other_record)) in standings.iter().enumerate() {
+            for (j, (other_team, other_record)) in standings.iter().enumerate() {
                 if i == j {
                     continue;
                 }
@@ -553,24 +557,38 @@ pub fn division_contenders(
                 }
                 */
                 if other_record.wins > *my_max_wins {
-                    teams_i_cant_catch += 1;
-                    if teams_i_cant_catch >= season_parameters.winners_per_division {
+                    teams_i_cant_catch.push(other_team.clone());
+                    if teams_i_cant_catch.len() >= season_parameters.winners_per_division {
                         break;
                     }
                 } else if other_record.wins == *my_max_wins {
-                    teams_i_can_only_tie += 1;
+                    teams_i_can_only_tie.push(other_team.clone());
+                    real_rivals
+                        .entry(team.clone())
+                        .or_default()
+                        .push(other_team.clone());
                     if !season_parameters.ties_ok {
-                        if teams_i_can_only_tie + teams_i_cant_catch
+                        if teams_i_can_only_tie.len() + teams_i_cant_catch.len()
                             >= season_parameters.winners_per_division
                         {
                             break;
                         }
                     }
+                } else if max_wins[other_team] >= my_wins {
+                    real_rivals
+                        .entry(team.clone())
+                        .or_default()
+                        .push(other_team.clone());
                 }
             }
-            if teams_i_cant_catch + teams_i_can_only_tie < season_parameters.winners_per_division {
+            // if !teams_i_cant_catch.is_empty() {
+            //     println!("teams {team} can't catch: {:?}", teams_i_cant_catch);
+            // }
+            if teams_i_cant_catch.len() + teams_i_can_only_tie.len()
+                < season_parameters.winners_per_division
+            {
                 naive_contenders.insert(team.clone(), ContentionStatus::InContention);
-            } else if teams_i_cant_catch < season_parameters.winners_per_division {
+            } else if teams_i_cant_catch.len() < season_parameters.winners_per_division {
                 if season_parameters.ties_ok {
                     naive_contenders.insert(team.clone(), ContentionStatus::InContention);
                 } else {
