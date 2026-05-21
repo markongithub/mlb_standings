@@ -12,8 +12,8 @@ name = "calculate_standings"
 path = "src/bin/calculate_standings.rs"
 
 [[bin]]
-name = "run_1999"
-path = "src/bin/run_1999.rs"
+name = "run_one_year_retro"
+path = "src/bin/run_one_year_retro.rs"
 
 [dependencies]
 chrono = { version = "0.4", default-features = false, features = ["std"] }
