@@ -605,20 +605,16 @@ pub fn division_contenders(
     let mut contenders: HashMap<String, ContentionStatus> = HashMap::new();
 
     for (team, _status) in naive_contenders.iter() {
-        let this_division = &teams.get(&team.clone()).unwrap().division;
-        let rivals = standings_by_division
-            .get(&this_division.clone())
-            .unwrap()
-            .iter()
-            .map(|(rival, _record)| rival.clone())
-            .filter(|rival| rival != team)
-            .collect();
+        if !real_rivals.contains_key(team) {
+            contenders.insert(team.clone(), ContentionStatus::InContention);
+            continue;
+        }
         match check_internal_matchups(
             remaining_matchups,
             standings,
             team,
-            max_wins.get(team).unwrap(),
-            &rivals,
+            &max_wins[team],
+            &real_rivals[team],
             &(season_parameters.winners_per_division as usize),
         ) {
             MatchupsResult::Okay => {
