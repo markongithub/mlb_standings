@@ -122,6 +122,8 @@ pub struct ScheduledGame {
     pub makeup_date: String,
 }
 
+const SCHEDULE_COLUMNS: usize = 12;
+
 pub fn parse_schedule(path: &str) -> Result<Vec<ScheduledGame>, Box<dyn Error>> {
     let mut games = Vec::new();
     let mut rdr = ReaderBuilder::new()
@@ -130,6 +132,10 @@ pub fn parse_schedule(path: &str) -> Result<Vec<ScheduledGame>, Box<dyn Error>> 
 
     for result in rdr.records() {
         let row = result?;
+        // Skip trailing DOS EOF (`\x1a`), blank lines, and other junk after the last game.
+        if row.len() < 2 {
+            continue;
+        }
 
         games.push(ScheduledGame {
             date: field(&row, 0),
@@ -378,7 +384,7 @@ pub fn get_season_lengths(
             Some(league_games) => {
                 if league_games != games {
                     panic!(
-                        "Uh oh, some teams in the {} had {} games and others had {}.",
+                        "Uh oh, some teams in the {} had {} scheduled games and others had {}.",
                         league, league_games, games
                     )
                 }
@@ -483,34 +489,35 @@ pub fn wild_card_contenders(
     // for key in keys {
     //     println!("{} is naively {:?}", key, naive_contenders[key]);
     // }
-    let mut contenders: HashMap<String, ContentionStatus> = HashMap::new();
+    naive_contenders
+    // let mut contenders: HashMap<String, ContentionStatus> = HashMap::new();
 
-    for (team, _status) in naive_contenders.iter() {
-        let this_league = teams[team].league.clone();
-        let rivals = standings_by_league[&this_league]
-            .iter()
-            .map(|(rival, _record)| rival.clone())
-            .filter(|rival| rival != team)
-            .collect();
-        match check_internal_matchups(
-            remaining_matchups,
-            standings,
-            team,
-            max_wins.get(team).unwrap(),
-            &rivals,
-            &(season_parameters.wild_card_count as usize),
-        ) {
-            MatchupsResult::Okay => {
-                contenders.insert(team.clone(), ContentionStatus::InContention);
-            }
-            MatchupsResult::Bad(s) => {
-                println!("{}", s);
-                let display_name = teams.get(team).unwrap().display_name.clone();
-                println!("It looked like the {} were in contention after {} but the remaining intra-division games ruled them out.", display_name, date);
-            }
-        }
-    }
-    contenders
+    // for (team, _status) in naive_contenders.iter() {
+    //     let this_league = teams[team].league.clone();
+    //     let rivals = standings_by_league[&this_league]
+    //         .iter()
+    //         .map(|(rival, _record)| rival.clone())
+    //         .filter(|rival| rival != team)
+    //         .collect();
+    //     match check_internal_matchups(
+    //         remaining_matchups,
+    //         standings,
+    //         team,
+    //         max_wins.get(team).unwrap(),
+    //         &rivals,
+    //         &(season_parameters.wild_card_count as usize),
+    //     ) {
+    //         MatchupsResult::Okay => {
+    //             contenders.insert(team.clone(), ContentionStatus::InContention);
+    //         }
+    //         MatchupsResult::Bad(s) => {
+    //             println!("{}", s);
+    //             let display_name = teams.get(team).unwrap().display_name.clone();
+    //             println!("It looked like the {} were in contention after {} but the remaining intra-division games ruled them out.", display_name, date);
+    //         }
+    //     }
+    // }
+    // contenders
 }
 
 pub fn division_contenders(
@@ -778,6 +785,22 @@ pub fn format_division_elimination(
     format!("The {display_name} were eliminated from the {division} title on {tomorrows_date_string} with {games_to_go} games left to play.")
 }
 
+pub fn format_wild_card_elimination(
+    teams: &HashMap<String, TeamInfo>,
+    season_lengths: &HashMap<String, u32>,
+    tomorrows_standings: &HashMap<String, Record>,
+    tomorrows_date_string: &String,
+    team: &String,
+) -> String {
+    let team_info = teams.get(team).unwrap();
+    let display_name = &team_info.display_name;
+    let games_to_go = season_lengths.get(&team_info.league).unwrap()
+        - tomorrows_standings.get(team).unwrap().wins
+        - tomorrows_standings.get(team).unwrap().losses;
+    let league = &team_info.league;
+    format!("The {display_name} were eliminated from {league} wildcard contention on {tomorrows_date_string} with {games_to_go} games left to play.")
+}
+
 fn iter_sorted<T: Ord>(iter: impl Iterator<Item = T>) -> impl Iterator<Item = T> {
     let mut sorted: Vec<T> = iter.collect();
     sorted.sort();
@@ -826,6 +849,7 @@ pub fn run_one_year_retro(year: &u32) {
     let mut current_date = max_date;
     let mut div_contenders: HashMap<String, ContentionStatus> = HashMap::new();
     let mut tomorrows_div_contenders: HashMap<String, ContentionStatus> = HashMap::new();
+    let mut tomorrows_wild_card_contenders: HashMap<String, ContentionStatus> = HashMap::new();
     let mut tomorrows_standings: HashMap<String, Record> = HashMap::new();
     let mut tomorrows_date_string: String = String::new();
 
@@ -854,8 +878,20 @@ pub fn run_one_year_retro(year: &u32) {
         //     div_contenders.len(),
         //     teams.len()
         // );
+        let wild_card_contenders = wild_card_contenders(
+            &teams,
+            &params,
+            &standings,
+            &max_wins,
+            &remaining_matchups,
+            &date_string,
+        );
+
         if current_date != max_date {
             if tomorrows_div_contenders.is_empty() {
+                panic!("tomorrows_div_contenders is empty");
+            }
+            if tomorrows_wild_card_contenders.is_empty() {
                 panic!("tomorrows_div_contenders is empty");
             }
             if tomorrows_standings.is_empty() {
@@ -879,9 +915,28 @@ pub fn run_one_year_retro(year: &u32) {
                     )
                 );
             }
+            eliminated_teams = Vec::new();
+            for (team, _status) in wild_card_contenders.iter() {
+                if !tomorrows_wild_card_contenders.contains_key(team) {
+                    eliminated_teams.push(team.clone());
+                }
+            }
+            for team in iter_sorted(eliminated_teams.iter()) {
+                println!(
+                    "{}",
+                    format_wild_card_elimination(
+                        &teams,
+                        &season_lengths,
+                        &tomorrows_standings,
+                        &tomorrows_date_string,
+                        &team
+                    )
+                );
+            }
         }
         current_date = current_date.pred_opt().unwrap();
         tomorrows_div_contenders = div_contenders.clone();
+        tomorrows_wild_card_contenders = wild_card_contenders.clone();
         tomorrows_standings = standings.clone();
         tomorrows_date_string = date_string;
     }
