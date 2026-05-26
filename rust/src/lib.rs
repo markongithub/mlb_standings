@@ -1,9 +1,11 @@
 //! Shared Retrosheet parsers and standings helpers. Add more binaries under `src/bin/` that `use calculate_standings::…`.
 
 use chrono::NaiveDate;
+use clap::builder::RangedI64ValueParser;
 use csv::{ReaderBuilder, StringRecord};
 use itertools::Itertools;
 use std::collections::HashMap;
+use std::collections::HashSet;
 use std::error::Error;
 use std::fs::File;
 
@@ -424,12 +426,13 @@ pub fn wild_card_contenders(
 
     for (_league, standings) in standings_by_league.iter() {
         // standings.sort_by_key(|(_, record)| record.wins);
-        for (i, (team, _record)) in standings.iter().enumerate() {
+        for (i, (team, record)) in standings.iter().enumerate() {
             let mut teams_i_cant_catch = Vec::new();
             let mut teams_i_can_only_tie = Vec::new();
             let my_max_wins = max_wins.get(team).unwrap();
+            let my_wins = record.wins;
             let mut ignored_teams_by_division: HashMap<String, Vec<String>> = HashMap::new();
-            let _real_rivals: Vec<String> = Vec::new();
+            let mut real_rivals: HashMap<String, HashSet<String>> = HashMap::new();
             /*
             if team == "MIL" {
                 println!("Milwaukee's my_max_wins: {}", my_max_wins); //
@@ -461,6 +464,10 @@ pub fn wild_card_contenders(
                     }
                 } else if other_record.wins == *my_max_wins {
                     teams_i_can_only_tie.push(other_team.clone());
+                    real_rivals
+                        .entry(team.clone())
+                        .or_default()
+                        .insert(other_team.clone());
                     if !season_parameters.ties_ok {
                         // This is fully non-functional for 2020 and post-2021 seasons but then so is everything I do.
                         if teams_i_can_only_tie.len() + teams_i_cant_catch.len()
@@ -469,6 +476,11 @@ pub fn wild_card_contenders(
                             break;
                         }
                     }
+                } else if max_wins[other_team] >= my_wins {
+                    real_rivals
+                        .entry(team.clone())
+                        .or_default()
+                        .insert(other_team.clone());
                 }
             }
             if teams_i_cant_catch.len() + teams_i_can_only_tie.len()
@@ -484,12 +496,13 @@ pub fn wild_card_contenders(
             }
         }
     }
+    naive_contenders
     // let mut keys: Vec<_> = naive_contenders.keys().collect();
     // keys.sort();
     // for key in keys {
     //     println!("{} is naively {:?}", key, naive_contenders[key]);
     // }
-    naive_contenders
+    // So now we have the set of real rivals.
     // let mut contenders: HashMap<String, ContentionStatus> = HashMap::new();
 
     // for (team, _status) in naive_contenders.iter() {
@@ -520,6 +533,27 @@ pub fn wild_card_contenders(
     // contenders
 }
 
+// pub fn recurse_wild_card_scenarios(
+//     teams: &HashMap<String, TeamInfo>,
+//     season_parameters: &SeasonParameters,
+//     standings: &HashMap<String, Record>,
+//     max_wins: &HashMap<String, u32>,
+//     remaining_matchups: &HashMap<(String, String), u32>,
+//     open_division_slots: &HashMap<String, u32>,
+//     rivals: &Vec<String>,
+//     team: &String) -> HashMap<String, ContentionStatus> {
+//         if open_division_slots.is_empty() {
+
+//         check_internal_matchups(
+//             remaining_matchups,
+//             standings,
+//             team,
+//             max_wins.get(team).unwrap(),
+//             &rivals,
+//             &(season_parameters.wild_card_count as usize),
+//         );
+// }}
+
 pub fn division_contenders(
     teams: &HashMap<String, TeamInfo>,
     season_parameters: &SeasonParameters,
@@ -539,11 +573,13 @@ pub fn division_contenders(
     }
     let mut naive_contenders: HashMap<String, ContentionStatus> = HashMap::new();
     let mut real_rivals: HashMap<String, Vec<String>> = HashMap::new();
+    let mut teams_we_cant_catch: HashMap<String, Vec<String>> = HashMap::new();
+    let mut teams_we_can_only_tie: HashMap<String, Vec<String>> = HashMap::new();
     for (_division, standings) in standings_by_division.iter() {
         // standings.sort_by_key(|(_, record)| record.wins);
         for (i, (team, record)) in standings.iter().enumerate() {
-            let mut teams_i_cant_catch = Vec::new();
-            let mut teams_i_can_only_tie = Vec::new();
+            let mut teams_i_cant_catch = teams_we_cant_catch.entry(team.clone()).or_default();
+            let mut teams_i_can_only_tie = teams_we_can_only_tie.entry(team.clone()).or_default();
             let my_max_wins = max_wins.get(team).unwrap();
             let my_wins = record.wins;
             /*
@@ -611,18 +647,20 @@ pub fn division_contenders(
     // }
     let mut contenders: HashMap<String, ContentionStatus> = HashMap::new();
 
-    for (team, _status) in naive_contenders.iter() {
+    for team in iter_sorted(naive_contenders.keys()) {
         if !real_rivals.contains_key(team) {
             contenders.insert(team.clone(), ContentionStatus::InContention);
             continue;
         }
+        let slots_remaining =
+            season_parameters.winners_per_division - teams_we_cant_catch[team].len();
         match check_internal_matchups(
             remaining_matchups,
             standings,
             team,
             &max_wins[team],
             &real_rivals[team],
-            &(season_parameters.winners_per_division as usize),
+            &slots_remaining,
         ) {
             MatchupsResult::Okay => {
                 contenders.insert(team.clone(), ContentionStatus::InContention);
