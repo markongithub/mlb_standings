@@ -954,6 +954,25 @@ pub fn parameters_for_year(year: &u32) -> SeasonParameters {
         panic!("year {} is not supported", year);
     }
 }
+pub fn format_list(strings: &Vec<String>) -> String {
+    match strings.len() {
+        0 => String::new(),
+        1 => strings[0].clone(),
+        2 => strings.join(" and "),
+        _ => {
+            let (last_string, mut all_but_last) = strings.split_last().unwrap();
+            let last_formatted = format!("and {}", last_string);
+            all_but_last.to_vec().push(last_formatted);
+            all_but_last.join(", ")
+        }
+    }
+}
+pub fn format_team_id_list(all_teams: &HashMap<String, TeamInfo>, team_ids: Vec<String>) -> String {
+    let team_names: Vec<String> = iter_sorted(team_ids.iter())
+        .map(|t| format!("the {}", all_teams[t].display_name))
+        .collect();
+    format_list(&team_names)
+}
 
 pub fn run_one_year_retro(year: &u32) {
     let game_log =
@@ -1020,8 +1039,53 @@ pub fn run_one_year_retro(year: &u32) {
             &remaining_matchups,
             &date_string,
         );
+        if current_date == max_date {
+            let mut winners_by_division: HashMap<String, Vec<String>> = HashMap::new();
+            for team in div_contenders.keys() {
+                winners_by_division
+                    .entry(teams[team].division.clone())
+                    .or_default()
+                    .push(team.clone());
+            }
+            for (division, winners) in winners_by_division {
+                if winners.len() > params.winners_per_division {
+                    println!(
+                        "The regular season ended with a tie in the {} between {}.",
+                        division,
+                        format_team_id_list(&teams, winners)
+                    )
+                } else if winners.len() < params.winners_per_division {
+                    panic!(
+                        "Uh I expected {} winners in the {} but I got {:?}",
+                        params.winners_per_division, division, winners
+                    )
+                }
+            }
 
-        if current_date != max_date {
+            let mut wild_cards_by_league: HashMap<String, Vec<String>> = HashMap::new();
+            for team in wild_card_contenders.keys() {
+                if !div_contenders.contains_key(team) {
+                    wild_cards_by_league
+                        .entry(teams[team].league.clone())
+                        .or_default()
+                        .push(team.clone());
+                }
+            }
+            for (league, winners) in wild_cards_by_league {
+                if winners.len() > params.wild_card_count {
+                    println!(
+                        "The regular season ended with a tie for the {} wild card between {}.",
+                        league,
+                        format_team_id_list(&teams, winners)
+                    )
+                } else if winners.len() < params.wild_card_count {
+                    panic!(
+                        "Uh I expected {} wild cards in the {} but I got {:?}",
+                        params.wild_card_count, league, winners
+                    )
+                }
+            }
+        } else {
             if tomorrows_div_contenders.is_empty() {
                 panic!("tomorrows_div_contenders is empty");
             }
