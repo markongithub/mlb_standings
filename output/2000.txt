@@ -25,7 +25,7 @@ The Cincinnati Reds were eliminated from the NLC title on 20000920 with 9 games 
 The Los Angeles Dodgers were eliminated from the NLW title on 20000920 with 9 games left to play.
 KCA can only allow ['BOS', 'CLE'] to win 4 total games but they have 5 games left against each other.
 It looked like the Kansas City Royals were in wildcard contention after 20000918 but the remaining intra-contender games ruled them out.
-TEX can only allow ['CLE', 'TOR'] to win 2 total games but they have 3 games left against each other.
+TEX can only allow ['BOS', 'CLE'] to win 2 total games but they have 5 games left against each other.
 It looked like the Texas Rangers were in wildcard contention after 20000918 but the remaining intra-contender games ruled them out.
 The Colorado Rockies were eliminated from the NLW title on 20000919 with 12 games left to play.
 BAL can only allow ['ANA', 'OAK'] to win 3 total games but they have 4 games left against each other.

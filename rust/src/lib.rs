@@ -773,6 +773,10 @@ pub enum MatchupsResult {
     Bad(String),
 }
 
+pub fn sum_of_wins(standings: &HashMap<String, Record>, rivals: &Vec<String>) -> u32 {
+    rivals.iter().map(|t| standings[t].wins).sum()
+}
+
 pub fn check_internal_matchups(
     remaining_matchups: &HashMap<(String, String), u32>,
     standings: &HashMap<String, Record>,
@@ -799,11 +803,18 @@ pub fn check_internal_matchups(
     }
 
     let mut will_this_work: Vec<String> = rivals.clone();
-    will_this_work.sort_by(|a, b| standings[a].wins.cmp(&standings[b].wins));
+    will_this_work.sort_by_key(|t| standings[t].wins);
+    will_this_work.reverse();
     for subset_size in (slots + 1)..=will_this_work.len() {
-        let subsets = will_this_work.clone().into_iter().combinations(subset_size);
+        let subsets: Vec<Vec<String>> = will_this_work
+            .clone()
+            .into_iter()
+            .combinations(subset_size)
+            .collect();
         // TODO: sort these teams in descending order of wins so we check the most dangerous teams
-        for subset in subsets {
+        let mut sorted_subsets = subsets.clone();
+        sorted_subsets.sort_by_key(|subset| sum_of_wins(standings, subset));
+        for subset in sorted_subsets {
             let subset_clone_1 = subset.clone();
             let subset_allowable_wins = subset_clone_1
                 .into_iter()
