@@ -43,7 +43,7 @@ The Texas Rangers were eliminated from the ALW title on 20000916 with 13 games l
 The Baltimore Orioles were eliminated from AL wildcard contention on 20000916 with 14 games left to play.
 FLO can only allow ['ATL', 'NYN'] to win 2 total games but they have 6 games left against each other.
 It looked like the Florida Marlins were in contention after 20000914 but the remaining intra-division games ruled them out.
-TBA can only allow ['CLE', 'TOR'] to win 1 total games but they have 3 games left against each other.
+TBA can only allow ['ANA', 'OAK'] to win 3 total games but they have 4 games left against each other.
 It looked like the Tampa Bay Devil Rays were in wildcard contention after 20000914 but the remaining intra-contender games ruled them out.
 The Minnesota Twins were eliminated from AL wildcard contention on 20000915 with 16 games left to play.
 TBA can only allow ['ANA', 'OAK'] to win 3 total games but they have 4 games left against each other.

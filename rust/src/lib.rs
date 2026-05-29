@@ -798,13 +798,16 @@ pub fn check_internal_matchups(
         allowable_wins.insert(rival.clone(), value);
     }
 
-    for subset_size in (slots + 1)..=rivals.len() {
-        let subsets = rivals.into_iter().combinations(subset_size);
+    let mut will_this_work: Vec<String> = rivals.clone();
+    will_this_work.sort_by(|a, b| standings[a].wins.cmp(&standings[b].wins));
+    for subset_size in (slots + 1)..=will_this_work.len() {
+        let subsets = will_this_work.clone().into_iter().combinations(subset_size);
+        // TODO: sort these teams in descending order of wins so we check the most dangerous teams
         for subset in subsets {
             let subset_clone_1 = subset.clone();
             let subset_allowable_wins = subset_clone_1
                 .into_iter()
-                .map(|rival| allowable_wins.get(rival).unwrap())
+                .map(|rival| allowable_wins[&rival])
                 .sum();
             let mut total_matchups = 0;
             let subset_clone_2 = subset.clone();
