@@ -56,77 +56,57 @@ It looked like the Milwaukee Brewers were in wildcard contention after 20010917 
 COL can only allow ['ARI', 'LAN'] to win 5 total games but they have 7 games left against each other.
 It looked like the Colorado Rockies were in contention after 20010916 but the remaining intra-division games ruled them out.
 The Montreal Expos were eliminated from the NLE title on 20010917 with 18 games left to play.
-MIL can only allow ['LAN', 'SFN'] to win 4 total games but they have 6 games left against each other.
-It looked like the Milwaukee Brewers were in wildcard contention after 20010916 but the remaining intra-contender games ruled them out.
 MON can only allow ['LAN', 'SFN'] to win 2 total games but they have 6 games left against each other.
 It looked like the Montreal Expos were in wildcard contention after 20010916 but the remaining intra-contender games ruled them out.
 The Colorado Rockies were eliminated from NL wildcard contention on 20010917 with 19 games left to play.
+The Milwaukee Brewers were eliminated from NL wildcard contention on 20010917 with 17 games left to play.
 COL can only allow ['ARI', 'LAN'] to win 5 total games but they have 7 games left against each other.
 It looked like the Colorado Rockies were in contention after 20010915 but the remaining intra-division games ruled them out.
-MIL can only allow ['LAN', 'SFN'] to win 4 total games but they have 6 games left against each other.
-It looked like the Milwaukee Brewers were in wildcard contention after 20010915 but the remaining intra-contender games ruled them out.
 MON can only allow ['LAN', 'SFN'] to win 2 total games but they have 6 games left against each other.
 It looked like the Montreal Expos were in wildcard contention after 20010915 but the remaining intra-contender games ruled them out.
 COL can only allow ['ARI', 'LAN'] to win 5 total games but they have 7 games left against each other.
 It looked like the Colorado Rockies were in contention after 20010914 but the remaining intra-division games ruled them out.
-MIL can only allow ['LAN', 'SFN'] to win 4 total games but they have 6 games left against each other.
-It looked like the Milwaukee Brewers were in wildcard contention after 20010914 but the remaining intra-contender games ruled them out.
 MON can only allow ['LAN', 'SFN'] to win 2 total games but they have 6 games left against each other.
 It looked like the Montreal Expos were in wildcard contention after 20010914 but the remaining intra-contender games ruled them out.
 COL can only allow ['ARI', 'LAN'] to win 5 total games but they have 7 games left against each other.
 It looked like the Colorado Rockies were in contention after 20010913 but the remaining intra-division games ruled them out.
-MIL can only allow ['LAN', 'SFN'] to win 4 total games but they have 6 games left against each other.
-It looked like the Milwaukee Brewers were in wildcard contention after 20010913 but the remaining intra-contender games ruled them out.
 MON can only allow ['LAN', 'SFN'] to win 2 total games but they have 6 games left against each other.
 It looked like the Montreal Expos were in wildcard contention after 20010913 but the remaining intra-contender games ruled them out.
 COL can only allow ['ARI', 'LAN'] to win 5 total games but they have 7 games left against each other.
 It looked like the Colorado Rockies were in contention after 20010912 but the remaining intra-division games ruled them out.
-MIL can only allow ['LAN', 'SFN'] to win 4 total games but they have 6 games left against each other.
-It looked like the Milwaukee Brewers were in wildcard contention after 20010912 but the remaining intra-contender games ruled them out.
 MON can only allow ['LAN', 'SFN'] to win 2 total games but they have 6 games left against each other.
 It looked like the Montreal Expos were in wildcard contention after 20010912 but the remaining intra-contender games ruled them out.
 COL can only allow ['ARI', 'LAN'] to win 5 total games but they have 7 games left against each other.
 It looked like the Colorado Rockies were in contention after 20010911 but the remaining intra-division games ruled them out.
-MIL can only allow ['LAN', 'SFN'] to win 4 total games but they have 6 games left against each other.
-It looked like the Milwaukee Brewers were in wildcard contention after 20010911 but the remaining intra-contender games ruled them out.
 MON can only allow ['LAN', 'SFN'] to win 2 total games but they have 6 games left against each other.
 It looked like the Montreal Expos were in wildcard contention after 20010911 but the remaining intra-contender games ruled them out.
 COL can only allow ['ARI', 'LAN'] to win 5 total games but they have 7 games left against each other.
 It looked like the Colorado Rockies were in contention after 20010910 but the remaining intra-division games ruled them out.
-MIL can only allow ['LAN', 'SFN'] to win 4 total games but they have 6 games left against each other.
-It looked like the Milwaukee Brewers were in wildcard contention after 20010910 but the remaining intra-contender games ruled them out.
 MON can only allow ['LAN', 'SFN'] to win 2 total games but they have 6 games left against each other.
 It looked like the Montreal Expos were in wildcard contention after 20010910 but the remaining intra-contender games ruled them out.
 COL can only allow ['ARI', 'LAN'] to win 5 total games but they have 7 games left against each other.
 It looked like the Colorado Rockies were in contention after 20010909 but the remaining intra-division games ruled them out.
 MON can only allow ['LAN', 'SFN'] to win 2 total games but they have 6 games left against each other.
 It looked like the Montreal Expos were in wildcard contention after 20010909 but the remaining intra-contender games ruled them out.
-The Milwaukee Brewers were eliminated from NL wildcard contention on 20010910 with 18 games left to play.
 COL can only allow ['ARI', 'LAN', 'SFN'] to win 12 total games but they have 13 games left against each other.
 It looked like the Colorado Rockies were in contention after 20010908 but the remaining intra-division games ruled them out.
 MIL can only allow ['CHN', 'HOU'] to win 6 total games but they have 7 games left against each other.
 It looked like the Milwaukee Brewers were in contention after 20010908 but the remaining intra-division games ruled them out.
-MON can only allow ['LAN', 'SFN'] to win 5 total games but they have 6 games left against each other.
-It looked like the Montreal Expos were in wildcard contention after 20010908 but the remaining intra-contender games ruled them out.
+The Montreal Expos were eliminated from NL wildcard contention on 20010909 with 19 games left to play.
 The Texas Rangers were eliminated from AL wildcard contention on 20010909 with 19 games left to play.
 MIL can only allow ['CHN', 'HOU'] to win 6 total games but they have 7 games left against each other.
 It looked like the Milwaukee Brewers were in contention after 20010907 but the remaining intra-division games ruled them out.
 The Colorado Rockies were eliminated from the NLW title on 20010908 with 21 games left to play.
 CIN can only allow ['LAN', 'SFN'] to win 0 total games but they have 6 games left against each other.
 It looked like the Cincinnati Reds were in wildcard contention after 20010907 but the remaining intra-contender games ruled them out.
-The Montreal Expos were eliminated from NL wildcard contention on 20010908 with 20 games left to play.
 The Milwaukee Brewers were eliminated from the NLC title on 20010907 with 21 games left to play.
-CIN can only allow ['LAN', 'SFN'] to win 3 total games but they have 6 games left against each other.
-It looked like the Cincinnati Reds were in wildcard contention after 20010906 but the remaining intra-contender games ruled them out.
+The Cincinnati Reds were eliminated from NL wildcard contention on 20010907 with 21 games left to play.
 DET can only allow ['CHA', 'CLE', 'MIN'] to win 13 total games but they have 16 games left against each other.
 It looked like the Detroit Tigers were in contention after 20010905 but the remaining intra-division games ruled them out.
 KCA can only allow ['CHA', 'CLE', 'MIN'] to win 13 total games but they have 16 games left against each other.
 It looked like the Kansas City Royals were in contention after 20010905 but the remaining intra-division games ruled them out.
-CIN can only allow ['LAN', 'SFN'] to win 5 total games but they have 6 games left against each other.
-It looked like the Cincinnati Reds were in wildcard contention after 20010905 but the remaining intra-contender games ruled them out.
 The Detroit Tigers were eliminated from the ALC title on 20010905 with 24 games left to play.
 The Kansas City Royals were eliminated from the ALC title on 20010905 with 23 games left to play.
-The Cincinnati Reds were eliminated from NL wildcard contention on 20010905 with 23 games left to play.
 CIN can only allow ['CHN', 'HOU'] to win 5 total games but they have 7 games left against each other.
 It looked like the Cincinnati Reds were in contention after 20010903 but the remaining intra-division games ruled them out.
 The Detroit Tigers were eliminated from AL wildcard contention on 20010904 with 25 games left to play.
@@ -138,14 +118,10 @@ It looked like the Pittsburgh Pirates were in wildcard contention after 20010902
 The Baltimore Orioles were eliminated from AL wildcard contention on 20010903 with 25 games left to play.
 The Kansas City Royals were eliminated from AL wildcard contention on 20010903 with 25 games left to play.
 The Cincinnati Reds were eliminated from the NLC title on 20010902 with 26 games left to play.
-PIT can only allow ['LAN', 'SDN', 'SFN'] to win 17 total games but they have 18 games left against each other.
-It looked like the Pittsburgh Pirates were in wildcard contention after 20010901 but the remaining intra-contender games ruled them out.
+The Pittsburgh Pirates were eliminated from NL wildcard contention on 20010902 with 27 games left to play.
 The Anaheim Angels were eliminated from the ALW title on 20010901 with 26 games left to play.
-PIT can only allow ['LAN', 'SDN', 'SFN', 'SLN'] to win 25 total games but they have 26 games left against each other.
-It looked like the Pittsburgh Pirates were in wildcard contention after 20010831 but the remaining intra-contender games ruled them out.
 PIT can only allow ['CHN', 'HOU'] to win 6 total games but they have 7 games left against each other.
 It looked like the Pittsburgh Pirates were in contention after 20010830 but the remaining intra-division games ruled them out.
-The Pittsburgh Pirates were eliminated from NL wildcard contention on 20010831 with 29 games left to play.
 TBA can only allow ['BOS', 'NYA'] to win 6 total games but they have 7 games left against each other.
 It looked like the Tampa Bay Devil Rays were in contention after 20010829 but the remaining intra-division games ruled them out.
 The Pittsburgh Pirates were eliminated from the NLC title on 20010830 with 30 games left to play.

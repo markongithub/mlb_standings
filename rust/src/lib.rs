@@ -129,27 +129,24 @@ pub fn parse_schedule(path: &str) -> Result<Vec<ScheduledGame>, Box<dyn Error>> 
         .has_headers(false)
         .from_reader(File::open(path)?);
 
+    println!("debug: Iterating through schedule records...");
     for result in rdr.records() {
-        let row = result?;
-        // Skip trailing DOS EOF (`\x1a`), blank lines, and other junk after the last game.
-        if row.len() < 2 {
-            continue;
+        if let Ok(row) = result {
+            games.push(ScheduledGame {
+                date: field(&row, 0),
+                doubleheader_index: field(&row, 1),
+                day_of_week: field(&row, 2),
+                visitor: field(&row, 3),
+                visitor_league: field(&row, 4),
+                visitor_game_num: parse_u32(&row, 5).ok_or("missing visitor game num")?,
+                home: field(&row, 6),
+                home_league: field(&row, 7),
+                home_game_num: parse_u32(&row, 8).ok_or("missing home game num")?,
+                day_night: field(&row, 9),
+                postponement: field(&row, 10),
+                makeup_date: field(&row, 11),
+            });
         }
-
-        games.push(ScheduledGame {
-            date: field(&row, 0),
-            doubleheader_index: field(&row, 1),
-            day_of_week: field(&row, 2),
-            visitor: field(&row, 3),
-            visitor_league: field(&row, 4),
-            visitor_game_num: parse_u32(&row, 5).ok_or("missing visitor game num")?,
-            home: field(&row, 6),
-            home_league: field(&row, 7),
-            home_game_num: parse_u32(&row, 8).ok_or("missing home game num")?,
-            day_night: field(&row, 9),
-            postponement: field(&row, 10),
-            makeup_date: field(&row, 11),
-        });
     }
 
     Ok(games)
@@ -409,7 +406,7 @@ pub fn wild_card_contenders(
     max_wins: &HashMap<String, u32>,
     remaining_matchups: &HashMap<(String, String), u32>,
     date: &String,
-) -> HashMap<String, ContentionStatus> {
+) -> (HashMap<String, ContentionStatus>, Vec<String>) {
     let mut standings_by_league: HashMap<String, Vec<(String, Record)>> = HashMap::new();
     for (team, record) in standings.iter() {
         let info = teams.get(team).unwrap();
@@ -425,6 +422,7 @@ pub fn wild_card_contenders(
     let mut real_rivals: HashMap<String, HashSet<String>> = HashMap::new();
     let mut ignored_teams_by_division_by_team: HashMap<String, HashMap<String, Vec<String>>> =
         HashMap::new();
+    let mut messages: Vec<String> = Vec::new();
 
     for (_league, standings) in standings_by_league.iter() {
         // standings.sort_by_key(|(_, record)| record.wins);
@@ -436,23 +434,19 @@ pub fn wild_card_contenders(
             let ignored_teams_by_division_entry =
                 ignored_teams_by_division_by_team.entry(team.clone());
             let ignored_teams_by_division = ignored_teams_by_division_entry.or_default();
-            /*
             if team == "MIL" {
-                println!("Milwaukee's my_max_wins: {}", my_max_wins); //
+                println!("debug: Milwaukee's my_max_wins: {}", my_max_wins); //
             }
-            */
             for (j, (other_team, other_record)) in standings.iter().enumerate() {
                 if i == j {
                     continue;
                 }
-                /*
                 if team == "MIL" {
                     println!(
-                        "Milwaukee's division rival {} has {} wins.",
-                        _other_team, other_record.wins
+                        "debug: Milwaukee's wild card rival {} has {} wins.",
+                        other_team, other_record.wins
                     );
                 }
-                */
                 if other_record.wins > *my_max_wins {
                     let rival_division = teams[other_team].division.clone();
                     let ignored_so_far =
@@ -486,12 +480,17 @@ pub fn wild_card_contenders(
                         .insert(other_team.clone());
                 }
             }
+            println!(
+                "debug: {} is ignoring {:?}, cannot catch {:?}, and can only tie {:?}",
+                team, ignored_teams_by_division, teams_i_cant_catch, teams_i_can_only_tie
+            );
             if teams_i_cant_catch.len() + teams_i_can_only_tie.len()
                 < season_parameters.wild_card_count
             {
                 naive_contenders.insert(team.clone(), ContentionStatus::InContention);
             } else if teams_i_cant_catch.len() < season_parameters.wild_card_count {
                 if season_parameters.ties_ok {
+                    println!("debug: Therefore {team} is in contention.");
                     naive_contenders.insert(team.clone(), ContentionStatus::InContention);
                 } else {
                     naive_contenders.insert(team.clone(), ContentionStatus::Ambiguous);
@@ -565,13 +564,13 @@ pub fn wild_card_contenders(
                 contenders.insert(team.clone(), ContentionStatus::InContention);
             }
             MatchupsResult::Bad(s) => {
-                println!("{}", s);
+                messages.push(s);
                 let display_name = teams.get(team).unwrap().display_name.clone();
-                println!("It looked like the {} were in wildcard contention after {} but the remaining intra-contender games ruled them out.", display_name, date);
+                messages.push(format!("It looked like the {} were in wildcard contention after {} but the remaining intra-contender games ruled them out.", display_name, date));
             }
         }
     }
-    contenders
+    (contenders, messages)
 }
 
 pub fn recurse_wild_card_scenarios(
@@ -596,7 +595,7 @@ pub fn recurse_wild_card_scenarios(
         let division_winning_subsets = rivals_in_this_division
             .into_iter()
             .combinations(division_slots);
-        let mut all_failures = Vec::new();
+        let mut all_failures = HashSet::new();
         for subset in division_winning_subsets {
             let mut remaining_rivals = rivals.clone();
             for division_winner in subset.iter() {
@@ -621,13 +620,18 @@ pub fn recurse_wild_card_scenarios(
                     return MatchupsResult::Okay;
                 }
                 MatchupsResult::Bad(s) => {
-                    all_failures.push(s);
+                    all_failures.insert(s);
                 }
             }
         }
         // if there were a way to contend we would have returned Okay above and broken out. but we didn't. So let's
         // return all the failures.
-        MatchupsResult::Bad(all_failures.join(","))
+        let combined_message = all_failures.into_iter().join(",");
+        println!(
+            "debug: combined message for MatchupsResult: {}",
+            combined_message
+        );
+        MatchupsResult::Bad(combined_message)
     } else {
         // no one in "rivals" is going to win a division now. But there might be more than one wild card slot.
         check_internal_matchups(
@@ -662,9 +666,9 @@ pub fn division_contenders(
     let mut real_rivals: HashMap<String, Vec<String>> = HashMap::new();
     let mut teams_we_cant_catch: HashMap<String, Vec<String>> = HashMap::new();
     let mut teams_we_can_only_tie: HashMap<String, Vec<String>> = HashMap::new();
-    for (division, division_standings) in standings_by_division.iter() {
+    for (_division, division_standings) in standings_by_division.iter() {
         // standings.sort_by_key(|(_, record)| record.wins);
-        // println!("Considering contenders in the {} division...", division);
+        // println!("Considering contenders in the {} division...", _division);
         for (i, (team, record)) in division_standings.iter().enumerate() {
             let teams_i_cant_catch = teams_we_cant_catch.entry(team.clone()).or_default();
             let teams_i_can_only_tie = teams_we_can_only_tie.entry(team.clone()).or_default();
@@ -813,7 +817,16 @@ pub fn check_internal_matchups(
             .collect();
         // TODO: sort these teams in descending order of wins so we check the most dangerous teams
         let mut sorted_subsets = subsets.clone();
-        sorted_subsets.sort_by_key(|subset| sum_of_wins(standings, subset));
+        sorted_subsets.sort_by(|s1, s2| {
+            sum_of_wins(standings, s1)
+                .cmp(&sum_of_wins(standings, s2))
+                .then(s2.cmp(s1)) // decreasing by wins but ascending by alphabet
+        });
+        sorted_subsets.reverse();
+        println!(
+            "debug: {}'s opponents are in sorted_subsets: {:?}",
+            team, sorted_subsets
+        );
         for subset in sorted_subsets {
             let subset_clone_1 = subset.clone();
             let subset_allowable_wins = subset_clone_1
@@ -830,11 +843,11 @@ pub fn check_internal_matchups(
                 if total_matchups > subset_allowable_wins {
                     let mut printable_subset = subset.clone();
                     printable_subset.sort();
-                    return MatchupsResult::Bad(
-                        str::replace(
+                    let message = str::replace(
                         &format!("{} can only allow {:?} to win {} total games but they have {} games left against each other.", team, printable_subset, subset_allowable_wins, total_matchups), 
                         "\"", 
-                        "'"));
+                        "'");
+                    return MatchupsResult::Bad(message);
                 }
             }
         }
@@ -974,14 +987,17 @@ pub fn format_list(strings: &Vec<String>) -> String {
         1 => strings[0].clone(),
         2 => strings.join(" and "),
         _ => {
-            let (last_string, mut all_but_last) = strings.split_last().unwrap();
+            let (last_string, all_but_last) = strings.split_last().unwrap();
             let last_formatted = format!("and {}", last_string);
             all_but_last.to_vec().push(last_formatted);
             all_but_last.join(", ")
         }
     }
 }
-pub fn format_team_id_list(all_teams: &HashMap<String, TeamInfo>, team_ids: Vec<String>) -> String {
+pub fn format_team_id_list(
+    all_teams: &HashMap<String, TeamInfo>,
+    team_ids: &Vec<String>,
+) -> String {
     let team_names: Vec<String> = iter_sorted(team_ids.iter())
         .map(|t| format!("the {}", all_teams[t].display_name))
         .collect();
@@ -1045,7 +1061,7 @@ pub fn run_one_year_retro(year: &u32) {
         //     div_contenders.len(),
         //     teams.len()
         // );
-        let wild_card_contenders = wild_card_contenders(
+        let (wild_card_contenders, wild_card_messages) = wild_card_contenders(
             &teams,
             &params,
             &standings,
@@ -1053,6 +1069,7 @@ pub fn run_one_year_retro(year: &u32) {
             &remaining_matchups,
             &date_string,
         );
+        println!("debug: wild_card_contenders: {:?}", wild_card_contenders);
         if current_date == max_date {
             let mut winners_by_division: HashMap<String, Vec<String>> = HashMap::new();
             for team in div_contenders.keys() {
@@ -1066,8 +1083,8 @@ pub fn run_one_year_retro(year: &u32) {
                     println!(
                         "The regular season ended with a tie in the {} between {}.",
                         division,
-                        format_team_id_list(&teams, winners)
-                    )
+                        format_team_id_list(&teams, &winners)
+                    );
                 } else if winners.len() < params.winners_per_division {
                     panic!(
                         "Uh I expected {} winners in the {} but I got {:?}",
@@ -1085,12 +1102,13 @@ pub fn run_one_year_retro(year: &u32) {
                         .push(team.clone());
                 }
             }
+            println!("debug: wild_cards_by_league: {:?}", wild_cards_by_league);
             for (league, winners) in wild_cards_by_league {
                 if winners.len() > params.wild_card_count {
                     println!(
                         "The regular season ended with a tie for the {} wild card between {}.",
                         league,
-                        format_team_id_list(&teams, winners)
+                        format_team_id_list(&teams, &winners)
                     )
                 } else if winners.len() < params.wild_card_count {
                     panic!(
@@ -1126,6 +1144,9 @@ pub fn run_one_year_retro(year: &u32) {
                         &team
                     )
                 );
+            }
+            for message in wild_card_messages {
+                println!("{}", message);
             }
             eliminated_teams = Vec::new();
             for (team, _status) in wild_card_contenders.iter() {
