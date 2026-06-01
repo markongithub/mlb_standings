@@ -84,7 +84,7 @@ pub fn parse_game_log(path: &str) -> Result<Vec<LoggedGame>, Box<dyn Error>> {
     for result in rdr.records() {
         let row = result?;
 
-        games.push(LoggedGame {
+        let logged_game = LoggedGame {
             date: field(&row, 0),
             doubleheader_index: field(&row, 1),
             weekday: field(&row, 2),
@@ -100,7 +100,14 @@ pub fn parse_game_log(path: &str) -> Result<Vec<LoggedGame>, Box<dyn Error>> {
             day_night: field(&row, 12),
             completion_date: completion_date_from_info(&field(&row, 13)).to_string(),
             forfeit: field(&row, 14),
-        });
+        };
+        if logged_game.visitor == "HOU" || logged_game.home == "HOU" {
+            println!(
+                "debug: HOU had a game on {} or {}",
+                logged_game.date, logged_game.completion_date
+            );
+        }
+        games.push(logged_game);
     }
 
     Ok(games)
@@ -225,10 +232,17 @@ pub fn calculate_standings(
     for game in games {
         if let Some(cutoff) = through_date {
             if game.completion_date > cutoff {
+                println!(
+                    "debug: Skipping the {}-{} game on {} because that's after the cutoff.",
+                    game.visitor, game.home, game.completion_date
+                );
                 continue;
             }
         }
-
+        println!(
+            "debug: We should count the {}-{} game on {}.",
+            game.visitor, game.home, game.completion_date
+        );
         if game.outcome == Outcome::HomeWon {
             standings.entry(game.home.clone()).or_default().wins += 1;
             standings.entry(game.visitor.clone()).or_default().losses += 1;
@@ -236,21 +250,53 @@ pub fn calculate_standings(
             standings.entry(game.visitor.clone()).or_default().wins += 1;
             standings.entry(game.home.clone()).or_default().losses += 1;
         }
+        let debug_team = "HOU";
+        if game.home == debug_team || game.visitor == debug_team {
+            println!(
+                "debug: After the game on {}, {} is {}-{}",
+                game.completion_date,
+                debug_team,
+                standings[debug_team].wins,
+                standings[debug_team].losses
+            );
+        }
         // If all of these conditions fail it could be a tie so we just don't count it in the standings. We might want to do something with ties later on.
     }
 
     standings
 }
 
-pub fn is_tiebreaker(game: &LoggedGame) -> bool {
-    // THIS IS VERY BAD AND WILL BREAK
-    (game.home_game_num > 162) || (game.visitor_game_num > 162)
+pub fn is_tiebreaker(year: &u32, game: &LoggedGame) -> bool {
+    let max_games_by_year_and_home_team = [
+        (1946, "SLN", 154),
+        (1948, "BOS", 154),
+        (1951, "NY1", 154),
+        (1959, "LAN", 154),
+        (1962, "SFN", 162),
+        (1978, "NYA", 162),
+        (1980, "HOU", 162),
+        (1995, "CAL", 144),
+        (1998, "SFN", 162),
+        (1999, "NYN", 162),
+        (2007, "SDN", 162),
+        (2008, "CHA", 162),
+        (2009, "DET", 162),
+        (2013, "TBA", 162),
+        (2018, "MIL", 162),
+        (2018, "COL", 162),
+    ];
+    for (tb_year, tb_team, max_game) in max_games_by_year_and_home_team {
+        if tb_year == *year && (game.home == tb_team || game.visitor == tb_team) {
+            return ((game.home_game_num > max_game) || (game.visitor_game_num > max_game));
+        }
+    }
+    false
 }
 
-pub fn game_log_to_played(game_log: &Vec<LoggedGame>) -> Vec<PlayedGame> {
+pub fn game_log_to_played(year: &u32, game_log: &Vec<LoggedGame>) -> Vec<PlayedGame> {
     let mut played = Vec::new();
     for logged in game_log {
-        if is_tiebreaker(logged) {
+        if is_tiebreaker(year, logged) {
             continue;
         };
 
@@ -301,10 +347,11 @@ pub fn schedule_to_unplayed(schedule: &Vec<ScheduledGame>) -> Vec<UnplayedGame> 
     unplayed
 }
 pub fn retrosheet_to_played_unplayed(
+    year: &u32,
     game_log: &Vec<LoggedGame>,
     schedule: &Vec<ScheduledGame>,
 ) -> (Vec<PlayedGame>, Vec<UnplayedGame>) {
-    let played = game_log_to_played(&game_log);
+    let played = game_log_to_played(year, &game_log);
     let unplayed = schedule_to_unplayed(&schedule);
     (played, unplayed)
 }
@@ -434,16 +481,16 @@ pub fn wild_card_contenders(
             let ignored_teams_by_division_entry =
                 ignored_teams_by_division_by_team.entry(team.clone());
             let ignored_teams_by_division = ignored_teams_by_division_entry.or_default();
-            if team == "MIL" {
-                println!("debug: Milwaukee's my_max_wins: {}", my_max_wins); //
+            if team == "PHI" {
+                println!("debug: Philadelphia's my_max_wins: {}", my_max_wins); //
             }
             for (j, (other_team, other_record)) in standings.iter().enumerate() {
                 if i == j {
                     continue;
                 }
-                if team == "MIL" {
+                if team == "PHI" {
                     println!(
-                        "debug: Milwaukee's wild card rival {} has {} wins.",
+                        "debug: Philadelphia's wild card rival {} has {} wins.",
                         other_team, other_record.wins
                     );
                 }
@@ -548,7 +595,15 @@ pub fn wild_card_contenders(
             contenders.insert(team.clone(), ContentionStatus::InContention);
             continue;
         }
-        println!("debug: Going to recurse wild card scenarios for {} with next_open_division_slots {:?} and open_wild_card_slots {:?}", team, next_open_division_slots, open_wild_card_slots);
+        let assumed_division_winners: HashSet<String> = ignored_teams_by_division_by_team[team]
+            .iter()
+            .fold(Vec::new(), |mut acc, (_, v)| {
+                acc.extend(v.clone());
+                acc
+            })
+            .into_iter()
+            .collect();
+        println!("debug: Going to recurse wild card scenarios for {} with assumed_division_winners {:?} next_open_division_slots {:?} and open_wild_card_slots {:?}", team, assumed_division_winners, next_open_division_slots, open_wild_card_slots);
         match recurse_wild_card_scenarios(
             teams,
             season_parameters,
@@ -558,6 +613,7 @@ pub fn wild_card_contenders(
             &next_open_division_slots,
             &open_wild_card_slots,
             &real_rivals[team],
+            &assumed_division_winners,
             team,
         ) {
             MatchupsResult::Okay => {
@@ -582,6 +638,7 @@ pub fn recurse_wild_card_scenarios(
     open_division_slots: &Vec<(String, usize)>,
     wild_card_slots: &usize,
     rivals: &HashSet<String>,
+    assumed_division_winners: &HashSet<String>,
     team: &String,
 ) -> MatchupsResult {
     let mut next_open_division_slots = open_division_slots.clone();
@@ -598,12 +655,14 @@ pub fn recurse_wild_card_scenarios(
         let mut all_failures = HashSet::new();
         for subset in division_winning_subsets {
             let mut remaining_rivals = rivals.clone();
+            let mut next_division_winners = assumed_division_winners.clone();
             for division_winner in subset.iter() {
                 remaining_rivals.remove(*division_winner);
+                next_division_winners.insert((*division_winner).clone());
             }
             println!(
                 "debug: Considering the situation for {} where the {} division winners are {:?} and the wild card remaining_rivals are {:?}...",
-                team, this_division, subset, remaining_rivals
+                team, this_division, next_division_winners, remaining_rivals
             );
             match recurse_wild_card_scenarios(
                 teams,
@@ -614,6 +673,7 @@ pub fn recurse_wild_card_scenarios(
                 &next_open_division_slots,
                 wild_card_slots,
                 &remaining_rivals,
+                &next_division_winners,
                 team,
             ) {
                 MatchupsResult::Okay => {
@@ -626,11 +686,13 @@ pub fn recurse_wild_card_scenarios(
         }
         // if there were a way to contend we would have returned Okay above and broken out. but we didn't. So let's
         // return all the failures.
-        if let Some(combined_message) = all_failures.iter().min() {
-            MatchupsResult::Bad(combined_message.clone())
-        } else {
-            panic!("How can all_failures be empty?")
-        }
+        // if let Some(combined_message) = all_failures.iter().min() {
+        //     MatchupsResult::Bad(combined_message.clone())
+        // } else {
+        //     panic!("How can all_failures be empty?")
+        // }
+        let combined_message = all_failures.iter().join(" ");
+        MatchupsResult::Bad(combined_message)
     } else {
         // no one in "rivals" is going to win a division now. But there might be more than one wild card slot.
         check_internal_matchups(
@@ -640,7 +702,10 @@ pub fn recurse_wild_card_scenarios(
             max_wins.get(team).unwrap(),
             &rivals.into_iter().cloned().collect(),
             wild_card_slots,
-            &String::new(), // not using label for now but I might later.
+            &format!(
+                "Assuming the division winners are {:?}, ",
+                assumed_division_winners
+            ), // not using label for now but I might later.
         )
     }
 }
@@ -1014,6 +1079,7 @@ pub fn format_team_id_list(
 pub fn run_one_year_retro(year: &u32) {
     let game_log =
         parse_game_log(&format!("../non_git_data/retrosheet_2022/gl{year}.txt")).unwrap();
+    println!("debug: There are {} logged games.", game_log.len());
     let schedule =
         parse_schedule(&format!("../non_git_data/retrosheet_2022/{year}SKED.TXT")).unwrap();
     let current_names =
@@ -1033,7 +1099,7 @@ pub fn run_one_year_retro(year: &u32) {
     for (league, games) in iter_sorted(season_lengths.iter()) {
         println!("The {league} has {games} games per team.");
     }
-    let (played, unplayed) = retrosheet_to_played_unplayed(&game_log, &schedule);
+    let (played, unplayed) = retrosheet_to_played_unplayed(year, &game_log, &schedule);
     let max_date = played.iter().map(|g| g.completion_date).max().unwrap();
     let min_date = played.iter().map(|g| g.completion_date).min().unwrap();
     let mut current_date = max_date;
@@ -1190,6 +1256,7 @@ pub fn run_one_year_retro(year: &u32) {
                 );
             }
         }
+        // panic!("I only care about the first day of the season.");
         current_date = current_date.pred_opt().unwrap();
         tomorrows_div_contenders = div_contenders.clone();
         tomorrows_wild_card_contenders = todays_wild_card_contenders.clone();
