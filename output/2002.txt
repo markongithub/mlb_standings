@@ -135,17 +135,13 @@ MIL can only allow ['LAN', 'SFN'] to win 3 total games but they have 7 games lef
 It looked like the Milwaukee Brewers were in wildcard contention after 20020827 but the remaining intra-contender games ruled them out.
 DET can only allow ['ANA', 'SEA'] to win 5 total games but they have 6 games left against each other.
 It looked like the Detroit Tigers were in wildcard contention after 20020826 but the remaining intra-contender games ruled them out.
-MIL can only allow ['HOU', 'LAN', 'SFN'] to win 15 total games but they have 16 games left against each other.
-It looked like the Milwaukee Brewers were in wildcard contention after 20020826 but the remaining intra-contender games ruled them out.
-MIL can only allow ['COL', 'HOU', 'LAN', 'SDN', 'SFN'] to win 54 total games but they have 57 games left against each other.
-It looked like the Milwaukee Brewers were in wildcard contention after 20020825 but the remaining intra-contender games ruled them out.
+The Milwaukee Brewers were eliminated from NL wildcard contention on 20020827 with 31 games left to play.
 The Detroit Tigers were eliminated from AL wildcard contention on 20020826 with 31 games left to play.
-The Milwaukee Brewers were eliminated from NL wildcard contention on 20020825 with 33 games left to play.
 TBA can only allow ['ANA', 'SEA'] to win 2 total games but they have 6 games left against each other.
 It looked like the Tampa Bay Devil Rays were in wildcard contention after 20020823 but the remaining intra-contender games ruled them out.
-TBA can only allow ['ANA', 'SEA'] to win 2 total games but they have 6 games left against each other.
+TBA can only allow ['ANA', 'OAK'] to win 2 total games but they have 8 games left against each other.
 It looked like the Tampa Bay Devil Rays were in wildcard contention after 20020822 but the remaining intra-contender games ruled them out.
 The Tampa Bay Devil Rays were eliminated from the ALE title on 20020822 with 35 games left to play.
-TBA can only allow ['OAK', 'SEA'] to win 4 total games but they have 6 games left against each other.
+TBA can only allow ['ANA', 'OAK'] to win 5 total games but they have 8 games left against each other.
 It looked like the Tampa Bay Devil Rays were in wildcard contention after 20020821 but the remaining intra-contender games ruled them out.
 The Tampa Bay Devil Rays were eliminated from AL wildcard contention on 20020821 with 36 games left to play.

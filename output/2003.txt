@@ -121,6 +121,6 @@ It looked like the Detroit Tigers were in contention after 20030818 but the rema
 The Detroit Tigers were eliminated from the ALC title on 20030818 with 39 games left to play.
 DET can only allow ['BOS', 'OAK'] to win 0 total games but they have 3 games left against each other.
 It looked like the Detroit Tigers were in wildcard contention after 20030817 but the remaining intra-contender games ruled them out.
-DET can only allow ['ANA', 'BOS', 'CHA', 'MIN', 'OAK', 'TEX'] to win 50 total games but they have 54 games left against each other.
+DET can only allow ['ANA', 'BOS', 'CHA', 'KCA', 'OAK', 'TEX'] to win 49 total games but they have 54 games left against each other.
 It looked like the Detroit Tigers were in wildcard contention after 20030816 but the remaining intra-contender games ruled them out.
 The Detroit Tigers were eliminated from AL wildcard contention on 20030816 with 41 games left to play.
