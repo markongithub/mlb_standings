@@ -101,12 +101,12 @@ pub fn parse_game_log(path: &str) -> Result<Vec<LoggedGame>, Box<dyn Error>> {
             completion_date: completion_date_from_info(&field(&row, 13)).to_string(),
             forfeit: field(&row, 14),
         };
-        if logged_game.visitor == "HOU" || logged_game.home == "HOU" {
-            println!(
-                "debug: HOU had a game on {} or {}",
-                logged_game.date, logged_game.completion_date
-            );
-        }
+        // if logged_game.visitor == "HOU" || logged_game.home == "HOU" {
+        //     println!(
+        //         "debug: HOU had a game on {} or {}",
+        //         logged_game.date, logged_game.completion_date
+        //     );
+        // }
         games.push(logged_game);
     }
 
@@ -232,17 +232,17 @@ pub fn calculate_standings(
     for game in games {
         if let Some(cutoff) = through_date {
             if game.completion_date > cutoff {
-                println!(
-                    "debug: Skipping the {}-{} game on {} because that's after the cutoff.",
-                    game.visitor, game.home, game.completion_date
-                );
+                // println!(
+                //     "debug: Skipping the {}-{} game on {} because that's after the cutoff.",
+                //     game.visitor, game.home, game.completion_date
+                // );
                 continue;
             }
         }
-        println!(
-            "debug: We should count the {}-{} game on {}.",
-            game.visitor, game.home, game.completion_date
-        );
+        // println!(
+        //     "debug: We should count the {}-{} game on {}.",
+        //     game.visitor, game.home, game.completion_date
+        // );
         if game.outcome == Outcome::HomeWon {
             standings.entry(game.home.clone()).or_default().wins += 1;
             standings.entry(game.visitor.clone()).or_default().losses += 1;
@@ -250,16 +250,16 @@ pub fn calculate_standings(
             standings.entry(game.visitor.clone()).or_default().wins += 1;
             standings.entry(game.home.clone()).or_default().losses += 1;
         }
-        let debug_team = "HOU";
-        if game.home == debug_team || game.visitor == debug_team {
-            println!(
-                "debug: After the game on {}, {} is {}-{}",
-                game.completion_date,
-                debug_team,
-                standings[debug_team].wins,
-                standings[debug_team].losses
-            );
-        }
+        // let debug_team = "HOU";
+        // if game.home == debug_team || game.visitor == debug_team {
+        //     println!(
+        //         "debug: After the game on {}, {} is {}-{}",
+        //         game.completion_date,
+        //         debug_team,
+        //         standings[debug_team].wins,
+        //         standings[debug_team].losses
+        //     );
+        // }
         // If all of these conditions fail it could be a tie so we just don't count it in the standings. We might want to do something with ties later on.
     }
 
@@ -641,6 +641,39 @@ pub fn recurse_wild_card_scenarios(
     assumed_division_winners: &HashSet<String>,
     team: &String,
 ) -> MatchupsResult {
+    // Recursion happens entirely inside recurse_wild_card_scenarios_raw, which just
+    // accumulates raw (assumptions, message) failures without formatting them. That way
+    // we dedupe and label the failures exactly once here, instead of every recursive
+    // level re-wrapping (and re-re-wrapping) the messages from the levels below it.
+    match recurse_wild_card_scenarios_raw(
+        teams,
+        season_parameters,
+        standings,
+        max_wins,
+        remaining_matchups,
+        open_division_slots,
+        wild_card_slots,
+        rivals,
+        assumed_division_winners,
+        team,
+    ) {
+        Ok(()) => MatchupsResult::Okay,
+        Err(failures) => MatchupsResult::Bad(dedupe_and_format_failures(failures)),
+    }
+}
+
+fn recurse_wild_card_scenarios_raw(
+    teams: &HashMap<String, TeamInfo>,
+    season_parameters: &SeasonParameters,
+    standings: &HashMap<String, Record>,
+    max_wins: &HashMap<String, u32>,
+    remaining_matchups: &HashMap<(String, String), u32>,
+    open_division_slots: &Vec<(String, usize)>,
+    wild_card_slots: &usize,
+    rivals: &HashSet<String>,
+    assumed_division_winners: &HashSet<String>,
+    team: &String,
+) -> Result<(), Vec<(HashSet<String>, String)>> {
     let mut next_open_division_slots = open_division_slots.clone();
     if let Some((this_division, division_slots)) = next_open_division_slots.pop() {
         // for this division we consider every possibility of who might win
@@ -652,7 +685,7 @@ pub fn recurse_wild_card_scenarios(
         let division_winning_subsets = rivals_in_this_division
             .into_iter()
             .combinations(division_slots);
-        let mut all_failures = HashSet::new();
+        let mut all_failures: Vec<(HashSet<String>, String)> = Vec::new();
         for subset in division_winning_subsets {
             let mut remaining_rivals = rivals.clone();
             let mut next_division_winners = assumed_division_winners.clone();
@@ -664,7 +697,7 @@ pub fn recurse_wild_card_scenarios(
                 "debug: Considering the situation for {} where the {} division winners are {:?} and the wild card remaining_rivals are {:?}...",
                 team, this_division, next_division_winners, remaining_rivals
             );
-            match recurse_wild_card_scenarios(
+            match recurse_wild_card_scenarios_raw(
                 teams,
                 season_parameters,
                 standings,
@@ -676,37 +709,59 @@ pub fn recurse_wild_card_scenarios(
                 &next_division_winners,
                 team,
             ) {
-                MatchupsResult::Okay => {
-                    return MatchupsResult::Okay;
-                }
-                MatchupsResult::Bad(s) => {
-                    all_failures.insert(s);
-                }
+                Ok(()) => return Ok(()),
+                Err(failures) => all_failures.extend(failures),
             }
         }
-        // if there were a way to contend we would have returned Okay above and broken out. but we didn't. So let's
-        // return all the failures.
-        // if let Some(combined_message) = all_failures.iter().min() {
-        //     MatchupsResult::Bad(combined_message.clone())
-        // } else {
-        //     panic!("How can all_failures be empty?")
-        // }
-        let combined_message = all_failures.iter().join(" ");
-        MatchupsResult::Bad(combined_message)
+        // if there were a way to contend we would have returned Ok above and broken out. but we didn't. So let's
+        // bubble up all the failures, still tagged with the assumptions that produced them.
+        Err(all_failures)
     } else {
         // no one in "rivals" is going to win a division now. But there might be more than one wild card slot.
-        check_internal_matchups(
+        match check_internal_matchups(
             remaining_matchups,
             standings,
             team,
             max_wins.get(team).unwrap(),
             &rivals.into_iter().cloned().collect(),
             wild_card_slots,
-            &format!(
-                "Assuming the division winners are {:?}, ",
-                assumed_division_winners
-            ), // not using label for now but I might later.
-        )
+            &format!(""), // not using label for now but I might later.
+        ) {
+            MatchupsResult::Okay => Ok(()),
+            MatchupsResult::Bad(s) => Err(vec![(assumed_division_winners.clone(), s)]),
+        }
+    }
+}
+
+fn dedupe_and_format_failures(failures: Vec<(HashSet<String>, String)>) -> String {
+    // The same underlying failure message can show up under multiple sets of assumed
+    // division winners, so dedupe by message and note how many assumption sets hit it.
+    let mut assumption_sets_by_message: HashMap<String, usize> = HashMap::new();
+    for (_assumed_winners, message) in failures.into_iter() {
+        *assumption_sets_by_message.entry(message).or_insert(0) += 1;
+    }
+    if assumption_sets_by_message.len() == 1 {
+        let (only_message, _) = assumption_sets_by_message.iter().min().unwrap();
+        only_message.clone()
+    } else {
+        let mut unique_messages: Vec<String> = assumption_sets_by_message
+            .into_iter()
+            .map(|(message, count)| {
+                if count > 1 {
+                    format!(
+                        "Under {} different sets of division-winner assumptions, {}",
+                        count, message
+                    )
+                } else {
+                    format!(
+                        "Under one specific set of division-winner assumptions, {}",
+                        message
+                    )
+                }
+            })
+            .collect();
+        unique_messages.sort();
+        unique_messages.iter().join(" ")
     }
 }
 
@@ -1041,10 +1096,18 @@ fn iter_sorted<T: Ord>(iter: impl Iterator<Item = T>) -> impl Iterator<Item = T>
 }
 
 pub fn parameters_for_year(year: &u32) -> SeasonParameters {
-    if (*year >= 1995) && (*year <= 2010) {
+    if (*year >= 1995) && (*year <= 2011) {
         SeasonParameters {
             winners_per_division: 1,
             wild_card_count: 1,
+            special_message: None,
+            use_winning_percentage: false,
+            ties_ok: true,
+        }
+    } else if ((*year >= 2012) && (*year <= 2019)) || *year == 2021 {
+        SeasonParameters {
+            winners_per_division: 1,
+            wild_card_count: 2,
             special_message: None,
             use_winning_percentage: false,
             ties_ok: true,
@@ -1061,8 +1124,9 @@ pub fn format_list(strings: &Vec<String>) -> String {
         _ => {
             let (last_string, all_but_last) = strings.split_last().unwrap();
             let last_formatted = format!("and {}", last_string);
-            all_but_last.to_vec().push(last_formatted);
-            all_but_last.join(", ")
+            let mut output_vec = all_but_last.to_vec();
+            output_vec.push(last_formatted);
+            output_vec.join(", ")
         }
     }
 }
@@ -1236,6 +1300,12 @@ pub fn run_one_year_retro(year: &u32) {
             }
             for message in wild_card_messages {
                 println!("{}", message);
+            }
+            println!("debug: Are Cleveland contending for the wild card tomorrow? {:?} Are they contending today? {:?}", tomorrows_wild_card_contenders, todays_wild_card_contenders);
+            for (team, _status) in tomorrows_wild_card_contenders.iter() {
+                if !todays_wild_card_contenders.contains_key(team) {
+                    panic!("{team} will be in contention tomorrow but they aren't today. This is a bug.")
+                }
             }
             eliminated_teams = Vec::new();
             for (team, _status) in todays_wild_card_contenders.iter() {
