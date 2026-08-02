@@ -1334,3 +1334,242 @@ pub fn run_one_year_retro(year: &u32) {
         tomorrows_date_string = date_string;
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn parse_retrosheet_date_parses_yyyymmdd() {
+        let date = parse_retrosheet_date("19990701").unwrap();
+        assert_eq!(date, NaiveDate::from_ymd_opt(1999, 7, 1).unwrap());
+    }
+
+    #[test]
+    fn parse_retrosheet_date_rejects_garbage() {
+        assert!(parse_retrosheet_date("not-a-date").is_err());
+    }
+
+    #[test]
+    fn alphabetical_matchups_are_order_independent() {
+        let mut matchups: HashMap<(String, String), u32> = HashMap::new();
+        increment_alphabetical(&mut matchups, "NYA".to_string(), "BOS".to_string());
+        increment_alphabetical(&mut matchups, "BOS".to_string(), "NYA".to_string());
+        assert_eq!(
+            get_alphabetical(&matchups, "NYA".to_string(), "BOS".to_string()),
+            Some(2)
+        );
+        assert_eq!(
+            get_alphabetical(&matchups, "BOS".to_string(), "NYA".to_string()),
+            Some(2)
+        );
+        assert_eq!(
+            get_alphabetical(&matchups, "SEA".to_string(), "HOU".to_string()),
+            None
+        );
+    }
+
+    #[test]
+    fn sum_of_wins_adds_up_rivals_records() {
+        let mut standings: HashMap<String, Record> = HashMap::new();
+        standings.insert(
+            "HOU".to_string(),
+            Record {
+                wins: 90,
+                losses: 60,
+            },
+        );
+        standings.insert(
+            "SEA".to_string(),
+            Record {
+                wins: 85,
+                losses: 65,
+            },
+        );
+        let rivals = vec!["HOU".to_string(), "SEA".to_string()];
+        assert_eq!(sum_of_wins(&standings, &rivals), 175);
+    }
+
+    #[test]
+    fn format_list_handles_zero_one_two_and_many() {
+        assert_eq!(format_list(&vec![]), "");
+        assert_eq!(format_list(&vec!["A".to_string()]), "A");
+        assert_eq!(
+            format_list(&vec!["A".to_string(), "B".to_string()]),
+            "A and B"
+        );
+        assert_eq!(
+            format_list(&vec!["A".to_string(), "B".to_string(), "C".to_string()]),
+            "A, B, and C"
+        );
+    }
+
+    #[test]
+    fn dedupe_and_format_failures_leaves_a_single_message_alone() {
+        let mut assumptions: HashSet<String> = HashSet::new();
+        assumptions.insert("ARI".to_string());
+        let failures = vec![(
+            assumptions,
+            "HOU can only allow X to win 18 games.".to_string(),
+        )];
+        assert_eq!(
+            dedupe_and_format_failures(failures),
+            "HOU can only allow X to win 18 games."
+        );
+    }
+
+    #[test]
+    fn dedupe_and_format_failures_ignores_repeats_when_only_one_distinct_message() {
+        // A single distinct message is returned as-is, even if it showed up under
+        // multiple assumption sets: dedupe_and_format_failures only starts labeling
+        // messages with their assumption-set counts once there's more than one to
+        // tell apart.
+        let mut assumptions_a: HashSet<String> = HashSet::new();
+        assumptions_a.insert("ARI".to_string());
+        let mut assumptions_b: HashSet<String> = HashSet::new();
+        assumptions_b.insert("SFN".to_string());
+        let failures = vec![
+            (
+                assumptions_a,
+                "HOU can only allow X to win 18 games.".to_string(),
+            ),
+            (
+                assumptions_b,
+                "HOU can only allow X to win 18 games.".to_string(),
+            ),
+        ];
+        assert_eq!(
+            dedupe_and_format_failures(failures),
+            "HOU can only allow X to win 18 games."
+        );
+    }
+
+    #[test]
+    fn dedupe_and_format_failures_labels_each_distinct_message_with_its_count() {
+        let mut assumptions_a: HashSet<String> = HashSet::new();
+        assumptions_a.insert("ARI".to_string());
+        let mut assumptions_b: HashSet<String> = HashSet::new();
+        assumptions_b.insert("SFN".to_string());
+        let mut assumptions_c: HashSet<String> = HashSet::new();
+        assumptions_c.insert("LAN".to_string());
+        let failures = vec![
+            (
+                assumptions_a,
+                "HOU can only allow X to win 18 games.".to_string(),
+            ),
+            (
+                assumptions_b,
+                "HOU can only allow X to win 18 games.".to_string(),
+            ),
+            (
+                assumptions_c,
+                "SEA can only allow Y to win 20 games.".to_string(),
+            ),
+        ];
+        assert_eq!(
+            dedupe_and_format_failures(failures),
+            "Under 2 different sets of division-winner assumptions, HOU can only allow X to win 18 games. Under one specific set of division-winner assumptions, SEA can only allow Y to win 20 games."
+        );
+    }
+
+    #[test]
+    fn check_internal_matchups_okay_when_rivals_have_room() {
+        let mut standings: HashMap<String, Record> = HashMap::new();
+        standings.insert(
+            "SEA".to_string(),
+            Record {
+                wins: 80,
+                losses: 70,
+            },
+        );
+        standings.insert(
+            "HOU".to_string(),
+            Record {
+                wins: 80,
+                losses: 70,
+            },
+        );
+        let mut remaining_matchups: HashMap<(String, String), u32> = HashMap::new();
+        increment_alphabetical(
+            &mut remaining_matchups,
+            "SEA".to_string(),
+            "HOU".to_string(),
+        );
+        let rivals = vec!["SEA".to_string(), "HOU".to_string()];
+        let result = check_internal_matchups(
+            &remaining_matchups,
+            &standings,
+            &"OAK".to_string(),
+            &82,
+            &rivals,
+            &1,
+            &String::new(),
+        );
+        assert!(matches!(result, MatchupsResult::Okay));
+    }
+
+    #[test]
+    fn check_internal_matchups_bad_when_rivals_must_beat_each_other() {
+        let mut standings: HashMap<String, Record> = HashMap::new();
+        standings.insert(
+            "SEA".to_string(),
+            Record {
+                wins: 81,
+                losses: 70,
+            },
+        );
+        standings.insert(
+            "HOU".to_string(),
+            Record {
+                wins: 81,
+                losses: 70,
+            },
+        );
+        let mut remaining_matchups: HashMap<(String, String), u32> = HashMap::new();
+        // SEA and HOU play each other 3 more times but can each only afford to win 1 more game,
+        // so together they can't help but exceed the cap of 2 (only one slot is open).
+        for _ in 0..3 {
+            increment_alphabetical(
+                &mut remaining_matchups,
+                "SEA".to_string(),
+                "HOU".to_string(),
+            );
+        }
+        let rivals = vec!["SEA".to_string(), "HOU".to_string()];
+        let result = check_internal_matchups(
+            &remaining_matchups,
+            &standings,
+            &"OAK".to_string(),
+            &82,
+            &rivals,
+            &1,
+            &String::new(),
+        );
+        assert!(matches!(result, MatchupsResult::Bad(_)));
+    }
+
+    #[test]
+    fn calculate_max_wins_subtracts_losses_from_season_length() {
+        let mut standings: HashMap<String, Record> = HashMap::new();
+        standings.insert(
+            "HOU".to_string(),
+            Record {
+                wins: 90,
+                losses: 60,
+            },
+        );
+        let mut teams: HashMap<String, TeamInfo> = HashMap::new();
+        teams.insert(
+            "HOU".to_string(),
+            TeamInfo {
+                display_name: "Astros".to_string(),
+                league: "AL".to_string(),
+                division: "AL West".to_string(),
+            },
+        );
+        let mut season_lengths: HashMap<String, u32> = HashMap::new();
+        season_lengths.insert("AL".to_string(), 162);
+        let max_wins = calculate_max_wins(&standings, &teams, &season_lengths, false);
+        assert_eq!(max_wins["HOU"], 102);
+    }
+}
