@@ -598,7 +598,7 @@ pub fn wild_card_contenders(
             })
             .into_iter()
             .collect();
-        println!("debug: Going to recurse wild card scenarios for {} with assumed_division_winners {:?} next_open_division_slots {:?} and open_wild_card_slots {:?}", team, assumed_division_winners, next_open_division_slots, open_wild_card_slots);
+        println!("debug: Going to recurse wild card scenarios for {} with assumed_division_winners {:?} next_open_division_slots {:?}, wild card slots conceded to {:?}, and open_wild_card_slots {:?}", team, assumed_division_winners, next_open_division_slots, teams_we_cant_catch, open_wild_card_slots);
         match recurse_wild_card_scenarios(
             teams,
             season_parameters,
@@ -615,7 +615,7 @@ pub fn wild_card_contenders(
                 contenders.insert(team.clone(), ContentionStatus::InContention);
             }
             MatchupsResult::Bad(failures) => {
-                messages.push(dedupe_and_format_failures(failures));
+                messages.push(format!("{}", dedupe_and_format_failures(failures)));
                 let display_name = teams.get(team).unwrap().display_name.clone();
                 messages.push(format!("It looked like the {} were in wildcard contention after {} but the remaining intra-contender games ruled them out.", display_name, date));
             }
@@ -687,7 +687,10 @@ pub fn recurse_wild_card_scenarios(
             max_wins.get(team).unwrap(),
             &rivals.into_iter().cloned().collect(),
             wild_card_slots,
-            &format!(""), // not using label for now but I might later.
+            &format!(
+                "Assuming the division winners are {:?}, ",
+                assumed_division_winners
+            ), // not using label for now but I might later.
         )
     }
 }
@@ -836,7 +839,7 @@ pub fn division_contenders(
                 contenders.insert(team.clone(), ContentionStatus::InContention);
             }
             MatchupsResult::Bad(s) => {
-                println!("{:?}", s);
+                println!("{}", dedupe_and_format_failures(s));
                 let display_name = teams.get(team).unwrap().display_name.clone();
                 println!("It looked like the {} were in contention after {} but the remaining intra-division games ruled them out.", display_name, date);
             }
@@ -983,7 +986,7 @@ pub fn check_internal_matchups_for_last_slot(
                 let mut printable_subset = subset.clone();
                 printable_subset.sort();
                 let message = str::replace(
-                    &format!("{}{} can only allow {:?} to win {} total games but they have {} games left against each other.", label, team, printable_subset, subset_allowable_wins, total_matchups),
+                    &format!("{} can only allow {:?} to win {} total games but they have {} games left against each other.",  team, printable_subset, subset_allowable_wins, total_matchups),
                     "\"", 
                     "'");
                 return MatchupsResult::Bad(vec![(label.clone(), message)]);

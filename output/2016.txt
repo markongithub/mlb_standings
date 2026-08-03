@@ -34,9 +34,7 @@ The St. Louis Cardinals were eliminated from the NLC title on 20160915 with 16 g
 TBA can only allow ['SEA', 'TOR'] to win 1 total games but they have 3 games left against each other.
 It looked like the Tampa Bay Rays were in wildcard contention after 20160914 but the remaining intra-contender games ruled them out.
 The Los Angeles Angels were eliminated from AL wildcard contention on 20160915 with 16 games left to play.
-TBA can only allow ['BAL', 'NYA'] to win 2 total games but they have 3 games left against each other.
-TBA can only allow ['BAL', 'TOR'] to win 0 total games but they have 3 games left against each other.
-TBA can only allow ['NYA', 'TOR'] to win 2 total games but they have 4 games left against each other.
+Under 9 different sets of assumptions, TBA can only allow ['BAL', 'TOR'] to win 0 total games but they have 3 games left against each other. Under one specific set of assumptions, TBA can only allow ['BAL', 'NYA'] to win 2 total games but they have 3 games left against each other. Under one specific set of assumptions, TBA can only allow ['NYA', 'TOR'] to win 2 total games but they have 4 games left against each other.
 It looked like the Tampa Bay Rays were in wildcard contention after 20160913 but the remaining intra-contender games ruled them out.
 The Tampa Bay Rays were eliminated from AL wildcard contention on 20160913 with 18 games left to play.
 TBA can only allow ['BAL', 'BOS'] to win 2 total games but they have 7 games left against each other.

@@ -21,7 +21,7 @@ fn main() {
     let args = Args::parse();
 
     let games = match parse_game_log(&args.game_log) {
-        Ok(g) => game_log_to_played(&g),
+        Ok(g) => game_log_to_played(&3001, &g),
         Err(e) => {
             eprintln!("Error: {e}");
             process::exit(1);

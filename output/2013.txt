@@ -2,7 +2,7 @@ This season has 30 teams.
 The top 1 teams from each division go to the postseason, plus 2 wild cards.
 The AL has 162 games per team.
 The NL has 162 games per team.
-The regular season ended with a tie for the AL wild card between the Tampa Bay Rays and the Texas Rangers.
+The regular season ended with a tie for the AL wild card between the Cleveland Indians, the Tampa Bay Rays, and the Texas Rangers.
 The Pittsburgh Pirates were eliminated from the NLC title on 20130927 with 2 games left to play.
 The Cincinnati Reds were eliminated from the NLC title on 20130925 with 3 games left to play.
 The Cleveland Indians were eliminated from the ALC title on 20130925 with 4 games left to play.
@@ -20,9 +20,7 @@ The Arizona Diamondbacks were eliminated from the NLW title on 20130919 with 10 
 The Baltimore Orioles were eliminated from the ALE title on 20130919 with 10 games left to play.
 TOR can only allow ['KCA', 'TEX'] to win 2 total games but they have 3 games left against each other.
 It looked like the Toronto Blue Jays were in wildcard contention after 20130916 but the remaining intra-contender games ruled them out.
-TOR can only allow ['BAL', 'TBA'] to win 2 total games but they have 4 games left against each other.
-TOR can only allow ['CLE', 'KCA', 'TEX'] to win 3 total games but they have 6 games left against each other.
-TOR can only allow ['TBA', 'TEX'] to win 0 total games but they have 4 games left against each other.
+Under 8 different sets of assumptions, TOR can only allow ['TBA', 'TEX'] to win 0 total games but they have 4 games left against each other. Under one specific set of assumptions, TOR can only allow ['BAL', 'TBA'] to win 2 total games but they have 4 games left against each other. Under one specific set of assumptions, TOR can only allow ['CLE', 'KCA', 'TEX'] to win 3 total games but they have 6 games left against each other.
 It looked like the Toronto Blue Jays were in wildcard contention after 20130915 but the remaining intra-contender games ruled them out.
 The New York Yankees were eliminated from the ALE title on 20130915 with 12 games left to play.
 The Toronto Blue Jays were eliminated from AL wildcard contention on 20130915 with 13 games left to play.
