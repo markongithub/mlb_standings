@@ -90,7 +90,8 @@ pub fn parse_game_log(path: &str) -> Result<Vec<LoggedGame>, Box<dyn Error>> {
             weekday: field(&row, 2),
             visitor: field(&row, 3),
             visitor_league: field(&row, 4),
-            visitor_game_num: parse_u32(&row, 5).ok_or("missing visitor game num")?,
+            visitor_game_num: parse_u32(&row, 5)
+                .ok_or(format!("missing visitor game num in row {:?}", row))?,
             home: field(&row, 6),
             home_league: field(&row, 7),
             home_game_num: parse_u32(&row, 8).ok_or("missing home game num")?,
@@ -130,10 +131,10 @@ pub struct ScheduledGame {
     pub makeup_date: String,
 }
 
-pub fn parse_schedule(path: &str) -> Result<Vec<ScheduledGame>, Box<dyn Error>> {
+pub fn parse_schedule(path: &str, has_headers: bool) -> Result<Vec<ScheduledGame>, Box<dyn Error>> {
     let mut games = Vec::new();
     let mut rdr = ReaderBuilder::new()
-        .has_headers(false)
+        .has_headers(has_headers)
         .from_reader(File::open(path)?);
 
     println!("debug: Iterating through schedule records...");
@@ -145,7 +146,8 @@ pub fn parse_schedule(path: &str) -> Result<Vec<ScheduledGame>, Box<dyn Error>> 
                 day_of_week: field(&row, 2),
                 visitor: field(&row, 3),
                 visitor_league: field(&row, 4),
-                visitor_game_num: parse_u32(&row, 5).ok_or("missing visitor game num")?,
+                visitor_game_num: parse_u32(&row, 5)
+                    .ok_or(format!("missing visitor game num in row {:?}", row))?,
                 home: field(&row, 6),
                 home_league: field(&row, 7),
                 home_game_num: parse_u32(&row, 8).ok_or("missing home game num")?,
@@ -287,7 +289,7 @@ pub fn is_tiebreaker(year: &u32, game: &LoggedGame) -> bool {
     ];
     for (tb_year, tb_team, max_game) in max_games_by_year_and_home_team {
         if tb_year == *year && (game.home == tb_team || game.visitor == tb_team) {
-            return ((game.home_game_num > max_game) || (game.visitor_game_num > max_game));
+            return (game.home_game_num > max_game) || (game.visitor_game_num > max_game);
         }
     }
     false
@@ -1156,12 +1158,16 @@ pub fn format_team_id_list(
 
 pub fn run_one_year_retro(year: &u32) {
     let game_log =
-        parse_game_log(&format!("../non_git_data/retrosheet_2022/gl{year}.txt")).unwrap();
+        parse_game_log(&format!("../non_git_data/retrosheet_2026/gl{year}.txt")).unwrap();
     println!("debug: There are {} logged games.", game_log.len());
-    let schedule =
-        parse_schedule(&format!("../non_git_data/retrosheet_2022/{year}SKED.TXT")).unwrap();
+    let schedule_has_headers = !matches!(year, 1904 | 1921 | 1933);
+    let schedule = parse_schedule(
+        &format!("../non_git_data/retrosheet_2026/{year}schedule.csv"),
+        schedule_has_headers,
+    )
+    .unwrap();
     let current_names =
-        parse_current_names("../non_git_data/retrosheet_2022/CurrentNames.csv").unwrap();
+        parse_current_names("../non_git_data/retrosheet_2026/CurrentNames.csv").unwrap();
     let teams = teams_for_year(&current_names, &year);
     let params = parameters_for_year(&year);
     if let Some(ref special_message) = params.special_message {
@@ -1257,7 +1263,7 @@ pub fn run_one_year_retro(year: &u32) {
                     .or_default()
                     .push(team.clone());
             }
-            for (division, winners) in winners_by_division {
+            for (division, winners) in iter_sorted(winners_by_division.iter()) {
                 if winners.len() > params.winners_per_division {
                     println!(
                         "The regular season ended with a tie in the {} between {}.",
