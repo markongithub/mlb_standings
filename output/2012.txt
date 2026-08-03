@@ -50,9 +50,9 @@ CHN can only allow ['LAN', 'SLN'] to win 1 total games but they have 4 games lef
 It looked like the Chicago Cubs were in wildcard contention after 20120912 but the remaining intra-contender games ruled them out.
 CHN can only allow ['LAN', 'SLN'] to win 1 total games but they have 4 games left against each other.
 It looked like the Chicago Cubs were in wildcard contention after 20120911 but the remaining intra-contender games ruled them out.
-CLE can only allow ['NYA', 'TBA'] to win 2 total games but they have 3 games left against each other.
+CLE can only allow ['BAL', 'TBA'] to win 2 total games but they have 5 games left against each other.
 It looked like the Cleveland Indians were in wildcard contention after 20120911 but the remaining intra-contender games ruled them out.
-MIN can only allow ['NYA', 'TBA'] to win 2 total games but they have 3 games left against each other.
+MIN can only allow ['BAL', 'TBA'] to win 2 total games but they have 5 games left against each other.
 It looked like the Minnesota Twins were in wildcard contention after 20120911 but the remaining intra-contender games ruled them out.
 The Colorado Rockies were eliminated from the NLW title on 20120911 with 21 games left to play.
 CHN can only allow ['LAN', 'SLN'] to win 3 total games but they have 4 games left against each other.
