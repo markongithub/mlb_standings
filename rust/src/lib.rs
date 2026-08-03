@@ -534,6 +534,7 @@ pub fn wild_card_contenders(
             if teams_i_cant_catch.len() + teams_i_can_only_tie.len()
                 < season_parameters.wild_card_count
             {
+                println!("debug: Therefore {team} is in contention.");
                 naive_contenders.insert(team.clone(), ContentionStatus::InContention);
             } else if teams_i_cant_catch.len() < season_parameters.wild_card_count {
                 if season_parameters.ties_ok {
@@ -583,12 +584,6 @@ pub fn wild_card_contenders(
                 season_parameters.winners_per_division - ignored,
             ));
         }
-        for (division, ignored) in ignored_teams_by_division_by_team[team].iter() {
-            next_open_division_slots.push((
-                division.clone(),
-                season_parameters.winners_per_division - ignored.len(),
-            ));
-        }
         let open_wild_card_slots =
             season_parameters.wild_card_count - teams_we_cant_catch[team].len();
         if !real_rivals.contains_key(team) {
@@ -619,8 +614,8 @@ pub fn wild_card_contenders(
             MatchupsResult::Okay => {
                 contenders.insert(team.clone(), ContentionStatus::InContention);
             }
-            MatchupsResult::Bad(s) => {
-                messages.push(s);
+            MatchupsResult::Bad(failures) => {
+                messages.push(dedupe_and_format_failures(failures));
                 let display_name = teams.get(team).unwrap().display_name.clone();
                 messages.push(format!("It looked like the {} were in wildcard contention after {} but the remaining intra-contender games ruled them out.", display_name, date));
             }
@@ -641,39 +636,6 @@ pub fn recurse_wild_card_scenarios(
     assumed_division_winners: &HashSet<String>,
     team: &String,
 ) -> MatchupsResult {
-    // Recursion happens entirely inside recurse_wild_card_scenarios_raw, which just
-    // accumulates raw (assumptions, message) failures without formatting them. That way
-    // we dedupe and label the failures exactly once here, instead of every recursive
-    // level re-wrapping (and re-re-wrapping) the messages from the levels below it.
-    match recurse_wild_card_scenarios_raw(
-        teams,
-        season_parameters,
-        standings,
-        max_wins,
-        remaining_matchups,
-        open_division_slots,
-        wild_card_slots,
-        rivals,
-        assumed_division_winners,
-        team,
-    ) {
-        Ok(()) => MatchupsResult::Okay,
-        Err(failures) => MatchupsResult::Bad(dedupe_and_format_failures(failures)),
-    }
-}
-
-fn recurse_wild_card_scenarios_raw(
-    teams: &HashMap<String, TeamInfo>,
-    season_parameters: &SeasonParameters,
-    standings: &HashMap<String, Record>,
-    max_wins: &HashMap<String, u32>,
-    remaining_matchups: &HashMap<(String, String), u32>,
-    open_division_slots: &Vec<(String, usize)>,
-    wild_card_slots: &usize,
-    rivals: &HashSet<String>,
-    assumed_division_winners: &HashSet<String>,
-    team: &String,
-) -> Result<(), Vec<(HashSet<String>, String)>> {
     let mut next_open_division_slots = open_division_slots.clone();
     if let Some((this_division, division_slots)) = next_open_division_slots.pop() {
         // for this division we consider every possibility of who might win
@@ -685,19 +647,19 @@ fn recurse_wild_card_scenarios_raw(
         let division_winning_subsets = rivals_in_this_division
             .into_iter()
             .combinations(division_slots);
-        let mut all_failures: Vec<(HashSet<String>, String)> = Vec::new();
+        let mut all_failures: Vec<(String, String)> = Vec::new();
         for subset in division_winning_subsets {
             let mut remaining_rivals = rivals.clone();
             let mut next_division_winners = assumed_division_winners.clone();
-            for division_winner in subset.iter() {
+            for division_winner in subset.clone().iter() {
                 remaining_rivals.remove(*division_winner);
                 next_division_winners.insert((*division_winner).clone());
             }
             println!(
-                "debug: Considering the situation for {} where the {} division winners are {:?} and the wild card remaining_rivals are {:?}...",
-                team, this_division, next_division_winners, remaining_rivals
+                "debug: Considering the situation for {} where the newly added {} division winners are {:?} so the total division winners are {:?} and the wild card remaining_rivals are {:?}...",
+                team, this_division, subset, next_division_winners, remaining_rivals
             );
-            match recurse_wild_card_scenarios_raw(
+            match recurse_wild_card_scenarios(
                 teams,
                 season_parameters,
                 standings,
@@ -709,16 +671,16 @@ fn recurse_wild_card_scenarios_raw(
                 &next_division_winners,
                 team,
             ) {
-                Ok(()) => return Ok(()),
-                Err(failures) => all_failures.extend(failures),
+                MatchupsResult::Okay => return MatchupsResult::Okay,
+                MatchupsResult::Bad(failures) => all_failures.extend(failures),
             }
         }
         // if there were a way to contend we would have returned Ok above and broken out. but we didn't. So let's
         // bubble up all the failures, still tagged with the assumptions that produced them.
-        Err(all_failures)
+        MatchupsResult::Bad(all_failures)
     } else {
         // no one in "rivals" is going to win a division now. But there might be more than one wild card slot.
-        match check_internal_matchups(
+        check_internal_matchups(
             remaining_matchups,
             standings,
             team,
@@ -726,14 +688,11 @@ fn recurse_wild_card_scenarios_raw(
             &rivals.into_iter().cloned().collect(),
             wild_card_slots,
             &format!(""), // not using label for now but I might later.
-        ) {
-            MatchupsResult::Okay => Ok(()),
-            MatchupsResult::Bad(s) => Err(vec![(assumed_division_winners.clone(), s)]),
-        }
+        )
     }
 }
 
-fn dedupe_and_format_failures(failures: Vec<(HashSet<String>, String)>) -> String {
+fn dedupe_and_format_failures(failures: Vec<(String, String)>) -> String {
     // The same underlying failure message can show up under multiple sets of assumed
     // division winners, so dedupe by message and note how many assumption sets hit it.
     let mut assumption_sets_by_message: HashMap<String, usize> = HashMap::new();
@@ -748,15 +707,9 @@ fn dedupe_and_format_failures(failures: Vec<(HashSet<String>, String)>) -> Strin
             .into_iter()
             .map(|(message, count)| {
                 if count > 1 {
-                    format!(
-                        "Under {} different sets of division-winner assumptions, {}",
-                        count, message
-                    )
+                    format!("Under {} different sets of assumptions, {}", count, message)
                 } else {
-                    format!(
-                        "Under one specific set of division-winner assumptions, {}",
-                        message
-                    )
+                    format!("Under one specific set of assumptions, {}", message)
                 }
             })
             .collect();
@@ -883,7 +836,7 @@ pub fn division_contenders(
                 contenders.insert(team.clone(), ContentionStatus::InContention);
             }
             MatchupsResult::Bad(s) => {
-                println!("{}", s);
+                println!("{:?}", s);
                 let display_name = teams.get(team).unwrap().display_name.clone();
                 println!("It looked like the {} were in contention after {} but the remaining intra-division games ruled them out.", display_name, date);
             }
@@ -895,7 +848,7 @@ pub fn division_contenders(
 #[derive(Debug, Clone)]
 pub enum MatchupsResult {
     Okay,
-    Bad(String),
+    Bad(Vec<(String, String)>),
 }
 
 pub fn sum_of_wins(standings: &HashMap<String, Record>, rivals: &Vec<String>) -> u32 {
@@ -912,7 +865,65 @@ pub fn check_internal_matchups(
     label: &String,
 ) -> MatchupsResult {
     println!(
-        "debug: checking internal matchups among {}'s rivals, {:?}",
+        "debug: checking internal matchups among {}'s rivals for the last {} wild card slot(s), {:?}",
+        team, slots, rivals
+    );
+    if *slots > rivals.len() {
+        return MatchupsResult::Okay;
+    }
+    let slots_to_concede = slots - 1;
+
+    let subsets_to_ignore: Vec<HashSet<String>> = rivals
+        .clone()
+        .into_iter()
+        .combinations(slots_to_concede)
+        .map(|comb| comb.into_iter().collect())
+        .collect();
+    let mut all_failures: Vec<(String, String)> = Vec::new();
+
+    for subset in subsets_to_ignore {
+        let remaining_rivals: Vec<String> = rivals
+            .clone()
+            .into_iter()
+            .filter(|t| !subset.contains(t))
+            .collect();
+        println!("debug: Considering the case where {} concedes wild card slots to {:?} and our remaining rivals are {:?}", team, subset, remaining_rivals);
+        let inner_result = check_internal_matchups_for_last_slot(
+            remaining_matchups,
+            standings,
+            team,
+            max_wins,
+            &remaining_rivals,
+            label,
+        );
+        match inner_result {
+            MatchupsResult::Okay => return MatchupsResult::Okay,
+            MatchupsResult::Bad(failures) => {
+                println!(
+                    "debug: Well that didn't work out for {} because {:?}. Maybe we can try another one.",
+                    team, failures
+                );
+                all_failures.extend(failures.into_iter());
+            }
+        }
+        println!(
+            "debug: Seems like none of those worked out well for {}",
+            team
+        );
+    }
+    MatchupsResult::Bad(all_failures)
+}
+
+pub fn check_internal_matchups_for_last_slot(
+    remaining_matchups: &HashMap<(String, String), u32>,
+    standings: &HashMap<String, Record>,
+    team: &String,
+    max_wins: &u32,
+    rivals: &Vec<String>,
+    label: &String,
+) -> MatchupsResult {
+    println!(
+        "debug: checking internal matchups among {}'s rivals for the last slot, {:?}",
         team, rivals
     );
     let mut allowable_wins: HashMap<String, u32> = HashMap::new();
@@ -931,7 +942,7 @@ pub fn check_internal_matchups(
     let mut will_this_work: Vec<String> = rivals.clone();
     will_this_work.sort_by_key(|t| standings[t].wins);
     will_this_work.reverse();
-    for subset_size in (slots + 1)..=will_this_work.len() {
+    for subset_size in 2..=will_this_work.len() {
         let subsets: Vec<Vec<String>> = will_this_work
             .clone()
             .into_iter()
@@ -944,10 +955,10 @@ pub fn check_internal_matchups(
                 .then(s2.cmp(s1)) // decreasing by wins but ascending by alphabet
         });
         sorted_subsets.reverse();
-        // println!(
-        //     "debug: {}'s opponents are in sorted_subsets: {:?}",
-        //     team, sorted_subsets
-        // );
+        println!(
+            "debug: {}'s opponents are in sorted_subsets: {:?}",
+            team, sorted_subsets
+        );
         for subset in sorted_subsets {
             let subset_clone_1 = subset.clone();
             let subset_allowable_wins = subset_clone_1
@@ -975,7 +986,7 @@ pub fn check_internal_matchups(
                     &format!("{}{} can only allow {:?} to win {} total games but they have {} games left against each other.", label, team, printable_subset, subset_allowable_wins, total_matchups),
                     "\"", 
                     "'");
-                return MatchupsResult::Bad(message);
+                return MatchupsResult::Bad(vec![(label.clone(), message)]);
             }
         }
     }
@@ -1197,6 +1208,18 @@ pub fn run_one_year_retro(year: &u32) {
             "debug: remaining_matchups after {}: {:?}",
             date_string, remaining_matchups
         );
+        let brute_force_values: Option<u32> = remaining_matchups
+            .values()
+            .try_fold(1, |acc: u32, x: &u32| acc.checked_mul(x + 1));
+        match brute_force_values {
+            Some(number) => println!(
+                "debug: To brute force this we would have to consider {} scenarios.",
+                number
+            ),
+            None => println!(
+                "debug: To brute force this we would have to consider more than 2^32 scenarios.",
+            ),
+        };
         div_contenders = division_contenders(
             &teams,
             &params,
@@ -1406,10 +1429,8 @@ mod tests {
 
     #[test]
     fn dedupe_and_format_failures_leaves_a_single_message_alone() {
-        let mut assumptions: HashSet<String> = HashSet::new();
-        assumptions.insert("ARI".to_string());
         let failures = vec![(
-            assumptions,
+            "ARI".to_string(),
             "HOU can only allow X to win 18 games.".to_string(),
         )];
         assert_eq!(
@@ -1424,17 +1445,13 @@ mod tests {
         // multiple assumption sets: dedupe_and_format_failures only starts labeling
         // messages with their assumption-set counts once there's more than one to
         // tell apart.
-        let mut assumptions_a: HashSet<String> = HashSet::new();
-        assumptions_a.insert("ARI".to_string());
-        let mut assumptions_b: HashSet<String> = HashSet::new();
-        assumptions_b.insert("SFN".to_string());
         let failures = vec![
             (
-                assumptions_a,
+                "ARI".to_string(),
                 "HOU can only allow X to win 18 games.".to_string(),
             ),
             (
-                assumptions_b,
+                "SFN".to_string(),
                 "HOU can only allow X to win 18 games.".to_string(),
             ),
         ];
@@ -1446,12 +1463,9 @@ mod tests {
 
     #[test]
     fn dedupe_and_format_failures_labels_each_distinct_message_with_its_count() {
-        let mut assumptions_a: HashSet<String> = HashSet::new();
-        assumptions_a.insert("ARI".to_string());
-        let mut assumptions_b: HashSet<String> = HashSet::new();
-        assumptions_b.insert("SFN".to_string());
-        let mut assumptions_c: HashSet<String> = HashSet::new();
-        assumptions_c.insert("LAN".to_string());
+        let assumptions_a = "ARI".to_string();
+        let assumptions_b = "SFN".to_string();
+        let assumptions_c = "LAN".to_string();
         let failures = vec![
             (
                 assumptions_a,
@@ -1472,6 +1486,7 @@ mod tests {
         );
     }
 
+    // A clanker wrote the next two. I (mark, a human) have no idea what they do.
     #[test]
     fn check_internal_matchups_okay_when_rivals_have_room() {
         let mut standings: HashMap<String, Record> = HashMap::new();
