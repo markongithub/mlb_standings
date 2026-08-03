@@ -23,7 +23,7 @@ KC1 can only allow ['CHA', 'CLE'] to win 4 total games but they have 6 games lef
 It looked like the Kansas City Athletics were in contention after 19550828 but the remaining intra-division games ruled them out.
 KC1 can only allow ['CHA', 'CLE', 'NYA'] to win 10 total games but they have 12 games left against each other.
 It looked like the Kansas City Athletics were in contention after 19550827 but the remaining intra-division games ruled them out.
-The St. Louis Cardinals were eliminated from the NL title on 19550828 with 27 games left to play.
+The St. Louis Cardinals were eliminated from the NL title on 19550828 with 26 games left to play.
 KC1 can only allow ['CHA', 'CLE', 'NYA'] to win 12 total games but they have 13 games left against each other.
 It looked like the Kansas City Athletics were in contention after 19550826 but the remaining intra-division games ruled them out.
 KC1 can only allow ['CHA', 'CLE', 'NYA'] to win 13 total games but they have 14 games left against each other.
@@ -53,12 +53,12 @@ BAL can only allow ['CHA', 'CLE', 'NYA'] to win 13 total games but they have 15 
 It looked like the Baltimore Orioles were in contention after 19550819 but the remaining intra-division games ruled them out.
 WS1 can only allow ['BOS', 'CHA', 'CLE', 'DET', 'NYA'] to win 49 total games but they have 51 games left against each other.
 It looked like the Washington Senators were in contention after 19550819 but the remaining intra-division games ruled them out.
-The Pittsburgh Pirates were eliminated from the NL title on 19550820 with 32 games left to play.
 BAL can only allow ['BOS', 'CHA', 'CLE', 'NYA'] to win 28 total games but they have 30 games left against each other.
 It looked like the Baltimore Orioles were in contention after 19550818 but the remaining intra-division games ruled them out.
 The Washington Senators were eliminated from the AL title on 19550819 with 38 games left to play.
 BAL can only allow ['BOS', 'CHA', 'CLE', 'DET', 'NYA'] to win 45 total games but they have 53 games left against each other.
 It looked like the Baltimore Orioles were in contention after 19550817 but the remaining intra-division games ruled them out.
+The Pittsburgh Pirates were eliminated from the NL title on 19550818 with 33 games left to play.
 BAL can only allow ['BOS', 'CHA', 'CLE', 'DET', 'NYA'] to win 47 total games but they have 55 games left against each other.
 It looked like the Baltimore Orioles were in contention after 19550816 but the remaining intra-division games ruled them out.
 BAL can only allow ['BOS', 'CHA', 'CLE', 'DET', 'NYA'] to win 50 total games but they have 57 games left against each other.

@@ -1,40 +1,34 @@
 This season has 12 teams.
 The top 1 teams from each division go to the postseason, plus 0 wild cards.
 The NL has 154 games per team.
-The Baltimore Orioles were eliminated from the NL title on 18981015 with 5 games left to play.
+The Baltimore Orioles were eliminated from the NL title on 18981015 with 6 games left to play.
 The Cincinnati Reds were eliminated from the NL title on 18981004 with 6 games left to play.
-CL4 can only allow ['BLN', 'BSN'] to win 5 total games but they have 6 games left against each other.
-It looked like the Cleveland Spiders were in contention after 18980930 but the remaining intra-division games ruled them out.
-The Cleveland Spiders were eliminated from the NL title on 18980930 with 17 games left to play.
-CHN can only allow ['BLN', 'BSN'] to win 5 total games but they have 6 games left against each other.
-It looked like the Chicago Cubs were in contention after 18980926 but the remaining intra-division games ruled them out.
-NY1 can only allow ['BLN', 'BSN'] to win 5 total games but they have 6 games left against each other.
-It looked like the New York Giants were in contention after 18980926 but the remaining intra-division games ruled them out.
-The Chicago Cubs were eliminated from the NL title on 18980926 with 15 games left to play.
-The New York Giants were eliminated from the NL title on 18980926 with 19 games left to play.
+The Cleveland Spiders were eliminated from the NL title on 18981001 with 16 games left to play.
+The Chicago Cubs were eliminated from the NL title on 18980928 with 13 games left to play.
+The New York Giants were eliminated from the NL title on 18980927 with 19 games left to play.
 The Philadelphia Phillies were eliminated from the NL title on 18980926 with 23 games left to play.
-PIT can only allow ['BLN', 'BSN'] to win 4 total games but they have 6 games left against each other.
+PIT can only allow ['BLN', 'BSN'] to win 5 total games but they have 6 games left against each other.
 It looked like the Pittsburgh Pirates were in contention after 18980921 but the remaining intra-division games ruled them out.
 The Pittsburgh Pirates were eliminated from the NL title on 18980921 with 20 games left to play.
 The Brooklyn Dodgers were eliminated from the NL title on 18980915 with 36 games left to play.
 The Louisville Colonels were eliminated from the NL title on 18980915 with 26 games left to play.
 The Washington Senators were eliminated from the NL title on 18980906 with 37 games left to play.
-SLN can only allow ['BLN', 'BSN', 'CIN'] to win 6 total games but they have 10 games left against each other.
-It looked like the St. Louis Cardinals were in contention after 18980830 but the remaining intra-division games ruled them out.
 SLN can only allow ['BLN', 'BSN', 'CIN'] to win 7 total games but they have 10 games left against each other.
-It looked like the St. Louis Cardinals were in contention after 18980829 but the remaining intra-division games ruled them out.
+It looked like the St. Louis Cardinals were in contention after 18980830 but the remaining intra-division games ruled them out.
 SLN can only allow ['BLN', 'BSN', 'CIN'] to win 8 total games but they have 10 games left against each other.
+It looked like the St. Louis Cardinals were in contention after 18980829 but the remaining intra-division games ruled them out.
+SLN can only allow ['BLN', 'BSN', 'CIN'] to win 9 total games but they have 10 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 18980828 but the remaining intra-division games ruled them out.
-SLN can only allow ['BLN', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PIT'] to win 70 total games but they have 79 games left against each other.
+SLN can only allow ['BLN', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PIT'] to win 71 total games but they have 79 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 18980827 but the remaining intra-division games ruled them out.
-SLN can only allow ['BLN', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PHI', 'PIT'] to win 107 total games but they have 111 games left against each other.
+SLN can only allow ['BLN', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PHI', 'PIT'] to win 108 total games but they have 111 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 18980826 but the remaining intra-division games ruled them out.
-SLN can only allow ['BLN', 'BRO', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PHI', 'PIT', 'WSN'] to win 192 total games but they have 195 games left against each other.
+SLN can only allow ['BLN', 'BRO', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PHI', 'PIT', 'WSN'] to win 193 total games but they have 195 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 18980825 but the remaining intra-division games ruled them out.
-SLN can only allow ['BLN', 'BRO', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PHI', 'PIT', 'WSN'] to win 197 total games but they have 199 games left against each other.
+SLN can only allow ['BLN', 'BRO', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PHI', 'PIT', 'WSN'] to win 198 total games but they have 199 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 18980824 but the remaining intra-division games ruled them out.
-SLN can only allow ['BLN', 'BRO', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PHI', 'PIT', 'WSN'] to win 200 total games but they have 202 games left against each other.
+SLN can only allow ['BLN', 'BRO', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PHI', 'PIT', 'WSN'] to win 201 total games but they have 202 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 18980823 but the remaining intra-division games ruled them out.
-SLN can only allow ['BLN', 'BRO', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PHI', 'PIT', 'WSN'] to win 201 total games but they have 203 games left against each other.
+SLN can only allow ['BLN', 'BRO', 'BSN', 'CHN', 'CIN', 'CL4', 'NY1', 'PHI', 'PIT', 'WSN'] to win 202 total games but they have 203 games left against each other.
 It looked like the St. Louis Cardinals were in contention after 18980822 but the remaining intra-division games ruled them out.
 The St. Louis Cardinals were eliminated from the NL title on 18980822 with 46 games left to play.
