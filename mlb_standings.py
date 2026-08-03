@@ -332,7 +332,7 @@ def datetime_to_retro(dt):
     return datetime.strftime(dt, "%Y%m%d")
 
 
-def load_schedule(filename):
+def load_schedule(filename, header=None):
     schedule_columns = [
         "date",
         "doubleheader_index",
@@ -349,7 +349,7 @@ def load_schedule(filename):
     ]
     return pd.read_csv(
         filename,
-        header=None,
+        header=header,
         names=schedule_columns,
         usecols=range(len(schedule_columns)),
         dtype=object,
@@ -444,11 +444,19 @@ def get_season_lengths(schedule):
     if grouped.nunique().eq(1).all():
         return grouped.min()
     else:
-        # pd.set_option('display.max_rows', None)
-        # pd.set_option('display.max_columns', None)
-        # print(schedule)
+        pd.set_option("display.max_rows", None)
+        pd.set_option("display.max_columns", None)
+        brooklyn_games = schedule.loc[
+            (schedule["home"] == "BRO") | (schedule["visitor"] == "BRO")
+        ]
+        games_so_far = 0
+        for _, row in brooklyn_games.iterrows():
+            games_so_far += 1
+            print(f"{games_so_far} {row['date']} {row['visitor']}@{row['home']}")
         print(pd.concat([home, visitors]).value_counts())
-        assert grouped.min() == grouped.max()
+        raise Exception(
+            "These teams in the same league seem to have different numbers of scheduled games. I probably parsed them wrong."
+        )
 
 
 def get_season_lengths_statsapi(played, unplayed, divisions):
@@ -921,7 +929,15 @@ def retrosheet_game_log_and_schedule(year, data_path="data"):
     if year == 2020:
         schedule = load_schedule(f"{data_path}/2020REV.TXT")
     else:
-        schedule = load_schedule(f"{data_path}/{year}SKED.TXT")
+        try:
+            schedule = load_schedule(f"{data_path}/{year}SKED.TXT", header=None)
+        except FileNotFoundError:
+            # Retrosheet's 2026 schedules have a header in every schedule except these years.
+            schedule_has_header = year not in [1904, 1921, 1933]
+            header_parameter = 0 if schedule_has_header else None
+            schedule = load_schedule(
+                f"{data_path}/{year}schedule.csv", header=header_parameter
+            )
     if year == 1880:
         schedule = fix_1880(schedule)
     if year == 1882:
@@ -1471,6 +1487,11 @@ def show_dumb_elimination_output4(played, unplayed, season_params, schedule=None
                     div_contenders.remove(supposed_contender)
         new_contenders = set()
         if tomorrows_div_contenders:
+            backwards_contenders = tomorrows_div_contenders.difference(div_contenders)
+            if backwards_contenders:
+                raise Exception(
+                    f"How did these teams go back into contention after being eliminated? {backwards_contenders}"
+                )
             new_contenders = div_contenders.difference(tomorrows_div_contenders)
         # if new_contenders:
         # print(f'Teams eliminated from their division titles on {datetime_to_retro(tomorrow)}: {new_contenders}')
@@ -1518,6 +1539,13 @@ def show_dumb_elimination_output4(played, unplayed, season_params, schedule=None
                     wildcard_contenders.remove(supposed_contender)
         new_contenders = set()
         if tomorrows_wildcard_contenders:
+            backwards_contenders = tomorrows_wildcard_contenders.difference(
+                wildcard_contenders
+            )
+            if backwards_contenders:
+                raise Exception(
+                    f"How did these teams go back into wild card contention after being eliminated? {backwards_contenders}"
+                )
             new_contenders = wildcard_contenders.difference(
                 tomorrows_wildcard_contenders
             )
