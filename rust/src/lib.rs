@@ -1,7 +1,10 @@
 //! Shared Retrosheet parsers and standings helpers. Add more binaries under `src/bin/` that `use calculate_standings::…`.
 
+pub mod flow_network;
+
 use chrono::NaiveDate;
 use csv::{ReaderBuilder, StringRecord};
+use flow_network::edmonds_karp_for_last_slot;
 use itertools::Itertools;
 use std::collections::HashMap;
 use std::collections::HashSet;
@@ -828,6 +831,10 @@ pub fn division_contenders(
         }
         let slots_remaining =
             season_parameters.winners_per_division - teams_we_cant_catch[team].len();
+        println!(
+            "debug: Calling check_internal_matchups for {} in the DIVISION race.",
+            team
+        );
         match check_internal_matchups(
             remaining_matchups,
             standings,
@@ -870,7 +877,7 @@ pub fn check_internal_matchups(
     label: &String,
 ) -> MatchupsResult {
     println!(
-        "debug: checking internal matchups among {}'s rivals for the last {} wild card slot(s), {:?}",
+        "debug: checking internal matchups among {}'s rivals for the last {} division or wild card slot(s), {:?}",
         team, slots, rivals
     );
     if *slots > rivals.len() {
@@ -893,6 +900,14 @@ pub fn check_internal_matchups(
             .filter(|t| !subset.contains(t))
             .collect();
         println!("debug: Considering the case where {} concedes wild card slots to {:?} and our remaining rivals are {:?}", team, subset, remaining_rivals);
+        edmonds_karp_for_last_slot(
+            remaining_matchups,
+            standings,
+            team,
+            max_wins,
+            &remaining_rivals,
+            label,
+        );
         let inner_result = check_internal_matchups_for_last_slot(
             remaining_matchups,
             standings,
@@ -960,10 +975,10 @@ pub fn check_internal_matchups_for_last_slot(
                 .then(s2.cmp(s1)) // decreasing by wins but ascending by alphabet
         });
         sorted_subsets.reverse();
-        println!(
-            "debug: {}'s opponents are in sorted_subsets: {:?}",
-            team, sorted_subsets
-        );
+        // println!(
+        //     "debug: {}'s opponents are in sorted_subsets: {:?}",
+        //     team, sorted_subsets
+        // );
         for subset in sorted_subsets {
             let subset_clone_1 = subset.clone();
             let subset_allowable_wins = subset_clone_1
